@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diplon — Fine Spirits, Wines & Crafted Drinks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="#" class="brand-logo" aria-label="Diplon Home">
+        <span class="logo-crest">D</span>
+        <span class="logo-text">DIPLON</span>
+      </a>
+
+      <div class="search-container">
+        <input type="search" id="search-input" placeholder="Search whiskies, fine wines, craft beers, gin..." aria-label="Search catalog">
+      </div>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#whisky" class="nav-link">Whisky</a>
+        <a href="#wine" class="nav-link">Wine</a>
+        <a href="#beer" class="nav-link">Beer</a>
+        <a href="#spirits" class="nav-link">Spirits</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="cart-toggle-btn" class="cart-btn" aria-label="View Shopping Cart">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-label">Cart</span>
+          <span id="cart-count" class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero-banner">
+    <div class="hero-content">
+      <p class="hero-tagline">CURATED SPIRITS &amp; CRAFT BEVERAGES</p>
+      <h1 class="hero-title">Experience Exceptional Taste</h1>
+      <p class="hero-desc">Discover Nepal's premier selection of rare single malts, cellar-aged wines, and artisanal spirits delivered directly to your doorstep.</p>
+    </div>
+  </section>
+
+  <!-- Category Selector Bar -->
+  <nav id="category-bar" class="category-bar" aria-label="Filter by Category">
+    <!-- Populated dynamically / accessible buttons -->
+    <button class="cat-pill active" data-category="All">All Drinks</button>
+    <button class="cat-pill" data-category="Whisky">Whisky</button>
+    <button class="cat-pill" data-category="Wine">Wine</button>
+    <button class="cat-pill" data-category="Beer">Beer</button>
+    <button class="cat-pill" data-category="Vodka">Vodka</button>
+    <button class="cat-pill" data-category="Rum">Rum</button>
+    <button class="cat-pill" data-category="Gin">Gin</button>
+    <button class="cat-pill" data-category="Brandy">Brandy</button>
+    <button class="cat-pill" data-category="Liqueurs">Liqueurs</button>
+    <button class="cat-pill" data-category="Japanese Liquors">Japanese</button>
+    <button class="cat-pill" data-category="Mixers">Mixers</button>
+    <button class="cat-pill" data-category="Beverages">Beverages</button>
+  </nav>
+
+  <!-- Main Catalog Content -->
+  <main class="main-content" id="catalog-section">
+    <div class="catalog-toolbar">
+      <div class="catalog-results-info">
+        <span id="results-count">Showing drinks</span>
+      </div>
+      <div class="catalog-controls">
+        <select id="sort-select" aria-label="Sort products">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name-asc">Name: A to Z</option>
+        </select>
+        <label class="stock-toggle">
+          <input type="checkbox" id="in-stock-only">
+          <span>In Stock Only</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="product-grid" aria-live="polite">
+      <!-- Injected via app.js -->
+    </div>
+  </main>
+
+  <!-- Product Detail Modal Container -->
+  <div id="product-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true"></div>
+
+  <!-- Cart Slide-out Drawer Container -->
+  <aside id="cart-drawer" class="cart-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Your Cart"></aside>
+
+  <!-- Checkout Modal Container -->
+  <div id="checkout-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true"></div>
+
+  <!-- Age Gate Modal Container (18+) -->
+  <div id="age-gate-modal" class="modal age-gate-modal" aria-hidden="true" role="dialog" aria-modal="true"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3 class="footer-title">DIPLON</h3>
+        <p class="footer-about">Purveyors of distinguished fine spirits, collector whiskies, and craft beverages in Kathmandu, Nepal.</p>
+        <p class="legal-notice">⚠️ Legal Notice: Alcohol consumption is harmful to health. Sale strictly prohibited to individuals under 18 years of age.</p>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-subtitle">Customer Service</h4>
+        <ul class="footer-links">
+          <li><a href="#help">Ordering &amp; Delivery</a></li>
+          <li><a href="#cod">Cash on Delivery Policy</a></li>
+          <li><a href="#terms">Terms &amp; Conditions</a></li>
+          <li><a href="#privacy">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-subtitle">Curated Spirits</h4>
+        <ul class="footer-links">
+          <li><a href="#whisky">Single Malt Whiskies</a></li>
+          <li><a href="#wine">Vintage Cellar Wines</a></li>
+          <li><a href="#rum">Caribbean &amp; Spiced Rums</a></li>
+          <li><a href="#beer">Artisanal Craft Beers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-subtitle">Newsletter</h4>
+        <p class="newsletter-desc">Subscribe to receive exclusive access to rare cask allocations and seasonal tastings.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed to Diplon Private Reserve newsletter.');">
+          <input type="email" placeholder="Enter your email" aria-label="Email address for newsletter" required>
+          <button type="submit">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Diplon Spirits &amp; Drinks. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

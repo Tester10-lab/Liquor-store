@@ -40,3 +40,32 @@ Started: Thu Sep 10 2026
   - Gotchas encountered: None.
   - Useful context: Sample schema mirrors future `products.json` schema exactly.
 ---
+
+## 2026-09-10 10:51 - US-002
+- Checked for `SOURCING_CONFIRMED.md` in repo root.
+- File does not exist. Left `passes: false` and set notes to `BLOCKED: awaiting SOURCING_CONFIRMED.md` as instructed by data sourcing gate rule.
+- Proceeded to next highest priority story.
+- Files changed:
+  - `prd.json`
+- **Learnings for future iterations:**
+  - Patterns discovered: Data sourcing gate rule strictly enforced without guessing or bypassing.
+---
+
+## 2026-09-10 10:51 - US-003
+- Created `index.html` structure with semantic tags:
+  - Header: logo with crest, search input, quick links, cart button with badge.
+  - Hero banner with headline and tagline.
+  - Category selector bar with 11 drink category pills.
+  - Toolbar with results count, sort dropdown, and in-stock toggle.
+  - Containers: `#product-grid`, `#product-modal`, `#cart-drawer`, `#checkout-modal`, `#age-gate-modal`, and `#toast-container`.
+  - Luxury footer with brand story, legal 18+ notice, links, and newsletter form.
+- Created initial stub `app.js` and `styles.css`.
+- Ran and passed validation suite.
+- Files changed:
+  - `index.html`
+  - `app.js`
+  - `styles.css`
+  - `prd.json`
+- **Learnings for future iterations:**
+  - Patterns discovered: ARIA roles and labels integrated directly into the markup to prepare for US-014 accessibility pass.
+---

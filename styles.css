@@ -1,0 +1,9 @@
+/* styles.css - Diplon Design System stub */
+:root {
+  --bg-primary: #0b0e14;
+}
+body {
+  background-color: var(--bg-primary);
+  color: #fff;
+  margin: 0;
+}

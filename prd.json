@@ -40,7 +40,7 @@
       ],
       "priority": 3,
       "passes": false,
-      "notes": ""
+      "notes": "BLOCKED: awaiting SOURCING_CONFIRMED.md"
     },
     {
       "id": "US-003",
@@ -54,8 +54,8 @@
         "Passes validation script"
       ],
       "priority": 4,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Semantic HTML structure with nav, hero, category bar, grid, modal/cart/checkout/age-gate containers, and footer"
     },
     {
       "id": "US-004",
