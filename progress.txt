@@ -205,4 +205,19 @@ Started: Thu Sep 10 2026
   - Patterns discovered: Stock re-verification at confirmation boundary prevents stale tab sessions from submitting out-of-stock items.
 ---
 
+## 2026-09-10 12:28 - US-013
+- Implemented Digital Payment Placeholders (eSewa, Khalti, Card):
+  - Visualized as disabled options with distinctive 'Coming soon' pill badges in the checkout modal.
+  - Radio inputs disabled to prevent selection, simulating no false payment confirmations.
+  - Interactive toast guidance if clicked, informing the shopper that digital gateways are undergoing integration and directing them to Cash on Delivery.
+  - Zero mock keys, fake exchanges, or simulated third-party gateways.
+- Files changed:
+  - `app.js`
+  - `prd.json`
+  - `progress.txt`
+- **Learnings for future iterations:**
+  - Patterns discovered: Disabled options maintain realistic e-commerce roadmaps while preventing broken user checkout flows.
+---
+
+
 

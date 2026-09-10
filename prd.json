@@ -184,8 +184,8 @@
         "No client-side code attempts real key exchange or payment verification — that requires a backend, which is out of scope for this story"
       ],
       "priority": 14,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "eSewa, Khalti, and Card displayed with 'Coming soon' badges, inputs disabled, click notifications, and zero fake payment simulations"
     },
     {
       "id": "US-014",

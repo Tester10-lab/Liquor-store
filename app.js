@@ -595,6 +595,10 @@
       </div>
       <p class="payment-method-desc">Direct digital wallet payment is currently undergoing integration.</p>
     `;
+    esewaCard.addEventListener('click', (e) => {
+      e.preventDefault();
+      showToast('ℹ️ eSewa integration is coming soon. Please use Cash on Delivery (COD).');
+    });
     paymentGroup.appendChild(esewaCard);
 
     // Option 3: Khalti (Placeholder - Coming soon)
@@ -610,6 +614,10 @@
       </div>
       <p class="payment-method-desc">Direct Khalti SDK checkout will be available shortly.</p>
     `;
+    khaltiCard.addEventListener('click', (e) => {
+      e.preventDefault();
+      showToast('ℹ️ Khalti integration is coming soon. Please use Cash on Delivery (COD).');
+    });
     paymentGroup.appendChild(khaltiCard);
 
     // Option 4: Card (Placeholder - Coming soon)
@@ -625,6 +633,10 @@
       </div>
       <p class="payment-method-desc">Visa/Mastercard gateway integration in progress.</p>
     `;
+    cardOption.addEventListener('click', (e) => {
+      e.preventDefault();
+      showToast('ℹ️ Card payment gateway is coming soon. Please use Cash on Delivery (COD).');
+    });
     paymentGroup.appendChild(cardOption);
 
     formSection.appendChild(paymentGroup);
