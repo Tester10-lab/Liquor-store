@@ -120,8 +120,8 @@
         "Browser back/forward works sensibly"
       ],
       "priority": 9,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Hash-based routing (#product/<id>) with popstate/hashchange listeners and direct URL deep-linking support"
     },
     {
       "id": "US-009",

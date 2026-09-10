@@ -1,6 +1,6 @@
 /**
  * DIPLON — Luxury Spirits & Drinks Storefront
- * Core Application State, Filtering, Search & Paginated/Virtualized Grid (US-005, US-006, US-007)
+ * Core Application State, Filtering, Search, Pagination & Per-Product Routing (US-005 - US-008)
  */
 
 (() => {
@@ -21,7 +21,8 @@
     pagination: {
       page: 1,
       pageSize: 12
-    }
+    },
+    activeProductId: null
   };
 
   // --- Security: Safe Text Escaper ---
@@ -50,12 +51,196 @@
   const inStockCheckbox = document.getElementById('in-stock-only');
   const loadMoreBtn = document.getElementById('load-more-btn');
   const scrollSentinel = document.getElementById('scroll-sentinel');
+  const productModalEl = document.getElementById('product-modal');
+
+  // --- Router & URL Navigation (US-008) ---
+  function navigateToProduct(id) {
+    window.location.hash = `#product/${encodeURIComponent(id)}`;
+  }
+
+  function closeProductModal(clearHash = true) {
+    if (!productModalEl) return;
+    productModalEl.classList.remove('open');
+    productModalEl.setAttribute('aria-hidden', 'true');
+    state.activeProductId = null;
+
+    if (clearHash && window.location.hash.startsWith('#product/')) {
+      if (window.history.pushState) {
+        window.history.pushState(null, '', window.location.pathname + window.location.search);
+      } else {
+        window.location.hash = '';
+      }
+    }
+  }
+
+  function openProductModal(id) {
+    if (!productModalEl) return;
+    const product = state.products.find(p => p.id === id);
+    if (!product) {
+      console.warn(`[Diplon] Product with ID '${id}' not found.`);
+      closeProductModal(true);
+      return;
+    }
+
+    state.activeProductId = id;
+    productModalEl.innerHTML = '';
+
+    const content = document.createElement('div');
+    content.className = 'modal-content';
+
+    // Close Button
+    const closeBtn = document.createElement('button');
+    closeBtn.className = 'modal-close-btn';
+    closeBtn.setAttribute('aria-label', 'Close product view');
+    closeBtn.innerHTML = '&times;';
+    closeBtn.addEventListener('click', () => closeProductModal(true));
+
+    // Layout
+    const layout = document.createElement('div');
+    layout.className = 'product-detail-layout';
+
+    // Image box
+    const imgBox = document.createElement('div');
+    imgBox.className = 'product-detail-img-box';
+
+    const img = document.createElement('img');
+    img.className = 'product-detail-img';
+    img.src = product.image_url || 'assets/images/placeholder.svg';
+    img.alt = product.title;
+    imgBox.appendChild(img);
+
+    // Info section
+    const info = document.createElement('div');
+    info.className = 'product-detail-info';
+
+    const cat = document.createElement('div');
+    cat.className = 'product-detail-cat';
+    cat.textContent = `${product.main_category || 'Spirits'} ${product.sub_category ? '• ' + product.sub_category : ''}`;
+
+    const title = document.createElement('h1');
+    title.className = 'product-detail-title';
+    title.textContent = product.title;
+
+    const meta = document.createElement('div');
+    meta.className = 'product-detail-meta';
+
+    const volume = document.createElement('span');
+    volume.textContent = product.volume_or_size || 'Standard Bottle';
+
+    const stock = document.createElement('span');
+    const inStock = product.stock_status === 'In Stock';
+    stock.className = `product-stock ${inStock ? 'stock-in' : 'stock-out'}`;
+    stock.textContent = inStock ? 'In Stock' : 'Sold Out';
+
+    meta.appendChild(volume);
+    meta.appendChild(stock);
+
+    const price = document.createElement('div');
+    price.className = 'product-detail-price';
+    price.textContent = formatPrice(product.price_npr);
+
+    const desc = document.createElement('p');
+    desc.className = 'product-detail-desc';
+    desc.textContent = product.description || 'Rare allocation bottled at origin. Crafted with traditional distillation methods and matured in seasoned casks.';
+
+    // Actions (Qty + Add to cart)
+    const actions = document.createElement('div');
+    actions.className = 'product-detail-actions';
+
+    const qtyControl = document.createElement('div');
+    qtyControl.className = 'qty-control';
+
+    let currentQty = 1;
+
+    const decBtn = document.createElement('button');
+    decBtn.className = 'qty-btn';
+    decBtn.type = 'button';
+    decBtn.textContent = '−';
+    decBtn.setAttribute('aria-label', 'Decrease quantity');
+
+    const qtyInput = document.createElement('input');
+    qtyInput.className = 'qty-input';
+    qtyInput.type = 'text';
+    qtyInput.value = '1';
+    qtyInput.readOnly = true;
+    qtyInput.setAttribute('aria-label', 'Selected quantity');
+
+    const incBtn = document.createElement('button');
+    incBtn.className = 'qty-btn';
+    incBtn.type = 'button';
+    incBtn.textContent = '+';
+    incBtn.setAttribute('aria-label', 'Increase quantity');
+
+    decBtn.addEventListener('click', () => {
+      if (currentQty > 1) {
+        currentQty--;
+        qtyInput.value = String(currentQty);
+      }
+    });
+
+    incBtn.addEventListener('click', () => {
+      if (currentQty < 10) {
+        currentQty++;
+        qtyInput.value = String(currentQty);
+      }
+    });
+
+    qtyControl.appendChild(decBtn);
+    qtyControl.appendChild(qtyInput);
+    qtyControl.appendChild(incBtn);
+
+    const addBtn = document.createElement('button');
+    addBtn.className = 'product-detail-add-btn';
+    addBtn.type = 'button';
+    addBtn.textContent = inStock ? 'Add to Cart' : 'Currently Unavailable';
+    addBtn.disabled = !inStock;
+    addBtn.addEventListener('click', () => {
+      console.log(`Add ${currentQty} of ${product.id} to cart`);
+    });
+
+    actions.appendChild(qtyControl);
+    actions.appendChild(addBtn);
+
+    info.appendChild(cat);
+    info.appendChild(title);
+    info.appendChild(meta);
+    info.appendChild(price);
+    info.appendChild(desc);
+    info.appendChild(actions);
+
+    layout.appendChild(imgBox);
+    layout.appendChild(info);
+
+    content.appendChild(closeBtn);
+    content.appendChild(layout);
+
+    productModalEl.appendChild(content);
+    productModalEl.classList.add('open');
+    productModalEl.setAttribute('aria-hidden', 'false');
+  }
+
+  function handleRoute() {
+    const hash = window.location.hash;
+    if (hash.startsWith('#product/')) {
+      const rawId = hash.replace('#product/', '');
+      const productId = decodeURIComponent(rawId);
+      openProductModal(productId);
+    } else {
+      closeProductModal(false);
+    }
+  }
 
   // --- Render Product Card ---
   function createProductCard(product) {
     const card = document.createElement('article');
     card.className = 'product-card';
     card.setAttribute('data-id', product.id);
+
+    // Clicking card routes to stable product URL
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', () => {
+      navigateToProduct(product.id);
+    });
 
     // Image container
     const imgContainer = document.createElement('div');
@@ -246,7 +431,7 @@
     renderGrid();
   }
 
-  // --- Bind Filter & Pagination Event Listeners ---
+  // --- Bind Filter & Modal Events ---
   function bindEvents() {
     // Real-time Search input
     if (searchInput) {
@@ -317,6 +502,25 @@
       }, { rootMargin: '200px' });
       observer.observe(scrollSentinel);
     }
+
+    // Hash change & popstate router (US-008)
+    window.addEventListener('hashchange', handleRoute);
+    window.addEventListener('popstate', handleRoute);
+
+    // Modal background click or Escape key
+    if (productModalEl) {
+      productModalEl.addEventListener('click', (e) => {
+        if (e.target === productModalEl) {
+          closeProductModal(true);
+        }
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && productModalEl && productModalEl.classList.contains('open')) {
+        closeProductModal(true);
+      }
+    });
   }
 
   // --- Init Application ---
@@ -331,6 +535,10 @@
       state.products = data;
       state.filteredProducts = [...data];
       renderGrid();
+
+      // Check initial URL hash for direct product link (US-008)
+      handleRoute();
+
       console.log(`[Diplon] Initialized with ${data.length} sample products.`);
     } catch (err) {
       console.error('[Diplon] Failed to load catalog:', err);
@@ -346,6 +554,9 @@
   // Expose state and methods
   window.diplon = {
     state,
+    navigateToProduct,
+    openProductModal,
+    closeProductModal,
     applyFilters,
     loadMore,
     renderGrid,

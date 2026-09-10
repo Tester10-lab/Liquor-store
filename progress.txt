@@ -129,3 +129,17 @@ Started: Thu Sep 10 2026
 - **Learnings for future iterations:**
   - Patterns discovered: Appending only newly sliced elements via `DocumentFragment` prevents layout thrashing when dealing with hundreds or thousands of products.
 ---
+
+## 2026-09-10 12:17 - US-008
+- Implemented per-product stable URL routing in `app.js` and `styles.css`:
+  - Hash-based URLs (`#product/<id>`) allowing direct bookmarking and sharing without server rewrites.
+  - Card clicks push stable hash and display modal.
+  - `handleRoute()` handles `hashchange` and `popstate` events, allowing browser back/forward buttons to open/close views seamlessly.
+  - Direct URL loads (e.g. visiting `#product/SAMPLE-001`) automatically trigger the detail view once data is initialized.
+- Files changed:
+  - `app.js`
+  - `styles.css`
+  - `prd.json`
+- **Learnings for future iterations:**
+  - Patterns discovered: Decoding URI components (`decodeURIComponent`) prevents malformed IDs breaking the hash parser.
+---
