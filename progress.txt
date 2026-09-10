@@ -143,3 +143,18 @@ Started: Thu Sep 10 2026
 - **Learnings for future iterations:**
   - Patterns discovered: Decoding URI components (`decodeURIComponent`) prevents malformed IDs breaking the hash parser.
 ---
+
+## 2026-09-10 12:18 - US-009
+- Built rich Product Detail Modal in `app.js` and `styles.css`:
+  - Showcase view with bottle imagery, categorized headers, pricing in NPR, volume badge, and tasting notes.
+  - Interactive quantity stepper (bounded 1-10) with increment/decrement buttons.
+  - Add-to-cart button that actively re-validates stock status before updating state.
+  - Toast notification popup informing user of added quantity and item title.
+  - Strict compliance with security rule: all product strings rendered exclusively via `textContent`.
+- Files changed:
+  - `app.js`
+  - `styles.css`
+  - `prd.json`
+- **Learnings for future iterations:**
+  - Patterns discovered: `addToCart()` serves as single authority for cart mutations, performing stock re-checks regardless of whether added from grid or modal.
+---

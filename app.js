@@ -1,6 +1,6 @@
 /**
  * DIPLON — Luxury Spirits & Drinks Storefront
- * Core Application State, Filtering, Search, Pagination & Per-Product Routing (US-005 - US-008)
+ * Core State, Filtering, Search, Pagination, Per-Product Routing & Product Detail View (US-005 - US-009)
  */
 
 (() => {
@@ -52,6 +52,55 @@
   const loadMoreBtn = document.getElementById('load-more-btn');
   const scrollSentinel = document.getElementById('scroll-sentinel');
   const productModalEl = document.getElementById('product-modal');
+  const toastContainerEl = document.getElementById('toast-container');
+  const cartBadgeEl = document.getElementById('cart-count');
+
+  // --- Toast Notifications ---
+  function showToast(message) {
+    if (!toastContainerEl) return;
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = message;
+    toastContainerEl.appendChild(toast);
+    setTimeout(() => {
+      toast.remove();
+    }, 3200);
+  }
+
+  // --- Cart Badge Update ---
+  function updateCartBadge() {
+    if (!cartBadgeEl) return;
+    const count = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+    cartBadgeEl.textContent = String(count);
+  }
+
+  // --- Add to Cart with Dynamic Stock Re-check (Rule compliance) ---
+  function addToCart(productId, quantity = 1) {
+    const product = state.products.find(p => p.id === productId);
+    // Stock is re-checked at add-to-cart (not just page load)
+    if (!product || product.stock_status !== 'In Stock') {
+      showToast('⚠️ Sorry, this spirit is currently out of stock.');
+      return false;
+    }
+
+    const existing = state.cart.find(item => item.id === productId);
+    if (existing) {
+      existing.quantity += quantity;
+    } else {
+      state.cart.push({
+        id: product.id,
+        title: product.title,
+        price_npr: product.price_npr,
+        image_url: product.image_url,
+        volume_or_size: product.volume_or_size,
+        quantity
+      });
+    }
+
+    updateCartBadge();
+    showToast(`✓ Added ${quantity}x ${product.title} to cart`);
+    return true;
+  }
 
   // --- Router & URL Navigation (US-008) ---
   function navigateToProduct(id) {
@@ -73,6 +122,7 @@
     }
   }
 
+  // --- Full Product Detail View (US-009) ---
   function openProductModal(id) {
     if (!productModalEl) return;
     const product = state.products.find(p => p.id === id);
@@ -109,7 +159,7 @@
     img.alt = product.title;
     imgBox.appendChild(img);
 
-    // Info section
+    // Info section (All text uses textContent to prevent XSS)
     const info = document.createElement('div');
     info.className = 'product-detail-info';
 
@@ -195,7 +245,7 @@
     addBtn.textContent = inStock ? 'Add to Cart' : 'Currently Unavailable';
     addBtn.disabled = !inStock;
     addBtn.addEventListener('click', () => {
-      console.log(`Add ${currentQty} of ${product.id} to cart`);
+      addToCart(product.id, currentQty);
     });
 
     actions.appendChild(qtyControl);
@@ -292,7 +342,7 @@
     btn.setAttribute('aria-label', `Add ${product.title} to cart`);
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
-      console.log('Cart add queued for:', product.id);
+      addToCart(product.id, 1);
     });
 
     // Assemble card
@@ -554,6 +604,7 @@
   // Expose state and methods
   window.diplon = {
     state,
+    addToCart,
     navigateToProduct,
     openProductModal,
     closeProductModal,

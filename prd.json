@@ -133,8 +133,8 @@
         "All product-derived text rendered via textContent or an escaping helper, never raw innerHTML"
       ],
       "priority": 10,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Full detail modal layout, textContent sanitization, quantity selector, add-to-cart with dynamic stock check, toast alert"
     },
     {
       "id": "US-010",
