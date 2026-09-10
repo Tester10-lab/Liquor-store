@@ -1,6 +1,6 @@
 /**
  * DIPLON — Luxury Spirits & Drinks Storefront
- * Core Application State, Filtering, Search & Grid Rendering (US-005 & US-006)
+ * Core Application State, Filtering, Search & Paginated/Virtualized Grid (US-005, US-006, US-007)
  */
 
 (() => {
@@ -20,7 +20,7 @@
     cart: [],
     pagination: {
       page: 1,
-      pageSize: 24
+      pageSize: 12
     }
   };
 
@@ -48,6 +48,8 @@
   const sortSelect = document.getElementById('sort-select');
   const volumeSelect = document.getElementById('volume-select');
   const inStockCheckbox = document.getElementById('in-stock-only');
+  const loadMoreBtn = document.getElementById('load-more-btn');
+  const scrollSentinel = document.getElementById('scroll-sentinel');
 
   // --- Render Product Card ---
   function createProductCard(product) {
@@ -119,14 +121,47 @@
     return card;
   }
 
+  // --- Paginated Chunk Renderer (US-007) ---
+  function updatePaginationControls(total, currentlyShown) {
+    if (resultsCountEl) {
+      resultsCountEl.textContent = `Showing ${currentlyShown} of ${total} drinks`;
+    }
+
+    if (loadMoreBtn) {
+      if (currentlyShown < total) {
+        loadMoreBtn.style.display = 'inline-block';
+        loadMoreBtn.textContent = `Discover More Spirits (${total - currentlyShown} remaining)`;
+      } else {
+        loadMoreBtn.style.display = 'none';
+      }
+    }
+  }
+
+  function loadMore() {
+    const total = state.filteredProducts.length;
+    const currentlyShown = state.pagination.page * state.pagination.pageSize;
+    if (currentlyShown >= total) return;
+
+    const nextBatch = state.filteredProducts.slice(currentlyShown, currentlyShown + state.pagination.pageSize);
+    const fragment = document.createDocumentFragment();
+    for (const product of nextBatch) {
+      fragment.appendChild(createProductCard(product));
+    }
+    gridEl.appendChild(fragment);
+
+    state.pagination.page += 1;
+    const newShown = Math.min(total, state.pagination.page * state.pagination.pageSize);
+    updatePaginationControls(total, newShown);
+  }
+
   // --- Render Grid ---
   function renderGrid() {
     if (!gridEl) return;
     gridEl.innerHTML = '';
 
-    const itemsToRender = state.filteredProducts;
+    const total = state.filteredProducts.length;
 
-    if (itemsToRender.length === 0) {
+    if (total === 0) {
       const emptyMsg = document.createElement('div');
       emptyMsg.className = 'empty-grid-msg';
       emptyMsg.style.gridColumn = '1 / -1';
@@ -135,21 +170,25 @@
       emptyMsg.style.color = 'var(--text-muted)';
       emptyMsg.textContent = 'No matching spirits or drinks found in catalog.';
       gridEl.appendChild(emptyMsg);
-    } else {
-      const fragment = document.createDocumentFragment();
-      for (const product of itemsToRender) {
-        fragment.appendChild(createProductCard(product));
-      }
-      gridEl.appendChild(fragment);
+      updatePaginationControls(0, 0);
+      return;
     }
 
-    if (resultsCountEl) {
-      resultsCountEl.textContent = `Showing ${itemsToRender.length} drinks`;
+    const itemsToRender = state.filteredProducts.slice(0, state.pagination.page * state.pagination.pageSize);
+    const fragment = document.createDocumentFragment();
+    for (const product of itemsToRender) {
+      fragment.appendChild(createProductCard(product));
     }
+    gridEl.appendChild(fragment);
+
+    updatePaginationControls(total, itemsToRender.length);
   }
 
   // --- Filter & Sort Engine (US-006) ---
   function applyFilters() {
+    // Reset pagination to first page when filter changes
+    state.pagination.page = 1;
+
     const { category, search, sort, volume, inStockOnly } = state.filters;
     const query = search.trim().toLowerCase();
 
@@ -207,8 +246,8 @@
     renderGrid();
   }
 
-  // --- Bind Filter Event Listeners ---
-  function bindFilterEvents() {
+  // --- Bind Filter & Pagination Event Listeners ---
+  function bindEvents() {
     // Real-time Search input
     if (searchInput) {
       searchInput.addEventListener('input', (e) => {
@@ -257,11 +296,32 @@
         applyFilters();
       });
     }
+
+    // Load More Button
+    if (loadMoreBtn) {
+      loadMoreBtn.addEventListener('click', () => {
+        loadMore();
+      });
+    }
+
+    // IntersectionObserver for native infinite scroll
+    if (scrollSentinel && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          const total = state.filteredProducts.length;
+          const currentlyShown = state.pagination.page * state.pagination.pageSize;
+          if (currentlyShown < total) {
+            loadMore();
+          }
+        }
+      }, { rootMargin: '200px' });
+      observer.observe(scrollSentinel);
+    }
   }
 
   // --- Init Application ---
   async function initApp() {
-    bindFilterEvents();
+    bindEvents();
 
     try {
       // US-001 placeholder dataset until US-002 unblocks
@@ -287,6 +347,7 @@
   window.diplon = {
     state,
     applyFilters,
+    loadMore,
     renderGrid,
     formatPrice,
     escapeHtml

@@ -113,3 +113,19 @@ Started: Thu Sep 10 2026
 - **Learnings for future iterations:**
   - Patterns discovered: Chained filter array in single `applyFilters()` pass minimizes DOM reflows and keeps UI state consistent across all controls.
 ---
+
+## 2026-09-10 12:15 - US-007
+- Implemented chunked paginated rendering and virtualized scroll in `app.js` and `styles.css`:
+  - Default `pageSize: 12` items per batch, rendering initial slice on load/filter.
+  - `loadMore()` appends new batch using lightweight `DocumentFragment` without re-rendering existing DOM nodes.
+  - Native `IntersectionObserver` on `.scroll-sentinel` enables smooth auto-loading on scroll with zero jank.
+  - "Discover More Spirits" button with real-time remaining count.
+  - Reset pagination to page 1 automatically when applying filters or search.
+- Files changed:
+  - `index.html`
+  - `styles.css`
+  - `app.js`
+  - `prd.json`
+- **Learnings for future iterations:**
+  - Patterns discovered: Appending only newly sliced elements via `DocumentFragment` prevents layout thrashing when dealing with hundreds or thousands of products.
+---
