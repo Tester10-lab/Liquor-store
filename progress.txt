@@ -219,5 +219,23 @@ Started: Thu Sep 10 2026
   - Patterns discovered: Disabled options maintain realistic e-commerce roadmaps while preventing broken user checkout flows.
 ---
 
+## 2026-09-10 12:30 - US-014
+- Implemented Full Accessibility (a11y) Pass:
+  - Modal focus trapping and restoration across age gate, product detail modal, cart drawer, and checkout modal (`trapFocusInModal()` and `releaseFocusFromModal()`).
+  - Added full keyboard accessibility to product cards (`tabindex="0"`, `role="button"`, activation via `Enter` and `Space`).
+  - Implemented WAI-ARIA tablist pattern with arrow-key cycling across category pills.
+  - Added clear ARIA attributes (`aria-label`, `aria-selected`, `aria-expanded`, `aria-haspopup`, `aria-live`).
+  - Enhanced high-contrast champagne gold `:focus-visible` styling across all interactive elements.
+- Files changed:
+  - `index.html`
+  - `styles.css`
+  - `app.js`
+  - `prd.json`
+  - `progress.txt`
+- **Learnings for future iterations:**
+  - Patterns discovered: Trapping Tab keys inside active modals prevents keyboard users from getting lost behind dimmed overlays.
+---
+
+
 
 

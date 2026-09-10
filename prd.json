@@ -197,8 +197,8 @@
         "Full keyboard navigation through nav, grid, and cart"
       ],
       "priority": 15,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Tab trapping & focus restoration in all modals, ARIA roles/states on buttons and tablist, keyboard navigation on cards and filters, visible focus indicators"
     },
     {
       "id": "US-015",

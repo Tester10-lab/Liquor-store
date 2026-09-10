@@ -31,62 +31,62 @@
       </nav>
 
       <div class="header-actions">
-        <button id="cart-toggle-btn" class="cart-btn" aria-label="View Shopping Cart">
-          <span class="cart-icon">🛒</span>
+        <button id="cart-toggle-btn" class="cart-btn" aria-label="View Shopping Cart" aria-haspopup="dialog" aria-expanded="false">
+          <span class="cart-icon" aria-hidden="true">🛒</span>
           <span class="cart-label">Cart</span>
-          <span id="cart-count" class="cart-badge">0</span>
+          <span id="cart-count" class="cart-badge" aria-label="Cart item count">0</span>
         </button>
       </div>
     </div>
   </header>
 
   <!-- Hero Banner -->
-  <section class="hero-banner">
+  <section class="hero-banner" aria-labelledby="hero-heading">
     <div class="hero-content">
       <p class="hero-tagline">CURATED SPIRITS &amp; CRAFT BEVERAGES</p>
-      <h1 class="hero-title">Experience Exceptional Taste</h1>
+      <h1 id="hero-heading" class="hero-title">Experience Exceptional Taste</h1>
       <p class="hero-desc">Discover Nepal's premier selection of rare single malts, cellar-aged wines, and artisanal spirits delivered directly to your doorstep.</p>
     </div>
   </section>
 
   <!-- Category Selector Bar -->
-  <nav id="category-bar" class="category-bar" aria-label="Filter by Category">
-    <!-- Populated dynamically / accessible buttons -->
-    <button class="cat-pill active" data-category="All">All Drinks</button>
-    <button class="cat-pill" data-category="Whisky">Whisky</button>
-    <button class="cat-pill" data-category="Wine">Wine</button>
-    <button class="cat-pill" data-category="Beer">Beer</button>
-    <button class="cat-pill" data-category="Vodka">Vodka</button>
-    <button class="cat-pill" data-category="Rum">Rum</button>
-    <button class="cat-pill" data-category="Gin">Gin</button>
-    <button class="cat-pill" data-category="Brandy">Brandy</button>
-    <button class="cat-pill" data-category="Liqueurs">Liqueurs</button>
-    <button class="cat-pill" data-category="Japanese Liquors">Japanese</button>
-    <button class="cat-pill" data-category="Mixers">Mixers</button>
-    <button class="cat-pill" data-category="Beverages">Beverages</button>
+  <nav id="category-bar" class="category-bar" role="tablist" aria-label="Spirits and Drinks Categories">
+    <!-- Accessible Category Tabs -->
+    <button class="cat-pill active" role="tab" aria-selected="true" data-category="All">All Drinks</button>
+    <button class="cat-pill" role="tab" aria-selected="false" data-category="Whisky">Whisky</button>
+    <button class="cat-pill" role="tab" aria-selected="false" data-category="Wine">Wine</button>
+    <button class="cat-pill" role="tab" aria-selected="false" data-category="Beer">Beer</button>
+    <button class="cat-pill" role="tab" aria-selected="false" data-category="Vodka">Vodka</button>
+    <button class="cat-pill" role="tab" aria-selected="false" data-category="Rum">Rum</button>
+    <button class="cat-pill" role="tab" aria-selected="false" data-category="Gin">Gin</button>
+    <button class="cat-pill" role="tab" aria-selected="false" data-category="Brandy">Brandy</button>
+    <button class="cat-pill" role="tab" aria-selected="false" data-category="Liqueurs">Liqueurs</button>
+    <button class="cat-pill" role="tab" aria-selected="false" data-category="Japanese Liquors">Japanese</button>
+    <button class="cat-pill" role="tab" aria-selected="false" data-category="Mixers">Mixers</button>
+    <button class="cat-pill" role="tab" aria-selected="false" data-category="Beverages">Beverages</button>
   </nav>
 
   <!-- Main Catalog Content -->
-  <main class="main-content" id="catalog-section">
-    <div class="catalog-toolbar">
+  <main class="main-content" id="catalog-section" aria-label="Spirits Catalog">
+    <div class="catalog-toolbar" role="region" aria-label="Catalog Filtering and Sorting Controls">
       <div class="catalog-results-info">
-        <span id="results-count">Showing drinks</span>
+        <span id="results-count" aria-live="polite">Showing drinks</span>
       </div>
       <div class="catalog-controls">
-        <select id="sort-select" aria-label="Sort products">
+        <select id="sort-select" aria-label="Sort spirits by price or name">
           <option value="featured">Sort: Featured</option>
           <option value="price-asc">Price: Low to High</option>
           <option value="price-desc">Price: High to Low</option>
           <option value="name-asc">Name: A to Z</option>
         </select>
-        <select id="volume-select" aria-label="Filter by volume">
+        <select id="volume-select" aria-label="Filter spirits by bottle volume">
           <option value="all">All Sizes</option>
           <option value="750ml">750ml</option>
           <option value="1000ml">1000ml / 1L</option>
           <option value="beer-cans">Cans / Packs</option>
         </select>
         <label class="stock-toggle">
-          <input type="checkbox" id="in-stock-only">
+          <input type="checkbox" id="in-stock-only" aria-label="Show in-stock spirits only">
           <span>In Stock Only</span>
         </label>
       </div>

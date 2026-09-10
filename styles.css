@@ -79,6 +79,20 @@ input, select {
   font-family: var(--font-sans);
 }
 
+/* Accessibility Focus Rings */
+:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+.product-card:focus-visible {
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 20px var(--gold-glow);
+  outline: 2px solid var(--gold-light);
+  outline-offset: 4px;
+}
+
 /* Header & Nav */
 .site-header {
   position: sticky;

@@ -77,6 +77,40 @@
   }
 
   // ==========================================================================
+  // US-014: Accessibility, Focus Trapping & Restoration
+  // ==========================================================================
+  let activeTrapModal = null;
+  let elementBeforeModal = null;
+
+  function trapFocusInModal(modalEl) {
+    if (!modalEl) return;
+    elementBeforeModal = document.activeElement;
+    activeTrapModal = modalEl;
+
+    setTimeout(() => {
+      const focusables = Array.from(modalEl.querySelectorAll(
+        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )).filter(el => el.offsetParent !== null && !el.disabled);
+      if (focusables.length > 0) {
+        const closeBtn = modalEl.querySelector('.modal-close-btn') || modalEl.querySelector('.age-gate-confirm-btn') || focusables[0];
+        closeBtn.focus();
+      }
+    }, 60);
+  }
+
+  function releaseFocusFromModal() {
+    if (elementBeforeModal && typeof elementBeforeModal.focus === 'function') {
+      try {
+        elementBeforeModal.focus();
+      } catch (e) {
+        // ignore
+      }
+    }
+    activeTrapModal = null;
+    elementBeforeModal = null;
+  }
+
+  // ==========================================================================
   // US-011: Legal 18+ Age Verification Gate
   // ==========================================================================
   function checkAgeGate() {
@@ -95,6 +129,7 @@
     renderAgeGate();
     ageGateModalEl.classList.add('open');
     ageGateModalEl.setAttribute('aria-hidden', 'false');
+    trapFocusInModal(ageGateModalEl);
   }
 
   function renderAgeGate() {
@@ -135,6 +170,7 @@
       }
       ageGateModalEl.classList.remove('open');
       ageGateModalEl.setAttribute('aria-hidden', 'true');
+      releaseFocusFromModal();
       showToast('Welcome to Diplon Fine Spirits & Drinks.');
     });
 
@@ -212,12 +248,16 @@
     renderCartDrawer();
     cartDrawerEl.classList.add('open');
     cartDrawerEl.setAttribute('aria-hidden', 'false');
+    if (cartToggleBtn) cartToggleBtn.setAttribute('aria-expanded', 'true');
+    trapFocusInModal(cartDrawerEl);
   }
 
   function closeCartDrawer() {
     if (!cartDrawerEl) return;
     cartDrawerEl.classList.remove('open');
     cartDrawerEl.setAttribute('aria-hidden', 'true');
+    if (cartToggleBtn) cartToggleBtn.setAttribute('aria-expanded', 'false');
+    releaseFocusFromModal();
   }
 
   function updateCartItemQuantity(productId, delta) {
@@ -416,12 +456,14 @@
     renderCheckoutModal();
     checkoutModalEl.classList.add('open');
     checkoutModalEl.setAttribute('aria-hidden', 'false');
+    trapFocusInModal(checkoutModalEl);
   }
 
   function closeCheckoutModal() {
     if (!checkoutModalEl) return;
     checkoutModalEl.classList.remove('open');
     checkoutModalEl.setAttribute('aria-hidden', 'true');
+    releaseFocusFromModal();
   }
 
   function renderCheckoutModal() {
@@ -919,6 +961,7 @@
     productModalEl.classList.remove('open');
     productModalEl.setAttribute('aria-hidden', 'true');
     state.activeProductId = null;
+    releaseFocusFromModal();
 
     if (clearHash && window.location.hash.startsWith('#product/')) {
       if (window.history.pushState) {
@@ -1073,6 +1116,7 @@
     productModalEl.appendChild(content);
     productModalEl.classList.add('open');
     productModalEl.setAttribute('aria-hidden', 'false');
+    trapFocusInModal(productModalEl);
   }
 
   function handleRoute() {
@@ -1091,11 +1135,20 @@
     const card = document.createElement('article');
     card.className = 'product-card';
     card.setAttribute('data-id', product.id);
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', `View details for ${product.title}, ${formatPrice(product.price_npr)}`);
 
-    // Clicking card routes to stable product URL
+    // Clicking or keyboard-activating card routes to stable product URL
     card.style.cursor = 'pointer';
     card.addEventListener('click', () => {
       navigateToProduct(product.id);
+    });
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        navigateToProduct(product.id);
+      }
     });
 
     // Image container
@@ -1295,7 +1348,7 @@
       });
     }
 
-    // Category pills
+    // Category pills (WAI-ARIA Tablist pattern)
     if (categoryBar) {
       categoryBar.addEventListener('click', (e) => {
         const pill = e.target.closest('.cat-pill');
@@ -1304,11 +1357,33 @@
         const category = pill.getAttribute('data-category');
         if (!category) return;
 
-        categoryBar.querySelectorAll('.cat-pill').forEach(btn => btn.classList.remove('active'));
+        categoryBar.querySelectorAll('.cat-pill').forEach(btn => {
+          btn.classList.remove('active');
+          btn.setAttribute('aria-selected', 'false');
+        });
         pill.classList.add('active');
+        pill.setAttribute('aria-selected', 'true');
 
         state.filters.category = category;
         applyFilters();
+      });
+
+      categoryBar.addEventListener('keydown', (e) => {
+        const pills = Array.from(categoryBar.querySelectorAll('.cat-pill'));
+        const index = pills.indexOf(document.activeElement);
+        if (index === -1) return;
+
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          const next = pills[(index + 1) % pills.length];
+          next.focus();
+          next.click();
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          const prev = pills[(index - 1 + pills.length) % pills.length];
+          prev.focus();
+          prev.click();
+        }
       });
     }
 
@@ -1395,6 +1470,30 @@
     });
 
     document.addEventListener('keydown', (e) => {
+      // Tab Focus Trapping within active open modal (US-014)
+      if (e.key === 'Tab' && activeTrapModal && activeTrapModal.classList.contains('open')) {
+        const focusables = Array.from(activeTrapModal.querySelectorAll(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )).filter(el => el.offsetParent !== null && !el.disabled);
+
+        if (focusables.length > 0) {
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+
+          if (e.shiftKey) {
+            if (document.activeElement === first || !activeTrapModal.contains(document.activeElement)) {
+              e.preventDefault();
+              last.focus();
+            }
+          } else {
+            if (document.activeElement === last || !activeTrapModal.contains(document.activeElement)) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
+        }
+      }
+
       if (e.key === 'Escape') {
         if (productModalEl && productModalEl.classList.contains('open')) {
           closeProductModal(true);
