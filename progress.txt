@@ -83,3 +83,18 @@ Started: Thu Sep 10 2026
 - **Learnings for future iterations:**
   - Patterns discovered: Product card layout structured with fixed image container height (220px) preventing layout shifts during lazy loading.
 ---
+
+## 2026-09-10 12:12 - US-005
+- Built core state management and product rendering engine in `app.js`:
+  - `state` object managing products, filteredProducts, filters, cart, and pagination.
+  - DOM-based card creation using `textContent` for all product strings (titles, categories, descriptions, volumes) preventing XSS.
+  - NPR currency formatting (`रू 1,450`).
+  - Asynchronously loads `products.sample.json` and populates the catalog grid.
+  - Exposes `window.diplon` interface for subsequent modules.
+- Passes validation script cleanly.
+- Files changed:
+  - `app.js`
+  - `prd.json`
+- **Learnings for future iterations:**
+  - Patterns discovered: Creating DOM elements programmatically with `textContent` guarantees compliance with the security rule forbidding raw `innerHTML` for product text.
+---
