@@ -98,3 +98,18 @@ Started: Thu Sep 10 2026
 - **Learnings for future iterations:**
   - Patterns discovered: Creating DOM elements programmatically with `textContent` guarantees compliance with the security rule forbidding raw `innerHTML` for product text.
 ---
+
+## 2026-09-10 12:13 - US-006
+- Implemented catalog search and filtering in `app.js` and `index.html`:
+  - Instant live search querying product title, description, and categories.
+  - Interactive category pills filtering items by category.
+  - Multi-attribute sorting: Price (Low to High, High to Low), Name (A-Z), and Featured.
+  - Volume filter selector (750ml, 1000ml/1L, Cans/Packs) and In-Stock Only checkbox toggle.
+  - Dynamically updates result counts and displays clean empty state if no matches exist.
+- Files changed:
+  - `index.html`
+  - `app.js`
+  - `prd.json`
+- **Learnings for future iterations:**
+  - Patterns discovered: Chained filter array in single `applyFilters()` pass minimizes DOM reflows and keeps UI state consistent across all controls.
+---

@@ -95,8 +95,8 @@
         "Real-time search across title, description, category"
       ],
       "priority": 7,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Real-time search, category pills, price low/high and name A-Z sorting, volume filtering, and in-stock toggle"
     },
     {
       "id": "US-007",
