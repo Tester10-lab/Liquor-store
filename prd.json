@@ -211,8 +211,8 @@
         "Full cart -> COD checkout completes end-to-end with a confirmation shown"
       ],
       "priority": 16,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "End-to-end verified via browser subagent: 18+ age gate unlock, category filtering, live search, direct URL routing #product/SAMPLE-001, cart drawer, and full COD checkout to receipt confirmation screen"
     }
   ]
 }

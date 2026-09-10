@@ -236,6 +236,23 @@ Started: Thu Sep 10 2026
   - Patterns discovered: Trapping Tab keys inside active modals prevents keyboard users from getting lost behind dimmed overlays.
 ---
 
+## 2026-09-10 12:35 - US-015
+- Completed End-to-End Manual Verification Pass in Live Browser:
+  - Local HTTP server booted on port 8080.
+  - Verified 18+ Age Gate modal blocks store access, confirmed unlock and localStorage persistence.
+  - Verified category filters (Whisky filter -> 3 items; All Drinks -> 16 items).
+  - Verified live search (query "malt" -> 2 items; clear search -> full catalog).
+  - Verified direct URL route (`#product/SAMPLE-001`) opens single malt details.
+  - Verified add-to-cart, cart drawer quantity rendering, subtotal/delivery calculation.
+  - Verified Cash on Delivery (COD) checkout modal with form submission, stock verification, and order confirmation receipt (`#DIP-P257-7460`).
+- Files changed:
+  - `prd.json`
+  - `progress.txt`
+- **Learnings for future iterations:**
+  - Patterns discovered: End-to-end headless browser testing against local HTTP server provides definitive validation of routing, modal overlays, and storage interactions.
+---
+
+
 
 
 
