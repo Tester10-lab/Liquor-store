@@ -1,0 +1,76 @@
+const fs = require('fs');
+const path = require('path');
+const { execSync } = require('child_process');
+
+console.log('=== Running Diplon Validation Suite ===');
+
+let hasError = false;
+
+// 1. Check JSON files in assets/data
+const dataDir = path.join(__dirname, '..', 'assets', 'data');
+if (fs.existsSync(dataDir)) {
+  const files = fs.readdirSync(dataDir).filter(f => f.endsWith('.json'));
+  for (const file of files) {
+    const fullPath = path.join(dataDir, file);
+    try {
+      const content = fs.readFileSync(fullPath, 'utf8');
+      JSON.parse(content);
+      console.log(`[PASS] JSON valid: assets/data/${file}`);
+    } catch (err) {
+      console.error(`[FAIL] Invalid JSON in assets/data/${file}:`, err.message);
+      hasError = true;
+    }
+  }
+} else {
+  console.log('[INFO] assets/data directory does not exist yet (skipping).');
+}
+
+// Check prd.json in root if present
+const prdPath = path.join(__dirname, '..', 'prd.json');
+if (fs.existsSync(prdPath)) {
+  try {
+    JSON.parse(fs.readFileSync(prdPath, 'utf8'));
+    console.log('[PASS] JSON valid: prd.json');
+  } catch (err) {
+    console.error('[FAIL] Invalid JSON in prd.json:', err.message);
+    hasError = true;
+  }
+}
+
+// 2. Find and check all .js files (excluding node_modules / .git)
+function findJsFiles(dir) {
+  let results = [];
+  const list = fs.readdirSync(dir, { withFileTypes: true });
+  for (const dirent of list) {
+    if (dirent.name === 'node_modules' || dirent.name === '.git') continue;
+    const fullPath = path.join(dir, dirent.name);
+    if (dirent.isDirectory()) {
+      results = results.concat(findJsFiles(fullPath));
+    } else if (dirent.isFile() && dirent.name.endsWith('.js')) {
+      results.push(fullPath);
+    }
+  }
+  return results;
+}
+
+const rootDir = path.join(__dirname, '..');
+const jsFiles = findJsFiles(rootDir);
+
+for (const jsFile of jsFiles) {
+  const relPath = path.relative(rootDir, jsFile);
+  try {
+    execSync(`node --check "${jsFile}"`, { stdio: 'pipe' });
+    console.log(`[PASS] JS syntax valid: ${relPath}`);
+  } catch (err) {
+    console.error(`[FAIL] Syntax error in ${relPath}:`, err.stderr ? err.stderr.toString() : err.message);
+    hasError = true;
+  }
+}
+
+if (hasError) {
+  console.error('\n❌ Validation checks failed.');
+  process.exit(1);
+} else {
+  console.log('\n✅ All validation checks passed successfully!');
+  process.exit(0);
+}

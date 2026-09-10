@@ -11,3 +11,18 @@ Started: Thu Sep 10 2026
 - Cash on Delivery (COD) is the only active checkout method; digital wallets/cards are inactive coming-soon placeholders.
 
 ---
+
+## 2026-09-10 10:22 - US-000
+- Implemented bootstrap validation script (`scripts/validate.js` and `scripts/validate.sh`).
+- Checks all JSON files in `assets/data/` as well as root `prd.json`, and runs `node --check` across all JavaScript files.
+- Created `AGENTS.md` with guidelines and validation commands.
+- Files changed:
+  - `scripts/validate.js`
+  - `scripts/validate.sh`
+  - `AGENTS.md`
+  - `prd.json`
+- **Learnings for future iterations:**
+  - Patterns discovered: `node scripts/validate.js` works natively in PowerShell on Windows without requiring bash/WSL, while `bash scripts/validate.sh` is also available for Unix/Git Bash.
+  - Gotchas encountered: Ensure any future JSON datasets (like `products.sample.json` and `products.json`) are placed in `assets/data/` so the validator automatically detects and checks them.
+  - Useful context: `node --check` catches JS syntax errors without running the script or needing heavy linters.
+---

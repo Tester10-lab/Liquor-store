@@ -12,8 +12,8 @@
         "Script runs cleanly against the current repo state"
       ],
       "priority": 1,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "scripts/validate.sh and scripts/validate.js implemented and verified"
     },
     {
       "id": "US-001",
