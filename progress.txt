@@ -69,3 +69,17 @@ Started: Thu Sep 10 2026
 - **Learnings for future iterations:**
   - Patterns discovered: ARIA roles and labels integrated directly into the markup to prepare for US-014 accessibility pass.
 ---
+
+## 2026-09-10 12:11 - US-004
+- Implemented full luxury design system in `styles.css`:
+  - Defined CSS variables for dark obsidian & champagne gold palette (`#0b0e14`, `#121721`, `#d4af37`, `#f3c649`).
+  - Set Cinzel (serif luxury titles) and Outfit (modern sans text) typography pairing.
+  - Built glassmorphic cards with backdrop blur, hover lift, gold rim borders, and glow shadows.
+  - Implemented responsive breakpoints for desktop, tablet, and mobile.
+- Validated cleanly with `node scripts/validate.js`.
+- Files changed:
+  - `styles.css`
+  - `prd.json`
+- **Learnings for future iterations:**
+  - Patterns discovered: Product card layout structured with fixed image container height (220px) preventing layout shifts during lazy loading.
+---
