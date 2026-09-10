@@ -58,6 +58,7 @@
   const scrollSentinel = document.getElementById('scroll-sentinel');
   const productModalEl = document.getElementById('product-modal');
   const cartDrawerEl = document.getElementById('cart-drawer');
+  const checkoutModalEl = document.getElementById('checkout-modal');
   const ageGateModalEl = document.getElementById('age-gate-modal');
   const toastContainerEl = document.getElementById('toast-container');
   const cartBadgeEl = document.getElementById('cart-count');
@@ -385,6 +386,484 @@
     cartDrawerEl.appendChild(header);
     cartDrawerEl.appendChild(body);
     cartDrawerEl.appendChild(footer);
+  }
+
+  // ==========================================================================
+  // US-012 & US-013: Cash on Delivery Checkout & Digital Placeholders
+  // ==========================================================================
+  function verifyCartStock() {
+    for (const item of state.cart) {
+      const product = state.products.find(p => p.id === item.id);
+      if (!product) {
+        return { valid: false, message: `Spirit "${item.title}" is no longer available in our collection.` };
+      }
+      if (product.stock_status !== 'In Stock' || product.in_stock === false) {
+        return { valid: false, message: `"${product.title}" is currently out of stock. Please update your cart to proceed.` };
+      }
+      if (typeof product.stock === 'number' && product.stock < item.quantity) {
+        return { valid: false, message: `Only ${product.stock} bottle(s) of "${product.title}" available (you requested ${item.quantity}).` };
+      }
+    }
+    return { valid: true };
+  }
+
+  function openCheckoutModal() {
+    if (!checkoutModalEl) return;
+    if (state.cart.length === 0) {
+      showToast('Your reserve cart is empty. Add spirits before checkout.');
+      return;
+    }
+    renderCheckoutModal();
+    checkoutModalEl.classList.add('open');
+    checkoutModalEl.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeCheckoutModal() {
+    if (!checkoutModalEl) return;
+    checkoutModalEl.classList.remove('open');
+    checkoutModalEl.setAttribute('aria-hidden', 'true');
+  }
+
+  function renderCheckoutModal() {
+    if (!checkoutModalEl) return;
+    checkoutModalEl.innerHTML = '';
+
+    const subtotal = state.cart.reduce((sum, item) => sum + (item.price_npr * item.quantity), 0);
+    const deliveryFee = subtotal === 0 || subtotal >= 5000 ? 0 : 250;
+    const total = subtotal + deliveryFee;
+
+    const box = document.createElement('div');
+    box.className = 'checkout-box';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-labelledby', 'checkout-title');
+
+    // Header
+    const header = document.createElement('div');
+    header.className = 'checkout-header';
+
+    const title = document.createElement('h2');
+    title.id = 'checkout-title';
+    title.className = 'checkout-title';
+    title.textContent = 'Luxury Delivery Checkout';
+
+    const closeBtn = document.createElement('button');
+    closeBtn.className = 'modal-close-btn';
+    closeBtn.setAttribute('aria-label', 'Close checkout');
+    closeBtn.innerHTML = '&times;';
+    closeBtn.addEventListener('click', closeCheckoutModal);
+
+    header.appendChild(title);
+    header.appendChild(closeBtn);
+
+    // Content container
+    const content = document.createElement('div');
+    content.className = 'checkout-content';
+
+    // Alert container for validation and stock checks
+    const alertBox = document.createElement('div');
+    alertBox.className = 'checkout-alert';
+    alertBox.style.display = 'none';
+    content.appendChild(alertBox);
+
+    // Two-column layout
+    const grid = document.createElement('div');
+    grid.className = 'checkout-grid';
+
+    // Column 1: Customer details and Payment Method
+    const formSection = document.createElement('div');
+    formSection.className = 'checkout-form-section';
+
+    const detailsTitle = document.createElement('h3');
+    detailsTitle.className = 'checkout-section-title';
+    detailsTitle.textContent = 'Delivery Address in Kathmandu Valley';
+    formSection.appendChild(detailsTitle);
+
+    // Full Name
+    const nameField = document.createElement('div');
+    nameField.className = 'checkout-field';
+    const nameLabel = document.createElement('label');
+    nameLabel.htmlFor = 'checkout-name';
+    nameLabel.textContent = 'Full Name *';
+    const nameInput = document.createElement('input');
+    nameInput.type = 'text';
+    nameInput.id = 'checkout-name';
+    nameInput.placeholder = 'e.g. Aayush Shrestha';
+    nameInput.required = true;
+    nameField.appendChild(nameLabel);
+    nameField.appendChild(nameInput);
+    formSection.appendChild(nameField);
+
+    // Phone Number
+    const phoneField = document.createElement('div');
+    phoneField.className = 'checkout-field';
+    const phoneLabel = document.createElement('label');
+    phoneLabel.htmlFor = 'checkout-phone';
+    phoneLabel.textContent = 'Mobile Contact Number (Nepal) *';
+    const phoneInput = document.createElement('input');
+    phoneInput.type = 'tel';
+    phoneInput.id = 'checkout-phone';
+    phoneInput.placeholder = 'e.g. 9841XXXXXX';
+    phoneInput.required = true;
+    phoneField.appendChild(phoneLabel);
+    phoneField.appendChild(phoneInput);
+    formSection.appendChild(phoneField);
+
+    // City / Area Dropdown
+    const cityField = document.createElement('div');
+    cityField.className = 'checkout-field';
+    const cityLabel = document.createElement('label');
+    cityLabel.htmlFor = 'checkout-city';
+    cityLabel.textContent = 'Valley District / City *';
+    const citySelect = document.createElement('select');
+    citySelect.id = 'checkout-city';
+    const cities = ['Kathmandu', 'Lalitpur', 'Bhaktapur'];
+    cities.forEach(city => {
+      const opt = document.createElement('option');
+      opt.value = city;
+      opt.textContent = city;
+      citySelect.appendChild(opt);
+    });
+    cityField.appendChild(cityLabel);
+    cityField.appendChild(citySelect);
+    formSection.appendChild(cityField);
+
+    // Street Address / Landmark
+    const addressField = document.createElement('div');
+    addressField.className = 'checkout-field';
+    const addressLabel = document.createElement('label');
+    addressLabel.htmlFor = 'checkout-address';
+    addressLabel.textContent = 'Specific Address & Landmark *';
+    const addressInput = document.createElement('input');
+    addressInput.type = 'text';
+    addressInput.id = 'checkout-address';
+    addressInput.placeholder = 'e.g. Ward 3, Jhamsikhel, near British School';
+    addressInput.required = true;
+    addressField.appendChild(addressLabel);
+    addressField.appendChild(addressInput);
+    formSection.appendChild(addressField);
+
+    // Special Instructions / Notes
+    const notesField = document.createElement('div');
+    notesField.className = 'checkout-field';
+    const notesLabel = document.createElement('label');
+    notesLabel.htmlFor = 'checkout-notes';
+    notesLabel.textContent = 'Delivery Notes (Optional)';
+    const notesInput = document.createElement('textarea');
+    notesInput.id = 'checkout-notes';
+    notesInput.rows = 2;
+    notesInput.placeholder = 'e.g. Discreet gift wrapping / call before arrival';
+    notesField.appendChild(notesLabel);
+    notesField.appendChild(notesInput);
+    formSection.appendChild(notesField);
+
+    // Payment Section
+    const paymentTitle = document.createElement('h3');
+    paymentTitle.className = 'checkout-section-title';
+    paymentTitle.style.marginTop = '0.75rem';
+    paymentTitle.textContent = 'Payment Method';
+    formSection.appendChild(paymentTitle);
+
+    const paymentGroup = document.createElement('div');
+    paymentGroup.className = 'payment-options-group';
+
+    // Option 1: Cash on Delivery (COD) - Active & Default
+    const codCard = document.createElement('div');
+    codCard.className = 'payment-method-card active';
+    codCard.innerHTML = `
+      <div class="payment-method-header">
+        <label class="payment-method-label" for="pay-cod">
+          <input type="radio" id="pay-cod" name="payment_method" value="COD" checked>
+          <span>💵 Cash on Delivery (COD)</span>
+        </label>
+        <span class="receipt-status-badge">Available</span>
+      </div>
+      <p class="payment-method-desc">Pay cash or scan courier's Fonepay QR upon receipt at your doorstep.</p>
+    `;
+    paymentGroup.appendChild(codCard);
+
+    // Option 2: eSewa (Placeholder - Coming soon)
+    const esewaCard = document.createElement('div');
+    esewaCard.className = 'payment-method-card disabled';
+    esewaCard.innerHTML = `
+      <div class="payment-method-header">
+        <label class="payment-method-label">
+          <input type="radio" name="payment_method" value="esewa" disabled>
+          <span>📱 eSewa Mobile Wallet</span>
+        </label>
+        <span class="coming-soon-badge">Coming soon</span>
+      </div>
+      <p class="payment-method-desc">Direct digital wallet payment is currently undergoing integration.</p>
+    `;
+    paymentGroup.appendChild(esewaCard);
+
+    // Option 3: Khalti (Placeholder - Coming soon)
+    const khaltiCard = document.createElement('div');
+    khaltiCard.className = 'payment-method-card disabled';
+    khaltiCard.innerHTML = `
+      <div class="payment-method-header">
+        <label class="payment-method-label">
+          <input type="radio" name="payment_method" value="khalti" disabled>
+          <span>🟣 Khalti Digital Wallet</span>
+        </label>
+        <span class="coming-soon-badge">Coming soon</span>
+      </div>
+      <p class="payment-method-desc">Direct Khalti SDK checkout will be available shortly.</p>
+    `;
+    paymentGroup.appendChild(khaltiCard);
+
+    // Option 4: Card (Placeholder - Coming soon)
+    const cardOption = document.createElement('div');
+    cardOption.className = 'payment-method-card disabled';
+    cardOption.innerHTML = `
+      <div class="payment-method-header">
+        <label class="payment-method-label">
+          <input type="radio" name="payment_method" value="card" disabled>
+          <span>💳 Credit / Debit Card</span>
+        </label>
+        <span class="coming-soon-badge">Coming soon</span>
+      </div>
+      <p class="payment-method-desc">Visa/Mastercard gateway integration in progress.</p>
+    `;
+    paymentGroup.appendChild(cardOption);
+
+    formSection.appendChild(paymentGroup);
+    grid.appendChild(formSection);
+
+    // Column 2: Order Summary Card
+    const summaryCol = document.createElement('div');
+    summaryCol.className = 'checkout-summary-section';
+
+    const summaryCard = document.createElement('div');
+    summaryCard.className = 'checkout-summary-card';
+
+    const summaryHeading = document.createElement('h3');
+    summaryHeading.className = 'checkout-section-title';
+    summaryHeading.textContent = 'Order Breakdown';
+    summaryCard.appendChild(summaryHeading);
+
+    const itemsList = document.createElement('div');
+    itemsList.className = 'checkout-items-list';
+
+    for (const item of state.cart) {
+      const row = document.createElement('div');
+      row.className = 'checkout-item-row';
+
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'checkout-item-name';
+      nameSpan.textContent = `${item.title} (${item.quantity}x)`;
+
+      const calcSpan = document.createElement('span');
+      calcSpan.className = 'checkout-item-calc';
+      calcSpan.textContent = formatPrice(item.price_npr * item.quantity);
+
+      row.appendChild(nameSpan);
+      row.appendChild(calcSpan);
+      itemsList.appendChild(row);
+    }
+    summaryCard.appendChild(itemsList);
+
+    const subtotalRow = document.createElement('div');
+    subtotalRow.className = 'checkout-summary-line';
+    subtotalRow.innerHTML = `<span>Subtotal</span><span>${formatPrice(subtotal)}</span>`;
+    summaryCard.appendChild(subtotalRow);
+
+    const deliveryRow = document.createElement('div');
+    deliveryRow.className = 'checkout-summary-line';
+    deliveryRow.innerHTML = `<span>Valley Courier</span><span>${deliveryFee === 0 ? 'FREE' : formatPrice(deliveryFee)}</span>`;
+    summaryCard.appendChild(deliveryRow);
+
+    const totalRow = document.createElement('div');
+    totalRow.className = 'checkout-summary-total';
+    totalRow.innerHTML = `<span>Grand Total</span><span>${formatPrice(total)}</span>`;
+    summaryCard.appendChild(totalRow);
+
+    const confirmBtn = document.createElement('button');
+    confirmBtn.className = 'confirm-order-btn';
+    confirmBtn.type = 'button';
+    confirmBtn.textContent = 'Confirm Order (Cash on Delivery)';
+    confirmBtn.addEventListener('click', () => {
+      // Validation
+      alertBox.style.display = 'none';
+      alertBox.textContent = '';
+
+      const nameVal = nameInput.value.trim();
+      const phoneVal = phoneInput.value.trim();
+      const addressVal = addressInput.value.trim();
+
+      if (!nameVal || !phoneVal || !addressVal) {
+        alertBox.textContent = '⚠️ Please fill in all required fields (Name, Mobile Phone, and Specific Address).';
+        alertBox.style.display = 'block';
+        alertBox.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+
+      // Stock re-verification for every cart line before confirming
+      const stockCheck = verifyCartStock();
+      if (!stockCheck.valid) {
+        alertBox.textContent = '⚠️ ' + stockCheck.message;
+        alertBox.style.display = 'block';
+        alertBox.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+
+      // Generate Order Receipt
+      const orderId = 'DIP-' + Math.random().toString(36).substring(2, 6).toUpperCase() + '-' + Math.floor(1000 + Math.random() * 9000);
+      const orderData = {
+        orderId,
+        date: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+        customer: {
+          name: nameVal,
+          phone: phoneVal,
+          city: citySelect.value,
+          address: addressVal,
+          notes: notesInput.value.trim()
+        },
+        items: [...state.cart],
+        subtotal,
+        deliveryFee,
+        total,
+        paymentMethod: 'Cash on Delivery (COD)'
+      };
+
+      // Empty cart and persist
+      state.cart = [];
+      saveCartToStorage();
+      updateCartBadge();
+
+      // Show confirmation screen
+      renderOrderConfirmation(orderData);
+      showToast('✓ Order placed successfully via Cash on Delivery!');
+    });
+
+    summaryCard.appendChild(confirmBtn);
+    summaryCol.appendChild(summaryCard);
+    grid.appendChild(summaryCol);
+
+    content.appendChild(grid);
+    box.appendChild(header);
+    box.appendChild(content);
+
+    checkoutModalEl.appendChild(box);
+  }
+
+  function renderOrderConfirmation(orderData) {
+    if (!checkoutModalEl) return;
+    checkoutModalEl.innerHTML = '';
+
+    const box = document.createElement('div');
+    box.className = 'checkout-box';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+
+    const view = document.createElement('div');
+    view.className = 'confirmation-view';
+
+    const crest = document.createElement('div');
+    crest.className = 'confirmation-crest';
+    crest.textContent = '✓';
+
+    const title = document.createElement('h2');
+    title.className = 'confirmation-title';
+    title.textContent = 'Order Confirmed & Placed';
+
+    const subtitle = document.createElement('p');
+    subtitle.className = 'confirmation-subtitle';
+    subtitle.textContent = 'Thank you for choosing Diplon. Your order is being prepared with white-glove care in our cellar.';
+
+    const receipt = document.createElement('div');
+    receipt.className = 'confirmation-receipt';
+
+    // Receipt header
+    const rHeader = document.createElement('div');
+    rHeader.className = 'receipt-header';
+    const rId = document.createElement('span');
+    rId.className = 'receipt-id';
+    rId.textContent = `Order #${orderData.orderId}`;
+    const rBadge = document.createElement('span');
+    rBadge.className = 'receipt-status-badge';
+    rBadge.textContent = 'Payment: Cash on Delivery';
+    rHeader.appendChild(rId);
+    rHeader.appendChild(rBadge);
+    receipt.appendChild(rHeader);
+
+    // Details Grid
+    const dGrid = document.createElement('div');
+    dGrid.className = 'receipt-details-grid';
+
+    const recipientDiv = document.createElement('div');
+    recipientDiv.innerHTML = `<span>Recipient:</span><br><strong>${escapeHtml(orderData.customer.name)}</strong>`;
+
+    const phoneDiv = document.createElement('div');
+    phoneDiv.innerHTML = `<span>Contact Phone:</span><br><strong>${escapeHtml(orderData.customer.phone)}</strong>`;
+
+    const addressDiv = document.createElement('div');
+    addressDiv.style.gridColumn = '1 / -1';
+    addressDiv.innerHTML = `<span>Delivery Location:</span><br><strong>${escapeHtml(orderData.customer.address)}, ${escapeHtml(orderData.customer.city)}</strong>`;
+
+    dGrid.appendChild(recipientDiv);
+    dGrid.appendChild(phoneDiv);
+    dGrid.appendChild(addressDiv);
+
+    if (orderData.customer.notes) {
+      const notesDiv = document.createElement('div');
+      notesDiv.style.gridColumn = '1 / -1';
+      notesDiv.innerHTML = `<span>Instructions:</span><br><em>${escapeHtml(orderData.customer.notes)}</em>`;
+      dGrid.appendChild(notesDiv);
+    }
+    receipt.appendChild(dGrid);
+
+    // Items table
+    const table = document.createElement('div');
+    table.className = 'receipt-items-table';
+    for (const item of orderData.items) {
+      const row = document.createElement('div');
+      row.className = 'receipt-item-row';
+
+      const iTitle = document.createElement('span');
+      iTitle.textContent = `${item.title} (${item.quantity}x)`;
+
+      const iPrice = document.createElement('span');
+      iPrice.textContent = formatPrice(item.price_npr * item.quantity);
+
+      row.appendChild(iTitle);
+      row.appendChild(iPrice);
+      table.appendChild(row);
+    }
+
+    const dFeeRow = document.createElement('div');
+    dFeeRow.className = 'receipt-item-row';
+    dFeeRow.innerHTML = `<span>Delivery Fee</span><span>${orderData.deliveryFee === 0 ? 'FREE' : formatPrice(orderData.deliveryFee)}</span>`;
+    table.appendChild(dFeeRow);
+
+    const totalRow = document.createElement('div');
+    totalRow.className = 'receipt-total-row';
+    totalRow.innerHTML = `<span>Payable Upon Delivery</span><span>${formatPrice(orderData.total)}</span>`;
+    table.appendChild(totalRow);
+
+    receipt.appendChild(table);
+
+    const actions = document.createElement('div');
+    actions.className = 'confirmation-actions';
+
+    const continueBtn = document.createElement('button');
+    continueBtn.className = 'confirmation-close-btn';
+    continueBtn.type = 'button';
+    continueBtn.textContent = 'Continue Exploring Spirits';
+    continueBtn.addEventListener('click', () => {
+      closeCheckoutModal();
+      window.location.hash = '';
+    });
+    actions.appendChild(continueBtn);
+
+    view.appendChild(crest);
+    view.appendChild(title);
+    view.appendChild(subtitle);
+    view.appendChild(receipt);
+    view.appendChild(actions);
+
+    box.appendChild(view);
+    checkoutModalEl.appendChild(box);
   }
 
   // --- Add to Cart with Dynamic Stock Re-check (Rule compliance) ---
@@ -886,6 +1365,14 @@
       });
     }
 
+    if (checkoutModalEl) {
+      checkoutModalEl.addEventListener('click', (e) => {
+        if (e.target === checkoutModalEl) {
+          closeCheckoutModal();
+        }
+      });
+    }
+
     // Cart drawer click outside
     document.addEventListener('click', (e) => {
       if (cartDrawerEl && cartDrawerEl.classList.contains('open')) {
@@ -899,6 +1386,9 @@
       if (e.key === 'Escape') {
         if (productModalEl && productModalEl.classList.contains('open')) {
           closeProductModal(true);
+        }
+        if (checkoutModalEl && checkoutModalEl.classList.contains('open')) {
+          closeCheckoutModal();
         }
         if (cartDrawerEl && cartDrawerEl.classList.contains('open')) {
           closeCartDrawer();
@@ -945,6 +1435,9 @@
     openCartDrawer,
     closeCartDrawer,
     renderCartDrawer,
+    openCheckoutModal,
+    closeCheckoutModal,
+    verifyCartStock,
     updateCartBadge,
     navigateToProduct,
     openProductModal,

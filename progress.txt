@@ -190,3 +190,19 @@ Started: Thu Sep 10 2026
   - Patterns discovered: Checked age gate at the start of `initApp()` ensuring no products are interacted with prior to legal confirmation.
 ---
 
+## 2026-09-10 12:25 - US-012
+- Implemented complete Cash on Delivery (COD) Checkout Flow:
+  - Built modal layout collecting recipient full name, Nepal contact number, Kathmandu Valley district (Kathmandu, Lalitpur, Bhaktapur), specific street address, and delivery notes.
+  - Implemented real-time stock re-verification across every cart item before order confirmation (`verifyCartStock()`), blocking submission if inventory is exhausted.
+  - Generated unique order ID (`DIP-XXXX-XXXX`) and complete order receipt view with customer details, order breakdown, subtotal, delivery fee, and payable total.
+  - Cart automatically cleared and synced with `localStorage` upon order placement.
+- Files changed:
+  - `app.js`
+  - `styles.css`
+  - `prd.json`
+  - `progress.txt`
+- **Learnings for future iterations:**
+  - Patterns discovered: Stock re-verification at confirmation boundary prevents stale tab sessions from submitting out-of-stock items.
+---
+
+

@@ -171,8 +171,8 @@
         "Order re-verifies stock for every cart line before confirming"
       ],
       "priority": 13,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Full COD checkout flow with recipient details, Kathmandu Valley selection, real-time stock re-verification across cart lines, and order confirmation receipt"
     },
     {
       "id": "US-013",
