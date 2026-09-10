@@ -158,8 +158,8 @@
         "Persisted in localStorage so it doesn't reappear every visit"
       ],
       "priority": 12,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Modal age gate 18+ required on first visit, blocks browsing if denied, persisted under diplon_age_verified_18"
     },
     {
       "id": "US-012",

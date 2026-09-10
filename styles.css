@@ -530,6 +530,103 @@ input, select {
   display: flex;
 }
 
+/* Age Gate Modal (18+) */
+.age-gate-modal {
+  z-index: 9999;
+  background: rgba(5, 7, 10, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.age-gate-box {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--gold-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 35px var(--gold-glow), 0 20px 50px rgba(0, 0, 0, 0.9);
+  max-width: 480px;
+  width: 100%;
+  padding: 3rem 2rem;
+  text-align: center;
+  position: relative;
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+.age-gate-crest {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1.5rem;
+  border-radius: 50%;
+  border: 2px solid var(--gold-primary);
+  background: radial-gradient(circle, #2a2211 0%, #0e121a 100%);
+  color: var(--gold-light);
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 16px var(--gold-glow);
+}
+
+.age-gate-title {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
+}
+
+.age-gate-notice {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.age-gate-notice strong {
+  color: var(--gold-light);
+}
+
+.age-gate-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.age-gate-confirm-btn {
+  width: 100%;
+  padding: 0.9rem;
+  border-radius: 30px;
+  background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-light) 100%);
+  color: #0b0e14;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  transition: var(--transition-smooth);
+}
+
+.age-gate-confirm-btn:hover {
+  box-shadow: 0 0 20px var(--gold-glow);
+  transform: translateY(-2px);
+}
+
+.age-gate-deny-btn {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  transition: var(--transition-fast);
+}
+
+.age-gate-deny-btn:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+  background: rgba(239, 68, 68, 0.05);
+}
+
 .modal-content {
   background: var(--bg-surface);
   border: 1px solid var(--gold-border);

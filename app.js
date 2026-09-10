@@ -1,12 +1,15 @@
 /**
  * DIPLON — Luxury Spirits & Drinks Storefront
- * Core State, Filtering, Search, Pagination, Routing, Detail View & Persistent Cart (US-005 - US-010)
+ * Complete Core State, Filtering, Search, Pagination, Routing, Detail View,
+ * Persistent Cart & Legal Age Gate (US-005 - US-011)
  */
 
 (() => {
   'use strict';
 
+  // --- Storage Keys ---
   const CART_STORAGE_KEY = 'diplon_cart_v1';
+  const AGE_GATE_STORAGE_KEY = 'diplon_age_verified_18';
 
   // --- Core Application State ---
   const state = {
@@ -54,10 +57,11 @@
   const loadMoreBtn = document.getElementById('load-more-btn');
   const scrollSentinel = document.getElementById('scroll-sentinel');
   const productModalEl = document.getElementById('product-modal');
+  const cartDrawerEl = document.getElementById('cart-drawer');
+  const ageGateModalEl = document.getElementById('age-gate-modal');
   const toastContainerEl = document.getElementById('toast-container');
   const cartBadgeEl = document.getElementById('cart-count');
   const cartToggleBtn = document.getElementById('cart-toggle-btn');
-  const cartDrawerEl = document.getElementById('cart-drawer');
 
   // --- Toast Notifications ---
   function showToast(message) {
@@ -71,7 +75,108 @@
     }, 3200);
   }
 
-  // --- Cart Persistence (US-010) ---
+  // ==========================================================================
+  // US-011: Legal 18+ Age Verification Gate
+  // ==========================================================================
+  function checkAgeGate() {
+    if (!ageGateModalEl) return;
+    try {
+      const isVerified = localStorage.getItem(AGE_GATE_STORAGE_KEY) === 'true';
+      if (isVerified) {
+        ageGateModalEl.classList.remove('open');
+        ageGateModalEl.setAttribute('aria-hidden', 'true');
+        return;
+      }
+    } catch (err) {
+      console.warn('[Diplon] Error checking age gate in localStorage:', err);
+    }
+
+    renderAgeGate();
+    ageGateModalEl.classList.add('open');
+    ageGateModalEl.setAttribute('aria-hidden', 'false');
+  }
+
+  function renderAgeGate() {
+    if (!ageGateModalEl) return;
+    ageGateModalEl.innerHTML = '';
+
+    const box = document.createElement('div');
+    box.className = 'age-gate-box';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-labelledby', 'age-gate-title');
+
+    const crest = document.createElement('div');
+    crest.className = 'age-gate-crest';
+    crest.textContent = 'D';
+
+    const title = document.createElement('h2');
+    title.id = 'age-gate-title';
+    title.className = 'age-gate-title';
+    title.textContent = 'Age Verification Required';
+
+    const notice = document.createElement('p');
+    notice.className = 'age-gate-notice';
+    notice.innerHTML = 'You must be of legal drinking age (<strong>18 years or older</strong>) in Nepal to enter Diplon and browse fine spirits.';
+
+    const actions = document.createElement('div');
+    actions.className = 'age-gate-actions';
+
+    const confirmBtn = document.createElement('button');
+    confirmBtn.className = 'age-gate-confirm-btn';
+    confirmBtn.type = 'button';
+    confirmBtn.textContent = 'I am 18 or Older — Enter Store';
+    confirmBtn.addEventListener('click', () => {
+      try {
+        localStorage.setItem(AGE_GATE_STORAGE_KEY, 'true');
+      } catch (err) {
+        console.warn('[Diplon] Failed saving age verification:', err);
+      }
+      ageGateModalEl.classList.remove('open');
+      ageGateModalEl.setAttribute('aria-hidden', 'true');
+      showToast('Welcome to Diplon Fine Spirits & Drinks.');
+    });
+
+    const denyBtn = document.createElement('button');
+    denyBtn.className = 'age-gate-deny-btn';
+    denyBtn.type = 'button';
+    denyBtn.textContent = 'I am Under 18 — Exit';
+    denyBtn.addEventListener('click', () => {
+      box.innerHTML = '';
+      const deniedCrest = document.createElement('div');
+      deniedCrest.className = 'age-gate-crest';
+      deniedCrest.style.borderColor = 'var(--danger)';
+      deniedCrest.style.color = 'var(--danger)';
+      deniedCrest.textContent = '✕';
+
+      const deniedTitle = document.createElement('h2');
+      deniedTitle.className = 'age-gate-title';
+      deniedTitle.style.color = 'var(--danger)';
+      deniedTitle.textContent = 'Access Denied';
+
+      const deniedMsg = document.createElement('p');
+      deniedMsg.className = 'age-gate-notice';
+      deniedMsg.textContent = 'We are sorry, but individuals under 18 years of age are legally prohibited from browsing or purchasing alcohol in Nepal.';
+
+      box.appendChild(deniedCrest);
+      box.appendChild(deniedTitle);
+      box.appendChild(deniedMsg);
+    });
+
+    actions.appendChild(confirmBtn);
+    actions.appendChild(denyBtn);
+
+    box.appendChild(crest);
+    box.appendChild(title);
+    box.appendChild(notice);
+    box.appendChild(actions);
+
+    ageGateModalEl.appendChild(box);
+  }
+
+  // ==========================================================================
+  // US-010: Cart Persistence & Drawer Logic
+  // ==========================================================================
   function loadCartFromStorage() {
     try {
       const saved = localStorage.getItem(CART_STORAGE_KEY);
@@ -95,7 +200,6 @@
     }
   }
 
-  // --- Cart Drawer Rendering & Logic (US-010) ---
   function updateCartBadge() {
     if (!cartBadgeEl) return;
     const count = state.cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -312,7 +416,9 @@
     return true;
   }
 
-  // --- Router & URL Navigation (US-008) ---
+  // ==========================================================================
+  // US-008 & US-009: Routing & Product Detail Modal
+  // ==========================================================================
   function navigateToProduct(id) {
     window.location.hash = `#product/${encodeURIComponent(id)}`;
   }
@@ -332,7 +438,6 @@
     }
   }
 
-  // --- Full Product Detail View (US-009) ---
   function openProductModal(id) {
     if (!productModalEl) return;
     const product = state.products.find(p => p.id === id);
@@ -804,6 +909,7 @@
 
   // --- Init Application ---
   async function initApp() {
+    checkAgeGate();
     loadCartFromStorage();
     updateCartBadge();
     bindEvents();

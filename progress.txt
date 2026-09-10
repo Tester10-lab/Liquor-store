@@ -174,3 +174,19 @@ Started: Thu Sep 10 2026
 - **Learnings for future iterations:**
   - Patterns discovered: Wrapping `localStorage` reads/writes in try-catch blocks safeguards against private browsing mode storage restrictions.
 ---
+
+## 2026-09-10 12:22 - US-011
+- Implemented non-bypassable legal 18+ Age Verification Gate:
+  - Modal blocks browsing on first visit before any interaction with the store.
+  - Persisted in `localStorage` under `diplon_age_verified_18`.
+  - Access Denied view displayed immediately if user selects "Under 18".
+  - Clean obsidian & champagne gold luxury crest styling matching brand aesthetic.
+- Files changed:
+  - `app.js`
+  - `styles.css`
+  - `prd.json`
+  - `progress.txt`
+- **Learnings for future iterations:**
+  - Patterns discovered: Checked age gate at the start of `initApp()` ensuring no products are interacted with prior to legal confirmation.
+---
+
