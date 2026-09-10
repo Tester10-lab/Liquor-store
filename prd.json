@@ -25,8 +25,8 @@
         "Passes the validation script from US-000"
       ],
       "priority": 2,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "16 placeholder items spanning all drink categories created with placeholder.svg"
     },
     {
       "id": "US-002",

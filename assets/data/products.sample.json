@@ -1,0 +1,178 @@
+[
+  {
+    "id": "SAMPLE-001",
+    "title": "Diplon Reserve 18 Year Single Malt",
+    "price_npr": 14500,
+    "stock_status": "In Stock",
+    "main_category": "Whisky",
+    "sub_category": "Single Malt",
+    "volume_or_size": "750ml",
+    "image_url": "assets/images/placeholder.svg",
+    "description": "Rich oak matured single malt with notes of honey, dried fruit, and a lingering peat finish."
+  },
+  {
+    "id": "SAMPLE-002",
+    "title": "Highland Crest Blended Scotch",
+    "price_npr": 4800,
+    "stock_status": "In Stock",
+    "main_category": "Whisky",
+    "sub_category": "Blended Scotch",
+    "volume_or_size": "1000ml",
+    "image_url": "assets/images/placeholder.svg",
+    "description": "Smooth approachable blended scotch featuring vanilla undertones and soft smoky spice."
+  },
+  {
+    "id": "SAMPLE-003",
+    "title": "Artic Diamond Crystal Vodka",
+    "price_npr": 3600,
+    "stock_status": "In Stock",
+    "main_category": "Vodka",
+    "sub_category": "Pure Grain Vodka",
+    "volume_or_size": "750ml",
+    "image_url": "assets/images/placeholder.svg",
+    "description": "Quadruple distilled winter grain vodka with an exceptionally clean, velvety mouthfeel."
+  },
+  {
+    "id": "SAMPLE-004",
+    "title": "Chateau Diplon Grand Cru Cabernet Sauvignon",
+    "price_npr": 7200,
+    "stock_status": "In Stock",
+    "main_category": "Wine",
+    "sub_category": "Red Wine",
+    "volume_or_size": "750ml",
+    "image_url": "assets/images/placeholder.svg",
+    "description": "Full-bodied Bordeaux blend expressing blackberry, cassis, cedar, and velvety tannins."
+  },
+  {
+    "id": "SAMPLE-005",
+    "title": "Villa Rosa Marlborough Sauvignon Blanc",
+    "price_npr": 3900,
+    "stock_status": "In Stock",
+    "main_category": "Wine",
+    "sub_category": "White Wine",
+    "volume_or_size": "750ml",
+    "image_url": "assets/images/placeholder.svg",
+    "description": "Crisp aromatic white wine bursting with passionfruit, lime zest, and mineral acidity."
+  },
+  {
+    "id": "SAMPLE-006",
+    "title": "Diplon Amber Craft IPA",
+    "price_npr": 450,
+    "stock_status": "In Stock",
+    "main_category": "Beer",
+    "sub_category": "Craft Beer",
+    "volume_or_size": "500ml",
+    "image_url": "assets/images/placeholder.svg",
+    "description": "Hop-forward India Pale Ale with citrus aromatics, pine notes, and a balanced bitter malt finish."
+  },
+  {
+    "id": "SAMPLE-007",
+    "title": "Alpine Golden Premium Lager Can 6-Pack",
+    "price_npr": 1800,
+    "stock_status": "In Stock",
+    "main_category": "Beer",
+    "sub_category": "Lager",
+    "volume_or_size": "330ml x 6",
+    "image_url": "assets/images/placeholder.svg",
+    "description": "Crisp, ultra-refreshing European style lager brewed from premium two-row barley."
+  },
+  {
+    "id": "SAMPLE-008",
+    "title": "Isla Negra Dark Spiced Rum",
+    "price_npr": 3200,
+    "stock_status": "In Stock",
+    "main_category": "Rum",
+    "sub_category": "Spiced Rum",
+    "volume_or_size": "750ml",
+    "image_url": "assets/images/placeholder.svg",
+    "description": "Aged Caribbean rum infused with cinnamon, clove, Madagascar vanilla, and caramel."
+  },
+  {
+    "id": "SAMPLE-009",
+    "title": "Botanical Heritage London Dry Gin",
+    "price_npr": 4100,
+    "stock_status": "In Stock",
+    "main_category": "Gin",
+    "sub_category": "Dry Gin",
+    "volume_or_size": "750ml",
+    "image_url": "assets/images/placeholder.svg",
+    "description": "Distilled with 12 hand-picked botanicals including Tuscan juniper, coriander seeds, and angelica root."
+  },
+  {
+    "id": "SAMPLE-010",
+    "title": "Royal Oak Napoleon VSOP Brandy",
+    "price_npr": 5600,
+    "stock_status": "In Stock",
+    "main_category": "Brandy",
+    "sub_category": "VSOP",
+    "volume_or_size": "700ml",
+    "image_url": "assets/images/placeholder.svg",
+    "description": "Aged in Limousin oak casks, delivering warm aromas of toasted brioche, plum, and soft leather."
+  },
+  {
+    "id": "SAMPLE-011",
+    "title": "Velvet Cafe Espresso Liqueur",
+    "price_npr": 2900,
+    "stock_status": "In Stock",
+    "main_category": "Liqueurs",
+    "sub_category": "Coffee Liqueur",
+    "volume_or_size": "750ml",
+    "image_url": "assets/images/placeholder.svg",
+    "description": "Rich artisanal coffee liqueur crafted from freshly roasted Arabica beans and dark rum."
+  },
+  {
+    "id": "SAMPLE-012",
+    "title": "Kyoto Blossom Junmai Daiginjo Sake",
+    "price_npr": 6800,
+    "stock_status": "In Stock",
+    "main_category": "Japanese Liquors",
+    "sub_category": "Sake",
+    "volume_or_size": "720ml",
+    "image_url": "assets/images/placeholder.svg",
+    "description": "Milled to 50% purity, offering delicate aromas of white peach, melon, and spring water clarity."
+  },
+  {
+    "id": "SAMPLE-013",
+    "title": "Artisan Botanical Indian Tonic Water 4-Pack",
+    "price_npr": 850,
+    "stock_status": "In Stock",
+    "main_category": "Mixers",
+    "sub_category": "Tonic",
+    "volume_or_size": "200ml x 4",
+    "image_url": "assets/images/placeholder.svg",
+    "description": "Natural quinine tonic with subtle citrus botanical oils, low sugar, and crisp fine bubbles."
+  },
+  {
+    "id": "SAMPLE-014",
+    "title": "Sparkling Blood Orange Italian Soda",
+    "price_npr": 350,
+    "stock_status": "In Stock",
+    "main_category": "Beverages",
+    "sub_category": "Sparkling",
+    "volume_or_size": "330ml",
+    "image_url": "assets/images/placeholder.svg",
+    "description": "Refreshing sparkling beverage made with sun-ripened Sicilian blood oranges."
+  },
+  {
+    "id": "SAMPLE-015",
+    "title": "Himalayan Glacier Spring Water 1L",
+    "price_npr": 120,
+    "stock_status": "In Stock",
+    "main_category": "Beverages",
+    "sub_category": "Mineral Water",
+    "volume_or_size": "1000ml",
+    "image_url": "assets/images/placeholder.svg",
+    "description": "Naturally filtered pristine spring water bottled straight from high-altitude Himalayan springs."
+  },
+  {
+    "id": "SAMPLE-016",
+    "title": "Diplon Cellar Master Rare Cask Whisky",
+    "price_npr": 28000,
+    "stock_status": "Out of Stock",
+    "main_category": "Whisky",
+    "sub_category": "Rare Cask",
+    "volume_or_size": "750ml",
+    "image_url": "assets/images/placeholder.svg",
+    "description": "Collector release single cask expression aged 25 years in seasoned Oloroso sherry butts."
+  }
+]

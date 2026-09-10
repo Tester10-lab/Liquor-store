@@ -26,3 +26,17 @@ Started: Thu Sep 10 2026
   - Gotchas encountered: Ensure any future JSON datasets (like `products.sample.json` and `products.json`) are placed in `assets/data/` so the validator automatically detects and checks them.
   - Useful context: `node --check` catches JS syntax errors without running the script or needing heavy linters.
 ---
+
+## 2026-09-10 10:48 - US-001
+- Generated `assets/images/placeholder.svg` (scalable vector bottle placeholder).
+- Created `assets/data/products.sample.json` with 16 fake drinks spanning Whisky, Vodka, Wine, Beer, Rum, Gin, Brandy, Liqueurs, Japanese Liquors, Mixers, and Beverages.
+- Verified cleanly against validation suite.
+- Files changed:
+  - `assets/images/placeholder.svg`
+  - `assets/data/products.sample.json`
+  - `prd.json`
+- **Learnings for future iterations:**
+  - Patterns discovered: Vector SVG placeholder avoids binary image dependencies and loads instantly.
+  - Gotchas encountered: None.
+  - Useful context: Sample schema mirrors future `products.json` schema exactly.
+---
