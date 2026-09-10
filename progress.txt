@@ -158,3 +158,19 @@ Started: Thu Sep 10 2026
 - **Learnings for future iterations:**
   - Patterns discovered: `addToCart()` serves as single authority for cart mutations, performing stock re-checks regardless of whether added from grid or modal.
 ---
+
+## 2026-09-10 12:19 - US-010
+- Built slide-out Cart Drawer and persistence in `app.js` and `styles.css`:
+  - Persistent state in `localStorage` under versioned key `diplon_cart_v1`.
+  - Slide-out drawer with backdrop blur and smooth transition.
+  - Item list displaying thumbnails, titles, unit prices, quantity increment/decrement controls, and remove buttons.
+  - Financial calculations: subtotal, dynamic delivery estimate (free over रू 5,000; रू 250 standard), and total order.
+  - Live cart count badge update on header cart button.
+  - Safe stock re-check on add-to-cart.
+- Files changed:
+  - `app.js`
+  - `styles.css`
+  - `prd.json`
+- **Learnings for future iterations:**
+  - Patterns discovered: Wrapping `localStorage` reads/writes in try-catch blocks safeguards against private browsing mode storage restrictions.
+---

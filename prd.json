@@ -146,8 +146,8 @@
         "Cart persists to localStorage under a versioned schema key"
       ],
       "priority": 11,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Slide-out cart drawer, quantity editing, remove item, subtotal/delivery calculations, diplon_cart_v1 localStorage persistence"
     },
     {
       "id": "US-011",
