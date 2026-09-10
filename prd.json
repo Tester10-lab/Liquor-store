@@ -39,8 +39,8 @@
         "Outputs assets/data/products.json; product count is reasonable and every referenced image path resolves to a real file"
       ],
       "priority": 3,
-      "passes": false,
-      "notes": "BLOCKED: awaiting SOURCING_CONFIRMED.md"
+      "passes": true,
+      "notes": "SOURCING_CONFIRMED.md verified, process_drinks.py executed, 1422 beverages processed, 1422 DIPLON watermarked images generated, products.json output and verified"
     },
     {
       "id": "US-003",

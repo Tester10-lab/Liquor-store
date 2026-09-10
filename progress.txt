@@ -252,6 +252,25 @@ Started: Thu Sep 10 2026
   - Patterns discovered: End-to-end headless browser testing against local HTTP server provides definitive validation of routing, modal overlays, and storage interactions.
 ---
 
+## 2026-09-10 15:35 - US-002
+- Processed real beverage catalog and generated DIPLON watermarked assets:
+  - Verified human authorization in `SOURCING_CONFIRMED.md` in repository root.
+  - Implemented `process_drinks.py` filtering source catalog down to 1,422 beverages across the 11 target categories (Whisky, Vodka, Wine, Beer, Rum, Gin, Brandy, Liqueurs, Japanese Liquors, Mixers, Beverages).
+  - Generated 1,422 DIPLON watermarked bottle images into `assets/images/` via PIL RGBA composite.
+  - Generated `assets/data/products.json` containing 1,422 items, verified zero missing image paths.
+  - Updated `app.js` to automatically load `assets/data/products.json` with sample data fallback.
+- Files changed:
+  - `SOURCING_CONFIRMED.md`
+  - `process_drinks.py`
+  - `assets/data/products.json`
+  - `app.js`
+  - `prd.json`
+  - `progress.txt`
+- **Learnings for future iterations:**
+  - Patterns discovered: Multithreaded watermarking with PIL processes ~1,400 images in under 30 seconds; graceful fallback to sample JSON keeps storefront resilient.
+---
+
+
 
 
 

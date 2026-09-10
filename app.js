@@ -1516,8 +1516,11 @@
     bindEvents();
 
     try {
-      // US-001 placeholder dataset until US-002 unblocks
-      const response = await fetch('assets/data/products.sample.json');
+      // Real catalog when available (US-002), with sample fallback
+      let response = await fetch('assets/data/products.json').catch(() => null);
+      if (!response || !response.ok) {
+        response = await fetch('assets/data/products.sample.json');
+      }
       if (!response.ok) throw new Error(`HTTP ${response.status} loading catalog`);
       const data = await response.json();
       state.products = data;
@@ -1527,7 +1530,7 @@
       // Check initial URL hash for direct product link (US-008)
       handleRoute();
 
-      console.log(`[Diplon] Initialized with ${data.length} sample products.`);
+      console.log(`[Diplon] Initialized with ${data.length} products.`);
     } catch (err) {
       console.error('[Diplon] Failed to load catalog:', err);
       if (gridEl) {
