@@ -1,0 +1,13 @@
+# Ralph Progress Log
+Started: Thu Sep 10 2026
+---
+
+## Codebase Patterns
+- Data sourcing gate: do NOT read from or watermark real source data without SOURCING_CONFIRMED.md.
+- Age verification gate is strictly 18+.
+- Every product has a stable URL (hash or path-based).
+- Never use raw innerHTML for product text (always textContent or escape).
+- Stock re-checked at add-to-cart and at checkout.
+- Cash on Delivery (COD) is the only active checkout method; digital wallets/cards are inactive coming-soon placeholders.
+
+---

@@ -1,0 +1,218 @@
+{
+  "project": "Diplon",
+  "branchName": "ralph/diplon-build",
+  "description": "Diplon — luxury liquor/drinks e-commerce storefront (vanilla HTML/CSS/JS + Python data pipeline)",
+  "userStories": [
+    {
+      "id": "US-000",
+      "title": "Bootstrap validation script",
+      "description": "As a developer, I need a way to validate work before committing, since this repo has no existing test or typecheck framework.",
+      "acceptanceCriteria": [
+        "A validation script exists (e.g. scripts/validate.sh) that checks: any JSON under assets/data is valid JSON, and every JS file passes `node --check`",
+        "Script runs cleanly against the current repo state"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-001",
+      "title": "Placeholder product dataset",
+      "description": "As a developer, I need sample data so all UI and logic work can proceed without depending on the real catalog import.",
+      "acceptanceCriteria": [
+        "assets/data/products.sample.json with 15-20 fake products spanning Whisky, Vodka, Wine, Beer, Rum, Gin, Brandy, Liqueurs, Japanese Liquors, Mixers, Beverages",
+        "Simple placeholder images referenced (generated locally, not real product photos)",
+        "Passes the validation script from US-000"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-002",
+      "title": "Real catalog import (gated)",
+      "description": "As the site owner, I need the real product catalog processed and watermarked, but only once its commercial-use rights are confirmed.",
+      "acceptanceCriteria": [
+        "FIRST: check whether SOURCING_CONFIRMED.md exists in the repo root. If it does not exist, do NOT proceed — leave passes:false, set this story's notes field to 'BLOCKED: awaiting SOURCING_CONFIRMED.md', and move on to the next story instead",
+        "If SOURCING_CONFIRMED.md exists: process_drinks.py filters the real source data to Whisky, Vodka, Wine, Beer, Rum, Gin, Brandy, Liqueurs, Japanese Liquors, Mixers, Beverages only",
+        "Generates 'DIPLON'-watermarked images into assets/images/",
+        "Outputs assets/data/products.json; product count is reasonable and every referenced image path resolves to a real file"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-003",
+      "title": "index.html structure",
+      "description": "As a user, I need the page skeleton: nav, hero, category bar, product grid, and containers for the modal/cart/checkout.",
+      "acceptanceCriteria": [
+        "Nav: logo, search bar, category quick links, cart badge",
+        "Hero banner, category selector bar",
+        "Product grid container, plus empty containers for product modal, cart drawer, checkout modal, age-gate modal",
+        "Footer with customer service / legal / newsletter sections",
+        "Passes validation script"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-004",
+      "title": "Design system (styles.css)",
+      "description": "As a user, I should see a coherent luxury visual identity across the whole site.",
+      "acceptanceCriteria": [
+        "CSS variables for the palette (#0b0e14, #121721, #d4af37, #f3c649) and elevation/transition tokens",
+        "Outfit + Cinzel type pairing applied to body/headers respectively",
+        "Glassmorphic card components with hover lift",
+        "Responsive layout for desktop/tablet/mobile"
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-005",
+      "title": "App state core (app.js)",
+      "description": "As a developer, I need central state management before building features on top of it.",
+      "acceptanceCriteria": [
+        "State for: products (from products.sample.json until US-002 unblocks), active filters, search query, cart items, pagination",
+        "Renders the product grid from state using placeholder data",
+        "Passes validation script"
+      ],
+      "priority": 6,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-006",
+      "title": "Catalog filtering and search",
+      "description": "As a shopper, I want to narrow down 1,000+ products quickly.",
+      "acceptanceCriteria": [
+        "Category pills filter the grid",
+        "Price sort: low-high, high-low, name A-Z",
+        "Volume/size filter and in-stock toggle",
+        "Real-time search across title, description, category"
+      ],
+      "priority": 7,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-007",
+      "title": "Virtualized/paginated grid",
+      "description": "As a shopper, I want the catalog to stay smooth with 1,400+ items.",
+      "acceptanceCriteria": [
+        "Grid renders only visible items (virtualized) or paginates in reasonable chunks",
+        "No noticeable jank scrolling through the placeholder dataset expanded to a few hundred synthetic rows for testing"
+      ],
+      "priority": 8,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-008",
+      "title": "Per-product routing",
+      "description": "As a shopper, I want to share or bookmark a link directly to one product.",
+      "acceptanceCriteria": [
+        "Each product has a stable URL (hash-based or history API)",
+        "Loading that URL directly opens the right product detail view",
+        "Browser back/forward works sensibly"
+      ],
+      "priority": 9,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-009",
+      "title": "Product detail view",
+      "description": "As a shopper, I want full detail on a product before buying.",
+      "acceptanceCriteria": [
+        "Shows image, volume/size, tasting notes/description, stock indicator",
+        "Quantity selector and add-to-cart",
+        "All product-derived text rendered via textContent or an escaping helper, never raw innerHTML"
+      ],
+      "priority": 10,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-010",
+      "title": "Cart",
+      "description": "As a shopper, I want a persistent cart I can review and edit.",
+      "acceptanceCriteria": [
+        "Slide-out drawer: subtotal, tax/delivery estimate, quantity edit, remove item",
+        "Add-to-cart re-checks current stock before adding (not just the value at page load)",
+        "Cart persists to localStorage under a versioned schema key"
+      ],
+      "priority": 11,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-011",
+      "title": "Age verification gate",
+      "description": "As the site owner, I need an age gate before any browsing.",
+      "acceptanceCriteria": [
+        "Modal blocks the site on first visit, gate is 18+ (not a toggle/choice)",
+        "Persisted in localStorage so it doesn't reappear every visit"
+      ],
+      "priority": 12,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-012",
+      "title": "Cash on Delivery checkout",
+      "description": "As a shopper, I want to complete a real order with COD.",
+      "acceptanceCriteria": [
+        "Checkout modal collects delivery details",
+        "COD is fully functional end-to-end and produces an order confirmation",
+        "Order re-verifies stock for every cart line before confirming"
+      ],
+      "priority": 13,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-013",
+      "title": "eSewa / Khalti / Card placeholders",
+      "description": "As the site owner, I want these payment options visible but not falsely functional yet.",
+      "acceptanceCriteria": [
+        "eSewa, Khalti, and Card appear as checkout options, visually marked 'Coming soon' / disabled",
+        "Selecting them does not simulate a successful payment or produce an order confirmation",
+        "No client-side code attempts real key exchange or payment verification — that requires a backend, which is out of scope for this story"
+      ],
+      "priority": 14,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-014",
+      "title": "Accessibility pass",
+      "description": "As a shopper using a keyboard or screen reader, I should be able to use the site.",
+      "acceptanceCriteria": [
+        "Modals trap focus while open and restore it on close",
+        "Interactive controls have ARIA labels",
+        "Full keyboard navigation through nav, grid, and cart"
+      ],
+      "priority": 15,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-015",
+      "title": "Manual verification pass",
+      "description": "As the site owner, I want confirmation the whole flow actually works before calling this done.",
+      "acceptanceCriteria": [
+        "Local server boots; age gate appears and unlocks correctly",
+        "Search and category filters return correct results",
+        "A product's direct URL (from US-008) loads the right detail view",
+        "Full cart -> COD checkout completes end-to-end with a confirmation shown"
+      ],
+      "priority": 16,
+      "passes": false,
+      "notes": ""
+    }
+  ]
+}
