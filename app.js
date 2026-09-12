@@ -268,11 +268,10 @@
     denyBtn.addEventListener('click', () => {
       card.innerHTML = '';
       const deniedTitle = document.createElement('h2');
-      deniedTitle.className = 'age-gate-title';
-      deniedTitle.style.color = 'var(--danger)';
+      deniedTitle.className = 'age-gate-denied-title';
       deniedTitle.textContent = 'Access Restricted';
       const deniedMsg = document.createElement('p');
-      deniedMsg.className = 'age-gate-desc';
+      deniedMsg.className = 'age-gate-denied-desc';
       deniedMsg.textContent = 'In compliance with the laws of Nepal, sale of alcoholic beverages is strictly prohibited to individuals under 18 years of age.';
       card.appendChild(deniedTitle);
       card.appendChild(deniedMsg);
@@ -428,33 +427,98 @@
   }
 
   // Update Category Sidebar Count Badges
-  function updateCategoryBadges() {
+  const CATEGORIES = [
+    { key: 'All', label: 'All Drinks' },
+    { key: 'Whisky', label: 'Whisky' },
+    { key: 'Wine', label: 'Wine' },
+    { key: 'Beer', label: 'Beer' },
+    { key: 'Vodka', label: 'Vodka' },
+    { key: 'Rum', label: 'Rum' },
+    { key: 'Gin', label: 'Gin' },
+    { key: 'Brandy', label: 'Brandy' },
+    { key: 'Liqueurs', label: 'Liqueurs' },
+    { key: 'Japanese Liquors', label: 'Japanese Liquors' },
+    { key: 'Mixers', label: 'Mixers' },
+    { key: 'Beverages', label: 'Beverages' }
+  ];
+
+  const DRAWER_ITEMS = [
+    { nav: 'All', label: 'HOME / ALL COLLECTIONS', href: '#all' },
+    { nav: 'Whisky', label: 'WHISKY RESERVE', href: '#whisky' },
+    { nav: 'Wine', label: 'CELLAR WINES', href: '#wine' },
+    { nav: 'Beer', label: 'CRAFT BEERS', href: '#beer' },
+    { nav: 'Vodka', label: 'VODKA', href: '#vodka' },
+    { nav: 'Rum', label: 'RUM', href: '#rum' },
+    { nav: 'Gin', label: 'GIN & BOTANICALS', href: '#gin' },
+    { nav: 'Brandy', label: 'BRANDY & COGNAC', href: '#brandy' },
+    { nav: 'Liqueurs', label: 'LIQUEURS', href: '#liqueurs' },
+    { nav: 'Japanese Liquors', label: 'JAPANESE SPIRITS', href: '#japanese' }
+  ];
+
+  // Dynamic Sidebar Categories Builder
+  function renderSidebarCategories() {
+    const listEl = document.getElementById('category-sidebar-list');
+    if (!listEl) return;
+    listEl.innerHTML = '';
+
     const counts = { All: state.products.length };
     state.products.forEach(p => {
       const cat = p.main_category || 'Other';
       counts[cat] = (counts[cat] || 0) + 1;
     });
 
-    const badgeMap = {
-      All: 'badge-all',
-      Whisky: 'badge-whisky',
-      Wine: 'badge-wine',
-      Beer: 'badge-beer',
-      Vodka: 'badge-vodka',
-      Rum: 'badge-rum',
-      Gin: 'badge-gin',
-      Brandy: 'badge-brandy',
-      Liqueurs: 'badge-liqueurs',
-      'Japanese Liquors': 'badge-japanese',
-      Mixers: 'badge-mixers',
-      Beverages: 'badge-beverages'
-    };
+    CATEGORIES.forEach(item => {
+      const li = document.createElement('li');
+      li.className = `cat-item ${state.filters.category === item.key ? 'active' : ''}`;
+      li.setAttribute('data-cat', item.key);
 
-    Object.keys(badgeMap).forEach(cat => {
-      const el = document.getElementById(badgeMap[cat]);
-      if (el) {
-        el.textContent = (counts[cat] || 0).toLocaleString();
-      }
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cat-link';
+
+      const labelSpan = document.createElement('span');
+      labelSpan.textContent = item.label;
+
+      const badgeSpan = document.createElement('span');
+      badgeSpan.className = 'cat-badge';
+      badgeSpan.textContent = (counts[item.key] || 0).toLocaleString();
+
+      btn.appendChild(labelSpan);
+      btn.appendChild(badgeSpan);
+
+      btn.addEventListener('click', () => {
+        selectCategory(item.key);
+      });
+
+      li.appendChild(btn);
+      listEl.appendChild(li);
+    });
+  }
+
+  // Dynamic Slide-out Drawer Navigation Builder
+  function renderDrawerMenu() {
+    const listEl = document.querySelector('.drawer-menu-list');
+    if (!listEl) return;
+    listEl.innerHTML = '';
+
+    DRAWER_ITEMS.forEach(item => {
+      const li = document.createElement('li');
+      li.className = `menu-item ${state.filters.category === item.nav ? 'active' : ''}`;
+
+      const a = document.createElement('a');
+      a.href = item.href;
+      a.className = 'drawer-link';
+      a.setAttribute('data-nav', item.nav);
+      a.textContent = item.label;
+
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        selectCategory(item.nav);
+        closeNavDrawer();
+      });
+
+      li.appendChild(a);
+      listEl.appendChild(li);
     });
   }
 
@@ -545,17 +609,12 @@
 
     if (slice.length === 0) {
       const emptyBox = document.createElement('div');
-      emptyBox.style.gridColumn = '1 / -1';
-      emptyBox.style.textAlign = 'center';
-      emptyBox.style.padding = '60px 20px';
-      emptyBox.style.color = 'var(--text-muted)';
+      emptyBox.className = 'empty-catalog-box';
       const h3 = document.createElement('h3');
-      h3.style.fontFamily = 'var(--font-serif)';
-      h3.style.color = 'var(--accent-gold)';
-      h3.style.fontSize = '1.4rem';
-      h3.style.marginBottom = '10px';
+      h3.className = 'empty-catalog-title';
       h3.textContent = 'No matching spirits discovered';
       const p = document.createElement('p');
+      p.className = 'empty-catalog-desc';
       p.textContent = 'Try adjusting your category, bottle size, or price filters.';
       emptyBox.appendChild(h3);
       emptyBox.appendChild(p);
@@ -849,9 +908,7 @@
 
     if (state.cart.length === 0) {
       const empty = document.createElement('div');
-      empty.style.textAlign = 'center';
-      empty.style.padding = '60px 20px';
-      empty.style.color = 'var(--text-muted)';
+      empty.className = 'cart-empty-message';
       empty.textContent = 'Your cart is empty.';
       itemsWrap.appendChild(empty);
     } else {
@@ -885,8 +942,8 @@
         decBtn.onclick = () => updateCartQuantity(item.id, item.quantity - 1);
 
         const qtySpan = document.createElement('span');
+        qtySpan.className = 'qty-val';
         qtySpan.textContent = String(item.quantity);
-        qtySpan.style.margin = '0 6px';
 
         const incBtn = document.createElement('button');
         incBtn.className = 'cart-qty-btn';
@@ -980,28 +1037,24 @@
     checkoutModalEl.innerHTML = '';
 
     const card = document.createElement('div');
-    card.className = 'modal-card';
-    card.style.maxWidth = '640px';
+    card.className = 'modal-card checkout-card';
 
     const closeBtn = document.createElement('button');
     closeBtn.className = 'modal-close-btn';
     closeBtn.innerHTML = '&times;';
+    closeBtn.setAttribute('aria-label', 'Close Checkout');
     closeBtn.onclick = closeCheckoutModal;
 
     const title = document.createElement('h2');
-    title.style.fontFamily = 'var(--font-serif)';
-    title.style.color = 'var(--accent-gold-bright)';
-    title.style.fontSize = '1.8rem';
-    title.style.marginBottom = '8px';
+    title.className = 'checkout-title';
     title.textContent = 'Kathmandu Express Checkout';
 
     const desc = document.createElement('p');
-    desc.style.fontSize = '0.9rem';
-    desc.style.color = 'var(--text-muted)';
-    desc.style.marginBottom = '24px';
+    desc.className = 'checkout-desc';
     desc.textContent = 'Enter delivery details for Cash on Delivery (COD). Stock is verified upon order dispatch.';
 
     const form = document.createElement('form');
+    form.className = 'checkout-form';
     form.onsubmit = e => {
       e.preventDefault();
       handleOrderSubmission(form);
@@ -1012,62 +1065,62 @@
     const grandTotal = subtotal + deliveryFee;
 
     form.innerHTML = `
-      <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px;">
-        <div>
-          <label style="display:block; font-size: 0.85rem; color: var(--accent-gold); margin-bottom: 4px;">Full Name *</label>
-          <input type="text" id="chk-name" required placeholder="E.g. Siddharth Thapa" style="width: 100%; background: #1c1815; border: 1px solid var(--accent-gold-border); border-radius: 4px; padding: 10px; color: #fff;">
+      <div class="checkout-fields-group">
+        <div class="checkout-field">
+          <label class="checkout-label" for="chk-name">Full Name *</label>
+          <input type="text" id="chk-name" class="checkout-input" required placeholder="E.g. Siddharth Thapa">
         </div>
-        <div>
-          <label style="display:block; font-size: 0.85rem; color: var(--accent-gold); margin-bottom: 4px;">Phone Number (Nepal) *</label>
-          <input type="tel" id="chk-phone" required placeholder="98XXXXXXXX" style="width: 100%; background: #1c1815; border: 1px solid var(--accent-gold-border); border-radius: 4px; padding: 10px; color: #fff;">
+        <div class="checkout-field">
+          <label class="checkout-label" for="chk-phone">Phone Number (Nepal) *</label>
+          <input type="tel" id="chk-phone" class="checkout-input" required placeholder="98XXXXXXXX">
         </div>
-        <div>
-          <label style="display:block; font-size: 0.85rem; color: var(--accent-gold); margin-bottom: 4px;">Valley District *</label>
-          <select id="chk-district" style="width: 100%; background: #1c1815; border: 1px solid var(--accent-gold-border); border-radius: 4px; padding: 10px; color: #fff;">
+        <div class="checkout-field">
+          <label class="checkout-label" for="chk-district">Valley District *</label>
+          <select id="chk-district" class="checkout-select">
             <option value="Kathmandu">Kathmandu</option>
             <option value="Lalitpur">Lalitpur</option>
             <option value="Bhaktapur">Bhaktapur</option>
           </select>
         </div>
-        <div>
-          <label style="display:block; font-size: 0.85rem; color: var(--accent-gold); margin-bottom: 4px;">Street &amp; Landmark Address *</label>
-          <input type="text" id="chk-address" required placeholder="E.g. Jhamsikhel Ward 3, Near British School" style="width: 100%; background: #1c1815; border: 1px solid var(--accent-gold-border); border-radius: 4px; padding: 10px; color: #fff;">
+        <div class="checkout-field">
+          <label class="checkout-label" for="chk-address">Street &amp; Landmark Address *</label>
+          <input type="text" id="chk-address" class="checkout-input" required placeholder="E.g. Jhamsikhel Ward 3, Near British School">
         </div>
-        <div>
-          <label style="display:block; font-size: 0.85rem; color: var(--accent-gold); margin-bottom: 4px;">Payment Method</label>
-          <div style="background: #1c1815; border: 1px solid var(--accent-gold); border-radius: 4px; padding: 12px; display: flex; align-items: center; justify-content: space-between;">
-            <label style="display: flex; align-items: center; gap: 8px; color: var(--accent-gold-bright); font-weight: 600;">
+        <div class="checkout-field">
+          <label class="checkout-label">Payment Method</label>
+          <div class="checkout-payment-box">
+            <label class="checkout-payment-label">
               <input type="radio" name="pay" checked> Cash on Delivery (COD)
             </label>
-            <span style="font-size: 0.78rem; background: var(--accent-gold-dim); color: var(--accent-gold); padding: 2px 8px; border-radius: 4px;">Active</span>
+            <span class="checkout-payment-tag">Active</span>
           </div>
-          <div style="margin-top: 8px; display: flex; gap: 8px;">
-            <div style="flex: 1; opacity: 0.45; border: 1px dashed var(--text-dim); border-radius: 4px; padding: 8px; text-align: center; font-size: 0.8rem; cursor: not-allowed;" title="Digital wallets integration coming soon">
+          <div class="checkout-wallets-row">
+            <div class="checkout-wallet-disabled" title="Digital wallets integration coming soon">
               eSewa (Coming soon)
             </div>
-            <div style="flex: 1; opacity: 0.45; border: 1px dashed var(--text-dim); border-radius: 4px; padding: 8px; text-align: center; font-size: 0.8rem; cursor: not-allowed;" title="Card gateway coming soon">
+            <div class="checkout-wallet-disabled" title="Card gateway coming soon">
               Khalti (Coming soon)
             </div>
           </div>
         </div>
       </div>
 
-      <div style="background: #120e0c; border: 1px solid var(--accent-gold-border); border-radius: 6px; padding: 16px; margin-bottom: 20px;">
-        <div style="display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 6px;">
+      <div class="checkout-summary-box">
+        <div class="checkout-summary-line">
           <span>Subtotal (${state.cart.length} item lines)</span>
           <span>${formatPrice(subtotal)}</span>
         </div>
-        <div style="display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 8px;">
+        <div class="checkout-summary-line">
           <span>Delivery Fee</span>
           <span>${deliveryFee === 0 ? 'FREE' : formatPrice(deliveryFee)}</span>
         </div>
-        <div style="display: flex; justify-content: space-between; font-family: var(--font-condensed); font-size: 1.3rem; font-weight: 700; color: var(--accent-gold-bright); border-top: 1px solid rgba(212,175,55,0.15); padding-top: 8px;">
+        <div class="checkout-summary-total">
           <span>Payable Amount</span>
           <span>${formatPrice(grandTotal)}</span>
         </div>
       </div>
 
-      <button type="submit" style="width: 100%; background: var(--accent-gold); color: #120e0c; font-family: var(--font-condensed); font-size: 1.2rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 14px; border: none; border-radius: 4px; cursor: pointer;">
+      <button type="submit" class="checkout-confirm-btn">
         Confirm Cash on Delivery Order
       </button>
     `;
@@ -1103,51 +1156,37 @@
     // Render Confirmation Screen
     checkoutModalEl.innerHTML = '';
     const card = document.createElement('div');
-    card.className = 'modal-card';
-    card.style.maxWidth = '600px';
-    card.style.textAlign = 'center';
+    card.className = 'modal-card order-confirm-card';
 
     const closeBtn = document.createElement('button');
     closeBtn.className = 'modal-close-btn';
     closeBtn.innerHTML = '&times;';
+    closeBtn.setAttribute('aria-label', 'Close Order Receipt');
     closeBtn.onclick = closeCheckoutModal;
 
     const checkIcon = document.createElement('div');
-    checkIcon.style.fontSize = '3.5rem';
-    checkIcon.style.color = 'var(--accent-gold-bright)';
-    checkIcon.style.marginBottom = '12px';
+    checkIcon.className = 'order-confirm-icon';
     checkIcon.textContent = '✓';
 
     const confTitle = document.createElement('h2');
-    confTitle.style.fontFamily = 'var(--font-serif)';
-    confTitle.style.color = 'var(--accent-gold-bright)';
-    confTitle.style.fontSize = '1.8rem';
-    confTitle.style.marginBottom = '6px';
+    confTitle.className = 'order-confirm-title';
     confTitle.textContent = 'Order Confirmed';
 
     const orderNum = document.createElement('p');
-    orderNum.style.fontFamily = 'var(--font-condensed)';
-    orderNum.style.fontSize = '1.15rem';
-    orderNum.style.letterSpacing = '1.5px';
-    orderNum.style.color = 'var(--accent-gold)';
-    orderNum.style.marginBottom = '16px';
+    orderNum.className = 'order-receipt-num';
     orderNum.textContent = `Order Receipt: #${orderId}`;
 
     const receiptBox = document.createElement('div');
-    receiptBox.style.background = '#120e0c';
-    receiptBox.style.border = '1px solid var(--accent-gold-border)';
-    receiptBox.style.borderRadius = '6px';
-    receiptBox.style.padding = '18px';
-    receiptBox.style.textAlign = 'left';
-    receiptBox.style.fontSize = '0.9rem';
-    receiptBox.style.color = 'var(--text-cream)';
-    receiptBox.style.marginBottom = '24px';
+    receiptBox.className = 'order-receipt-box';
     receiptBox.innerHTML = `
       <p><strong>Recipient:</strong> ${escapeHtml(name)}</p>
       <p><strong>Contact Phone:</strong> ${escapeHtml(phone)}</p>
       <p><strong>Delivery Destination:</strong> ${escapeHtml(address)}, ${escapeHtml(district)}</p>
       <p><strong>Payment Mode:</strong> Cash on Delivery (COD)</p>
-      <p style="margin-top: 10px; border-top: 1px solid rgba(212,175,55,0.15); padding-top: 8px;"><strong>Total Payable at Doorstep:</strong> <span style="color: var(--accent-gold-bright); font-weight: bold;">${formatPrice(grandTotal)}</span></p>
+      <div class="order-receipt-total-line">
+        <strong>Total Payable at Doorstep:</strong>
+        <span class="order-receipt-total-val">${formatPrice(grandTotal)}</span>
+      </div>
     `;
 
     const doneBtn = document.createElement('button');
@@ -1378,6 +1417,16 @@
       }
     });
 
+    // Update active class in navigation drawer
+    document.querySelectorAll('.drawer-menu-list .menu-item').forEach(el => {
+      const link = el.querySelector('.drawer-link');
+      if (link && link.getAttribute('data-nav') === cat) {
+        el.classList.add('active');
+      } else {
+        el.classList.remove('active');
+      }
+    });
+
     applyFilters();
   }
 
@@ -1402,7 +1451,8 @@
       state.products = data;
       state.filteredProducts = [...data];
 
-      updateCategoryBadges();
+      renderSidebarCategories();
+      renderDrawerMenu();
       renderGrid();
       updateResultsInfo();
 
