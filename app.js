@@ -321,6 +321,7 @@
         const img = document.createElement('img');
         img.className = 'cart-item-img';
         img.src = item.image_url || 'assets/images/placeholder.svg';
+        img.onerror = () => { img.src = 'assets/images/placeholder.svg'; };
         img.alt = item.title;
 
         const details = document.createElement('div');
@@ -1005,6 +1006,7 @@
     const img = document.createElement('img');
     img.className = 'product-detail-img';
     img.src = product.image_url || 'assets/images/placeholder.svg';
+    img.onerror = () => { img.src = 'assets/images/placeholder.svg'; };
     img.alt = product.title;
     imgBox.appendChild(img);
 
@@ -1158,6 +1160,7 @@
     const img = document.createElement('img');
     img.className = 'product-image';
     img.src = product.image_url || 'assets/images/placeholder.svg';
+    img.onerror = () => { img.src = 'assets/images/placeholder.svg'; };
     img.alt = product.title;
     img.loading = 'lazy';
     imgContainer.appendChild(img);

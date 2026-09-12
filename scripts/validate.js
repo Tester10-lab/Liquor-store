@@ -67,6 +67,37 @@ for (const jsFile of jsFiles) {
   }
 }
 
+// 3. Check local image asset resolution if products.json exists
+const productsJsonPath = path.join(dataDir, 'products.json');
+if (fs.existsSync(productsJsonPath)) {
+  try {
+    const products = JSON.parse(fs.readFileSync(productsJsonPath, 'utf8'));
+    let missingAssets = 0;
+    let externalUrls = 0;
+    for (const prod of products) {
+      if (/^https?:\/\//i.test(prod.image_url)) {
+        externalUrls++;
+      }
+      const assetPath = path.join(rootDir, prod.image_url);
+      if (!fs.existsSync(assetPath)) {
+        missingAssets++;
+      }
+    }
+    if (externalUrls > 0) {
+      console.error(`[FAIL] ${externalUrls} products reference external URLs instead of local assets.`);
+      hasError = true;
+    } else if (missingAssets > 0) {
+      console.error(`[FAIL] ${missingAssets} product local image files are missing on disk.`);
+      hasError = true;
+    } else {
+      console.log(`[PASS] All ${products.length} products resolve directly to local asset files (0 remote URLs, 0 missing).`);
+    }
+  } catch (err) {
+    console.error('[FAIL] Error verifying product assets:', err.message);
+    hasError = true;
+  }
+}
+
 if (hasError) {
   console.error('\n❌ Validation checks failed.');
   process.exit(1);

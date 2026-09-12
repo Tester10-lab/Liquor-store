@@ -18,7 +18,7 @@ SOURCE_JSON = r"C:\Users\Diplon\Desktop\Liquor store\cheers_products.json"
 SOURCE_IMAGES_DIR = r"C:\Users\Diplon\Desktop\Liquor store\images"
 REPO_ROOT = os.path.dirname(os.path.abspath(__file__))
 CONFIRMATION_FILE = os.path.join(REPO_ROOT, "SOURCING_CONFIRMED.md")
-DEST_IMAGES_DIR = os.path.join(REPO_ROOT, "assets", "images")
+DEST_IMAGES_DIR = os.path.join(REPO_ROOT, "assets", "images", "products")
 DEST_PRODUCTS_JSON = os.path.join(REPO_ROOT, "assets", "data", "products.json")
 
 # 11 Standardized Target Categories
@@ -198,7 +198,7 @@ def main():
             "sub_category": item.get("sub_category") or target_cat,
             "category_path": item.get("category_path") or f"{target_cat} > {item.get('title')}",
             "volume_or_size": item.get("volume_or_size") or "750ml",
-            "image_url": f"assets/images/{dest_filename}",
+            "image_url": f"assets/images/products/{dest_filename}",
             "description": (item.get("description") or f"Distinguished {target_cat} selection available from Diplon reserve cellar.").strip(),
             "_src_image": src_filepath,
             "_dest_image": dest_filepath
