@@ -270,8 +270,23 @@ Started: Thu Sep 10 2026
   - Patterns discovered: Multithreaded watermarking with PIL processes ~1,400 images in under 30 seconds; graceful fallback to sample JSON keeps storefront resilient.
 ---
 
-
-
-
-
-
+## 2026-09-12 09:44 - Real Catalog End-to-End Live Browser Verification
+- Reorganized 1,422 watermarked images into `assets/images/products/` and updated `process_drinks.py` and `scripts/validate.js` to ensure zero missing assets and strict local file resolution.
+- Validated cleanly across JSON files and JS syntax (`node scripts/validate.js`).
+- Performed end-to-end browser verification against live HTTP server on port 8080:
+  - 18+ legal age gate overlay blocks browsing until confirmed, unlocks seamlessly, and persists in localStorage.
+  - Complete catalog of 1,422 drinks loads instantly with high-res bottle graphics and official `DIPLON CURATED RESERVE` watermarks.
+  - Category filtering tested (Whisky: 275 items).
+  - Real-time search tested ("Glenlivet": 10 items).
+  - Product detail modal verified (The Glenlivet 12yrs Double Oak 1L: title, price in NPR, category, volume, stock status, tasting notes).
+  - Quantity stepper incremented and added to cart with toast notification.
+  - Cart drawer verified with item breakdown, subtotal, and dynamic free delivery estimate.
+  - Cash on Delivery (COD) checkout modal opened cleanly with delivery address fields and real-time order breakdown.
+  - 0 console errors reported.
+- Files changed:
+  - `process_drinks.py`
+  - `scripts/validate.js`
+  - `progress.txt`
+- **Learnings for future iterations:**
+  - Patterns discovered: Subdirectory organization for large asset libraries (`assets/images/products/`) improves maintainability and git tree clarity.
+---
