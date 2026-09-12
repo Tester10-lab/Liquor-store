@@ -1431,6 +1431,120 @@
   }
 
   // ==========================================================================
+  // Homepage Hero Slideshow (Cheerx Reference Fidelity)
+  // ==========================================================================
+  function initHeroSlider() {
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.hero-dot');
+    const prevBtn = document.getElementById('hero-prev-btn');
+    const nextBtn = document.getElementById('hero-next-btn');
+    const slideshow = document.getElementById('home-hero-slideshow');
+
+    if (!slides.length) return;
+
+    let currentSlide = 0;
+    let autoplayTimer = null;
+
+    function showSlide(index) {
+      if (index < 0) {
+        currentSlide = slides.length - 1;
+      } else if (index >= slides.length) {
+        currentSlide = 0;
+      } else {
+        currentSlide = index;
+      }
+
+      slides.forEach((slide, i) => {
+        if (i === currentSlide) {
+          slide.classList.add('active');
+        } else {
+          slide.classList.remove('active');
+        }
+      });
+
+      dots.forEach((dot, i) => {
+        if (i === currentSlide) {
+          dot.classList.add('active');
+        } else {
+          dot.classList.remove('active');
+        }
+      });
+    }
+
+    function nextSlide() {
+      showSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      showSlide(currentSlide - 1);
+    }
+
+    function startAutoplay() {
+      stopAutoplay();
+      autoplayTimer = setInterval(nextSlide, 7000);
+    }
+
+    function stopAutoplay() {
+      if (autoplayTimer) {
+        clearInterval(autoplayTimer);
+        autoplayTimer = null;
+      }
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        prevSlide();
+        startAutoplay();
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        nextSlide();
+        startAutoplay();
+      });
+    }
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        const idx = parseInt(dot.getAttribute('data-index'), 10);
+        if (!isNaN(idx)) {
+          showSlide(idx);
+          startAutoplay();
+        }
+      });
+    });
+
+    if (slideshow) {
+      slideshow.addEventListener('mouseenter', stopAutoplay);
+      slideshow.addEventListener('mouseleave', startAutoplay);
+    }
+
+    // Interactive CTA: Discover Craft Beers filter
+    const beerCta = document.getElementById('hero-cta-2');
+    if (beerCta) {
+      beerCta.addEventListener('click', () => {
+        selectCategory('Beer');
+      });
+    }
+
+    // Interactive Bottle Wrap: Click to view details modal
+    document.querySelectorAll('.hero-bottle-wrap').forEach(wrap => {
+      wrap.addEventListener('click', () => {
+        const prodId = wrap.getAttribute('data-product-id');
+        if (prodId && state.products.length) {
+          const product = state.products.find(p => p.id === prodId);
+          if (product) {
+            openProductModal(product);
+          }
+        }
+      });
+    });
+
+    startAutoplay();
+  }
+
+  // ==========================================================================
   // Application Bootstrap
   // ==========================================================================
   async function initApp() {
@@ -1438,6 +1552,7 @@
     loadCartFromStorage();
     updateCartBadge();
     bindEvents();
+    initHeroSlider();
 
     try {
       // Load real catalog
