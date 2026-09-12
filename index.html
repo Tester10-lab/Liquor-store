@@ -3,119 +3,333 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Diplon — Fine Spirits, Wines & Crafted Drinks</title>
+  <title>Products &ndash; Diplon Curated Reserve</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Oswald:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script src="app.js" defer></script>
 </head>
-<body>
-  <!-- Header & Navigation -->
-  <header class="site-header">
+<body class="template-collection">
+  <!-- Top Sticky Site Header -->
+  <header class="site-header" id="site-header">
     <div class="header-container">
-      <a href="#" class="brand-logo" aria-label="Diplon Home">
-        <span class="logo-crest">D</span>
-        <span class="logo-text">DIPLON</span>
-      </a>
-
-      <div class="search-container">
-        <input type="search" id="search-input" placeholder="Search whiskies, fine wines, craft beers, gin..." aria-label="Search catalog">
+      <!-- Left: Hamburger Drawer Trigger -->
+      <div class="header-left">
+        <button id="nav-drawer-toggle" class="hamburger-btn" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="nav-drawer">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
       </div>
 
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#whisky" class="nav-link">Whisky</a>
-        <a href="#wine" class="nav-link">Wine</a>
-        <a href="#beer" class="nav-link">Beer</a>
-        <a href="#spirits" class="nav-link">Spirits</a>
-      </nav>
+      <!-- Center: Circular Diplon Emblem Logo -->
+      <div class="header-center">
+        <a href="#" class="brand-logo" aria-label="Diplon Curated Spirits Home">
+          <img src="assets/images/diplon-emblem.svg" alt="Diplon Fine Spirits &amp; Wines" class="emblem-logo">
+        </a>
+      </div>
 
-      <div class="header-actions">
-        <button id="cart-toggle-btn" class="cart-btn" aria-label="View Shopping Cart" aria-haspopup="dialog" aria-expanded="false">
-          <span class="cart-icon" aria-hidden="true">🛒</span>
-          <span class="cart-label">Cart</span>
-          <span id="cart-count" class="cart-badge" aria-label="Cart item count">0</span>
+      <!-- Right: Cart Trigger with Count Badge -->
+      <div class="header-right">
+        <button id="cart-toggle-btn" class="cart-icon-btn" aria-label="Shopping Cart" aria-haspopup="dialog" aria-expanded="false">
+          <svg class="bag-svg" viewBox="0 0 30 30" width="26" height="26" aria-hidden="true">
+            <path d="M20,6V5c0-2.761-2.239-5-5-5s-5,2.239-5,5v1H4v24h22V6H20z M12,5c0-1.657,1.343-3,3-3s3,1.343,3,3v1h-6V5z M24,28H6V8h4v3h2V8h6v3h2V8h4V28z"/>
+          </svg>
+          <span id="cart-count" class="cart-count-badge" aria-label="0 items in cart">0</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Hero Banner -->
-  <section class="hero-banner" aria-labelledby="hero-heading">
-    <div class="hero-content">
-      <p class="hero-tagline">CURATED SPIRITS &amp; CRAFT BEVERAGES</p>
-      <h1 id="hero-heading" class="hero-title">Experience Exceptional Taste</h1>
-      <p class="hero-desc">Discover Nepal's premier selection of rare single malts, cellar-aged wines, and artisanal spirits delivered directly to your doorstep.</p>
+  <!-- Left Slide-Out Navigation Drawer -->
+  <div id="nav-drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="nav-drawer" class="nav-drawer" aria-hidden="true" role="dialog" aria-label="Navigation Menu">
+    <div class="nav-drawer-header">
+      <div class="drawer-search-box">
+        <input type="search" id="drawer-search-input" placeholder="Search single malts, fine wines, beers..." aria-label="Search collection">
+        <button type="button" id="drawer-search-btn" class="drawer-search-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </div>
+      <button id="nav-drawer-close" class="drawer-close-btn" aria-label="Close Navigation Menu">&times;</button>
+    </div>
+
+    <nav class="drawer-nav">
+      <ul class="drawer-menu-list">
+        <li class="menu-item active"><a href="#all" class="drawer-link" data-nav="All">HOME / ALL COLLECTIONS</a></li>
+        <li class="menu-item"><a href="#whisky" class="drawer-link" data-nav="Whisky">WHISKY RESERVE</a></li>
+        <li class="menu-item"><a href="#wine" class="drawer-link" data-nav="Wine">CELLAR WINES</a></li>
+        <li class="menu-item"><a href="#beer" class="drawer-link" data-nav="Beer">CRAFT BEERS</a></li>
+        <li class="menu-item"><a href="#vodka" class="drawer-link" data-nav="Vodka">VODKA</a></li>
+        <li class="menu-item"><a href="#rum" class="drawer-link" data-nav="Rum">RUM</a></li>
+        <li class="menu-item"><a href="#gin" class="drawer-link" data-nav="Gin">GIN &amp; BOTANICALS</a></li>
+        <li class="menu-item"><a href="#brandy" class="drawer-link" data-nav="Brandy">BRANDY &amp; COGNAC</a></li>
+        <li class="menu-item"><a href="#liqueurs" class="drawer-link" data-nav="Liqueurs">LIQUEURS</a></li>
+        <li class="menu-item"><a href="#japanese" class="drawer-link" data-nav="Japanese Liquors">JAPANESE SPIRITS</a></li>
+      </ul>
+
+      <div class="drawer-notice-box">
+        <span class="delivery-icon">🚚</span>
+        <div class="notice-text">
+          <strong>Kathmandu Valley Delivery</strong>
+          <span>Cash on Delivery (COD) available across Kathmandu, Lalitpur &amp; Bhaktapur. Free shipping over रू 5,000.</span>
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Collection Hero Banner -->
+  <section class="collection-hero" aria-labelledby="collection-hero-title">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">DIPLON PRIVATE RESERVE</p>
+      <h1 id="collection-hero-title" class="hero-headline">FINE SPIRITS &amp; CURATED DRINKS</h1>
+      <p class="hero-subtext">Nepal's definitive cellar for collector single malts, vintage wines, and artisanal spirits delivered directly to your doorstep.</p>
     </div>
   </section>
 
-  <!-- Category Selector Bar -->
-  <nav id="category-bar" class="category-bar" role="tablist" aria-label="Spirits and Drinks Categories">
-    <!-- Accessible Category Tabs -->
-    <button class="cat-pill active" role="tab" aria-selected="true" data-category="All">All Drinks</button>
-    <button class="cat-pill" role="tab" aria-selected="false" data-category="Whisky">Whisky</button>
-    <button class="cat-pill" role="tab" aria-selected="false" data-category="Wine">Wine</button>
-    <button class="cat-pill" role="tab" aria-selected="false" data-category="Beer">Beer</button>
-    <button class="cat-pill" role="tab" aria-selected="false" data-category="Vodka">Vodka</button>
-    <button class="cat-pill" role="tab" aria-selected="false" data-category="Rum">Rum</button>
-    <button class="cat-pill" role="tab" aria-selected="false" data-category="Gin">Gin</button>
-    <button class="cat-pill" role="tab" aria-selected="false" data-category="Brandy">Brandy</button>
-    <button class="cat-pill" role="tab" aria-selected="false" data-category="Liqueurs">Liqueurs</button>
-    <button class="cat-pill" role="tab" aria-selected="false" data-category="Japanese Liquors">Japanese</button>
-    <button class="cat-pill" role="tab" aria-selected="false" data-category="Mixers">Mixers</button>
-    <button class="cat-pill" role="tab" aria-selected="false" data-category="Beverages">Beverages</button>
-  </nav>
+  <!-- Two-Column Collection Area (Cheerx Architecture) -->
+  <div class="collection-wrapper">
+    <div class="collection-layout">
+      <!-- Left Sidebar (Category, Size, Price Filters) -->
+      <aside class="collection-sidebar" id="collection-sidebar" aria-label="Catalog Filters">
+        <div class="sidebar-header-mobile">
+          <h3>Filters</h3>
+          <button id="close-sidebar-btn" class="close-sidebar-btn" aria-label="Close Filters">&times;</button>
+        </div>
 
-  <!-- Main Catalog Content -->
-  <main class="main-content" id="catalog-section" aria-label="Spirits Catalog">
-    <div class="catalog-toolbar" role="region" aria-label="Catalog Filtering and Sorting Controls">
-      <div class="catalog-results-info">
-        <span id="results-count" aria-live="polite">Showing drinks</span>
-      </div>
-      <div class="catalog-controls">
-        <select id="sort-select" aria-label="Sort spirits by price or name">
-          <option value="featured">Sort: Featured</option>
-          <option value="price-asc">Price: Low to High</option>
-          <option value="price-desc">Price: High to Low</option>
-          <option value="name-asc">Name: A to Z</option>
-        </select>
-        <select id="volume-select" aria-label="Filter spirits by bottle volume">
-          <option value="all">All Sizes</option>
-          <option value="750ml">750ml</option>
-          <option value="1000ml">1000ml / 1L</option>
-          <option value="beer-cans">Cans / Packs</option>
-        </select>
-        <label class="stock-toggle">
-          <input type="checkbox" id="in-stock-only" aria-label="Show in-stock spirits only">
-          <span>In Stock Only</span>
-        </label>
-      </div>
-    </div>
+        <!-- Filter Widget: Categories -->
+        <div class="sidebar-widget widget-category">
+          <h4 class="widget-title">
+            <span>CATEGORY</span>
+          </h4>
+          <ul class="category-list" id="category-sidebar-list">
+            <li class="cat-item active" data-cat="All">
+              <button type="button" class="cat-link">All Drinks <span class="cat-badge" id="badge-all">1422</span></button>
+            </li>
+            <li class="cat-item" data-cat="Whisky">
+              <button type="button" class="cat-link">Whisky <span class="cat-badge" id="badge-whisky">275</span></button>
+            </li>
+            <li class="cat-item" data-cat="Wine">
+              <button type="button" class="cat-link">Wine <span class="cat-badge" id="badge-wine">435</span></button>
+            </li>
+            <li class="cat-item" data-cat="Beer">
+              <button type="button" class="cat-link">Beer <span class="cat-badge" id="badge-beer">142</span></button>
+            </li>
+            <li class="cat-item" data-cat="Vodka">
+              <button type="button" class="cat-link">Vodka <span class="cat-badge" id="badge-vodka">108</span></button>
+            </li>
+            <li class="cat-item" data-cat="Rum">
+              <button type="button" class="cat-link">Rum <span class="cat-badge" id="badge-rum">84</span></button>
+            </li>
+            <li class="cat-item" data-cat="Gin">
+              <button type="button" class="cat-link">Gin <span class="cat-badge" id="badge-gin">72</span></button>
+            </li>
+            <li class="cat-item" data-cat="Brandy">
+              <button type="button" class="cat-link">Brandy <span class="cat-badge" id="badge-brandy">38</span></button>
+            </li>
+            <li class="cat-item" data-cat="Liqueurs">
+              <button type="button" class="cat-link">Liqueurs <span class="cat-badge" id="badge-liqueurs">89</span></button>
+            </li>
+            <li class="cat-item" data-cat="Japanese Liquors">
+              <button type="button" class="cat-link">Japanese Liquors <span class="cat-badge" id="badge-japanese">24</span></button>
+            </li>
+            <li class="cat-item" data-cat="Mixers">
+              <button type="button" class="cat-link">Mixers <span class="cat-badge" id="badge-mixers">68</span></button>
+            </li>
+            <li class="cat-item" data-cat="Beverages">
+              <button type="button" class="cat-link">Beverages <span class="cat-badge" id="badge-beverages">87</span></button>
+            </li>
+          </ul>
+        </div>
 
-    <!-- Product Grid -->
-    <div id="product-grid" class="product-grid" aria-live="polite">
-      <!-- Injected via app.js -->
-    </div>
+        <!-- Filter Widget: Bottle Size / Volume -->
+        <div class="sidebar-widget widget-volume">
+          <h4 class="widget-title">
+            <span>BOTTLE SIZE</span>
+          </h4>
+          <div class="widget-content">
+            <label class="filter-checkbox-label">
+              <input type="checkbox" name="volume" value="750ml" id="vol-750">
+              <span class="custom-check"></span>
+              <span class="label-text">750ml Standard</span>
+            </label>
+            <label class="filter-checkbox-label">
+              <input type="checkbox" name="volume" value="1000ml" id="vol-1000">
+              <span class="custom-check"></span>
+              <span class="label-text">1000ml / 1 Litre</span>
+            </label>
+            <label class="filter-checkbox-label">
+              <input type="checkbox" name="volume" value="cans" id="vol-cans">
+              <span class="custom-check"></span>
+              <span class="label-text">330ml / 500ml Cans</span>
+            </label>
+            <label class="filter-checkbox-label">
+              <input type="checkbox" name="volume" value="kegs" id="vol-kegs">
+              <span class="custom-check"></span>
+              <span class="label-text">Kegs &amp; Multi-Packs</span>
+            </label>
+          </div>
+        </div>
 
-    <!-- Pagination & Load More Container -->
-    <div id="pagination-container" class="pagination-container">
-      <button id="load-more-btn" class="load-more-btn" type="button">Discover More Spirits</button>
-      <div id="scroll-sentinel" class="scroll-sentinel"></div>
+        <!-- Filter Widget: Price Range (NPR) -->
+        <div class="sidebar-widget widget-price">
+          <h4 class="widget-title">
+            <span>SHOP BY PRICE</span>
+          </h4>
+          <div class="widget-content">
+            <label class="filter-radio-label">
+              <input type="radio" name="price-range" value="all" id="price-all" checked>
+              <span class="custom-radio"></span>
+              <span class="label-text">All Prices</span>
+            </label>
+            <label class="filter-radio-label">
+              <input type="radio" name="price-range" value="under-1000" id="price-1">
+              <span class="custom-radio"></span>
+              <span class="label-text">Under रू 1,000</span>
+            </label>
+            <label class="filter-radio-label">
+              <input type="radio" name="price-range" value="1000-3000" id="price-2">
+              <span class="custom-radio"></span>
+              <span class="label-text">रू 1,000 &ndash; रू 3,000</span>
+            </label>
+            <label class="filter-radio-label">
+              <input type="radio" name="price-range" value="3000-10000" id="price-3">
+              <span class="custom-radio"></span>
+              <span class="label-text">रू 3,000 &ndash; रू 10,000</span>
+            </label>
+            <label class="filter-radio-label">
+              <input type="radio" name="price-range" value="above-10000" id="price-4">
+              <span class="custom-radio"></span>
+              <span class="label-text">Above रू 10,000</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Filter Widget: Availability & Reset -->
+        <div class="sidebar-widget widget-availability">
+          <label class="filter-toggle-label">
+            <input type="checkbox" id="in-stock-only">
+            <span class="toggle-slider"></span>
+            <span class="label-text">In Stock Only</span>
+          </label>
+          <button type="button" id="clear-filters-btn" class="clear-filters-btn">Clear All Filters</button>
+        </div>
+      </aside>
+
+      <!-- Right Main Column (Toolbar & Product Grid) -->
+      <main class="collection-main" id="collection-main">
+        <!-- Cheerx Toolbar -->
+        <div class="collection-toolbar" role="region" aria-label="Grid view and sorting toolbar">
+          <!-- Mobile Filter Trigger Button -->
+          <div class="toolbar-mobile-trigger">
+            <button id="open-sidebar-btn" class="sidebar-trigger-btn" aria-label="Open Filter Sidebar">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+              </svg>
+              <span>Filters</span>
+            </button>
+          </div>
+
+          <!-- View Mode Column Toggles -->
+          <div class="toolbar-view-mode">
+            <span class="toolbar-label">VIEW:</span>
+            <div class="view-buttons">
+              <button type="button" class="view-btn icon-mode-list" data-cols="1" title="List View" aria-label="1 Column List View">
+                <span></span>
+              </button>
+              <button type="button" class="view-btn icon-mode-grid grid-2" data-cols="2" title="2 Columns" aria-label="2 Columns View">
+                <span></span><span></span>
+              </button>
+              <button type="button" class="view-btn icon-mode-grid grid-3" data-cols="3" title="3 Columns" aria-label="3 Columns View">
+                <span></span><span></span><span></span>
+              </button>
+              <button type="button" class="view-btn icon-mode-grid grid-4 active" data-cols="4" title="4 Columns" aria-label="4 Columns View">
+                <span></span><span></span><span></span><span></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Toolbar Controls (Show & Sort By) -->
+          <div class="toolbar-right-controls">
+            <div class="toolbar-item toolbar-show">
+              <label for="show-per-page">SHOW:</label>
+              <select id="show-per-page" aria-label="Products per page">
+                <option value="8">8</option>
+                <option value="12" selected>12</option>
+                <option value="16">16</option>
+                <option value="24">24</option>
+                <option value="36">36</option>
+              </select>
+            </div>
+
+            <div class="toolbar-item toolbar-sort">
+              <label for="sort-select">SORT BY:</label>
+              <select id="sort-select" aria-label="Sort products">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="name-asc">Alphabetically: A-Z</option>
+                <option value="name-desc">Alphabetically: Z-A</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results Counter & Search Indicator -->
+        <div class="results-bar">
+          <span id="results-count" class="results-count" aria-live="polite">Showing 12 of 1,422 spirits</span>
+          <span id="active-search-badge" class="search-active-pill" style="display:none;"></span>
+        </div>
+
+        <!-- Product Grid Container (Default grid-4) -->
+        <div id="product-grid" class="products-grid-container grid-4" aria-live="polite">
+          <!-- Injected dynamically via app.js -->
+        </div>
+
+        <!-- Centered White "Show more" Button (Cheerx Pattern) -->
+        <div class="pagination-section">
+          <button id="load-more-btn" class="btn-show-more" type="button">Show more</button>
+          <div id="scroll-sentinel" class="scroll-sentinel" aria-hidden="true"></div>
+        </div>
+      </main>
     </div>
-  </main>
+  </div>
 
   <!-- Product Detail Modal Container -->
   <div id="product-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true"></div>
 
-  <!-- Cart Slide-out Drawer Container -->
+  <!-- Cart Slide-Out Drawer Container -->
   <aside id="cart-drawer" class="cart-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Your Cart"></aside>
 
-  <!-- Checkout Modal Container -->
+  <!-- Checkout Modal Container (Cash on Delivery) -->
   <div id="checkout-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true"></div>
 
-  <!-- Age Gate Modal Container (18+) -->
+  <!-- Age Gate Modal Container (18+ Legal Verification) -->
   <div id="age-gate-modal" class="modal age-gate-modal" aria-hidden="true" role="dialog" aria-modal="true"></div>
+
+  <!-- Newsletter 20% OFF Modal -->
+  <div id="newsletter-modal" class="modal newsletter-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="newsletter-card">
+      <button id="newsletter-close" class="newsletter-close-btn" aria-label="Close Newsletter">&times;</button>
+      <div class="newsletter-content">
+        <p class="newsletter-eyebrow">DIPLON PRIVATE CELLAR</p>
+        <h2 class="newsletter-title">GET 20% OFF</h2>
+        <p class="newsletter-subtitle">on your premier order across our curated spirits &amp; wines</p>
+        <form id="newsletter-form" class="newsletter-form" onsubmit="event.preventDefault(); window.diplon.handleNewsletterSubmit(this);">
+          <div class="newsletter-input-group">
+            <input type="email" placeholder="Enter your email address" required aria-label="Email address for discount">
+            <button type="submit" class="newsletter-submit-btn">Submit</button>
+          </div>
+        </form>
+        <p class="newsletter-footer-text">We respect your privacy. Unsubscribe at any time.</p>
+      </div>
+    </div>
+  </div>
 
   <!-- Toast Notification Container -->
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
@@ -124,33 +338,36 @@
   <footer class="site-footer">
     <div class="footer-container">
       <div class="footer-col">
-        <h3 class="footer-title">DIPLON</h3>
-        <p class="footer-about">Purveyors of distinguished fine spirits, collector whiskies, and craft beverages in Kathmandu, Nepal.</p>
-        <p class="legal-notice">⚠️ Legal Notice: Alcohol consumption is harmful to health. Sale strictly prohibited to individuals under 18 years of age.</p>
+        <div class="footer-emblem-wrap">
+          <img src="assets/images/diplon-emblem.svg" alt="Diplon Emblem" class="footer-emblem">
+          <h3 class="footer-title">DIPLON</h3>
+        </div>
+        <p class="footer-about">Purveyors of distinguished single malts, fine wines, and artisanal spirits. Kathmandu Valley exclusive delivery.</p>
+        <p class="legal-notice">⚠️ Legal Notice: Alcohol consumption is injurious to health. Strictly prohibited to individuals under 18 years of age.</p>
       </div>
       <div class="footer-col">
-        <h4 class="footer-subtitle">Customer Service</h4>
+        <h4 class="footer-subtitle">Customer Care</h4>
         <ul class="footer-links">
-          <li><a href="#help">Ordering &amp; Delivery</a></li>
-          <li><a href="#cod">Cash on Delivery Policy</a></li>
-          <li><a href="#terms">Terms &amp; Conditions</a></li>
+          <li><a href="#delivery">Valley Express Delivery</a></li>
+          <li><a href="#cod">Cash on Delivery (COD)</a></li>
+          <li><a href="#terms">Terms &amp; Verification</a></li>
           <li><a href="#privacy">Privacy Policy</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4 class="footer-subtitle">Curated Spirits</h4>
+        <h4 class="footer-subtitle">Curated Cellar</h4>
         <ul class="footer-links">
           <li><a href="#whisky">Single Malt Whiskies</a></li>
           <li><a href="#wine">Vintage Cellar Wines</a></li>
+          <li><a href="#craft-beer">Artisanal Craft Beers</a></li>
           <li><a href="#rum">Caribbean &amp; Spiced Rums</a></li>
-          <li><a href="#beer">Artisanal Craft Beers</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4 class="footer-subtitle">Newsletter</h4>
-        <p class="newsletter-desc">Subscribe to receive exclusive access to rare cask allocations and seasonal tastings.</p>
-        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed to Diplon Private Reserve newsletter.');">
-          <input type="email" placeholder="Enter your email" aria-label="Email address for newsletter" required>
+        <h4 class="footer-subtitle">Private Reserve Club</h4>
+        <p class="newsletter-desc">Receive privileged allocations of limited single casks and cellar releases.</p>
+        <form class="footer-newsletter-form" onsubmit="event.preventDefault(); window.diplon.showToast('Subscribed to Diplon Reserve.');">
+          <input type="email" placeholder="Your email address" aria-label="Email address" required>
           <button type="submit">Join</button>
         </form>
       </div>

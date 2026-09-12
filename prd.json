@@ -213,6 +213,22 @@
       "priority": 16,
       "passes": true,
       "notes": "End-to-end verified via browser subagent: 18+ age gate unlock, category filtering, live search, direct URL routing #product/SAMPLE-001, cart drawer, and full COD checkout to receipt confirmation screen"
+    },
+    {
+      "id": "US-016",
+      "title": "Cheerx UX architecture with Diplon Luxury Gold theme",
+      "description": "As a shopper, I want the modern two-column collection layout, sidebar navigation, and toolbar from Cheerx Beer, styled with Diplon's luxury gold and catalog-neutral branding.",
+      "acceptanceCriteria": [
+        "Use Cheerx's structural patterns (sidebar nav, toolbar, product grid, drawer, popups) as-is, but replace its beer-amber accent (#f89808/#ff9800) with Diplon's existing gold (#d4af37/#f3c649) in the same UI roles; keep the dark background tones (close enough to the original palette already); replace beer-specific copy with catalog-neutral wording",
+        "Custom Diplon emblem/crest branding used in header and favicon (zero Cheerx logos)",
+        "Drop USD/EUR/GBP/AUD currency switcher (NPR only); drop fake purchase toast",
+        "Sidebar filters map to spirits: Category hierarchy, Volume/Size, and NPR Price Brackets",
+        "Product detail modal, cart drawer, and age gate styled consistently",
+        "Passes validation script cleanly"
+      ],
+      "priority": 17,
+      "passes": true,
+      "notes": "Verified end-to-end: Cheerx two-column collection layout with sidebar category/volume/price filters, 1-4 column view toggles, Diplon luxury gold palette, custom Diplon crest mark, live search, cart drawer, and Cash on Delivery checkout"
     }
   ]
 }

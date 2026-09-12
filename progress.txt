@@ -290,3 +290,37 @@ Started: Thu Sep 10 2026
 - **Learnings for future iterations:**
   - Patterns discovered: Subdirectory organization for large asset libraries (`assets/images/products/`) improves maintainability and git tree clarity.
 ---
+
+## 2026-09-12 10:24 - US-016: Cheerx UX Architecture with Diplon Luxury Gold Theme
+- Implemented the complete two-column collection layout and UX patterns inspired by Cheerx Beer (`collections/all.html`):
+  - Sticky header with left hamburger menu toggle, centered custom circular Diplon gold emblem (`assets/images/diplon-emblem.svg`), and right shopping bag button with active item count badge.
+  - Left slide-out navigation drawer with live search box, category quick links, and Kathmandu Valley delivery guarantee notice.
+  - Left sidebar filters specifically tailored for fine spirits:
+    - `CATEGORY` list with live item count badges across all 11 drink categories.
+    - `BOTTLE SIZE` checkboxes (750ml, 1000ml / 1L, Cans, Kegs).
+    - `SHOP BY PRICE` radio buttons (Under रू 1,000, रू 1,000 - 3,000, रू 3,000 - 10,000, Above रू 10,000).
+    - `In Stock Only` toggle switch and `Clear All Filters` button.
+    - Dropped unrelated apparel "Shop by Color" and removed multi-currency selector (strictly NPR and Kathmandu Valley delivery).
+    - Dropped fake recent purchase toast notifications to eliminate synthetic social proof.
+  - Main collection toolbar with `VIEW:` column toggles (1-column list, 2-column, 3-column, 4-column), `SHOW:` dropdown (8, 12, 16, 24, 36), and `SORT BY:` dropdown (Featured, Price Low/High, Name A-Z).
+  - Product card layout matching the Cheerx card blueprint with top-left "Special" / "Reserve" sale badge, centered bottle image with zoom hover, title, bold gold price, and strikethrough compare price.
+  - Signature white "Show more" button (`btn-show-more`) with smooth intersection observer scroll.
+  - Product detail modal, 18+ legal age gate, persistent cart drawer, and Cash on Delivery (COD) checkout modal all styled consistently in dark malt (`#1c1815` / `#161311`) and champagne gold (`#d4af37` / `#f3c649`).
+- Verified cleanly against validation suite (`node scripts/validate.js`).
+- Verified end-to-end via headless browser test against live server on port 8080:
+  - Age gate unlock with Diplon crest.
+  - Navigation drawer open/close and search.
+  - Sidebar category filter (Whisky: 275 items).
+  - Product detail view modal opening with bottle imagery and specs.
+  - Cart drawer quantity updates and subtotal calculation.
+  - Cash on Delivery checkout form submission and order receipt generation (`#DIP-2JKY-1924`).
+- Files changed:
+  - `prd.json`
+  - `index.html`
+  - `styles.css`
+  - `app.js`
+  - `assets/images/diplon-emblem.svg`
+  - `progress.txt`
+- **Learnings for future iterations:**
+  - Patterns discovered: Repurposing a general theme's UX architecture while substituting domain-specific filters (volume/price brackets instead of apparel colors) and authentic palette tokens produces a bespoke, high-converting luxury storefront.
+---
