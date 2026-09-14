@@ -3,38 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Products &ndash; Diplon Curated Reserve</title>
+  <title>Diplon Curated Reserve &mdash; Fine Spirits &amp; Artisanal Beers Nepal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Oswald:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20260912-hero-v2">
+  <link rel="stylesheet" href="styles.css?v=20260912-v3">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <script src="app.js?v=20260912-hero-v2" defer></script>
+  <script src="app.js?v=20260912-v3" defer></script>
 </head>
-<body class="template-collection">
+<body class="template-homepage">
   <!-- Top Sticky Site Header -->
   <header class="site-header" id="site-header">
     <div class="header-container">
-      <!-- Left: Hamburger Drawer Trigger -->
+      <!-- Left: Navigation Menu & Drawer Trigger -->
       <div class="header-left">
         <button id="nav-drawer-toggle" class="hamburger-btn" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="nav-drawer">
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
         </button>
+        <nav class="header-inline-nav">
+          <a href="#hero" class="nav-inline-link active">Home</a>
+          <a href="#trending" class="nav-inline-link">Trending</a>
+          <a href="#spotlight" class="nav-inline-link">New Release</a>
+          <a href="collection.html" class="nav-inline-link">All Drinks</a>
+          <a href="#about" class="nav-inline-link">About Us</a>
+        </nav>
       </div>
 
       <!-- Center: Circular Diplon Emblem Logo -->
       <div class="header-center">
-        <a href="#" class="brand-logo" aria-label="Diplon Curated Spirits Home">
+        <a href="index.html" class="brand-logo" aria-label="Diplon Curated Spirits Home">
           <img src="assets/images/diplon-emblem.svg" alt="Diplon Fine Spirits &amp; Wines" class="emblem-logo">
         </a>
       </div>
 
       <!-- Right: Cart Trigger with Count Badge -->
       <div class="header-right">
+        <a href="collection.html" class="header-collection-cta-btn">Collection</a>
         <button id="cart-toggle-btn" class="cart-icon-btn" aria-label="Shopping Cart" aria-haspopup="dialog" aria-expanded="false">
-          <svg class="bag-svg" viewBox="0 0 30 30" width="26" height="26" aria-hidden="true">
+          <svg class="bag-svg" viewBox="0 0 30 30" width="22" height="22" aria-hidden="true">
             <path d="M20,6V5c0-2.761-2.239-5-5-5s-5,2.239-5,5v1H4v24h22V6H20z M12,5c0-1.657,1.343-3,3-3s3,1.343,3,3v1h-6V5z M24,28H6V8h4v3h2V8h6v3h2V8h4V28z"/>
           </svg>
           <span id="cart-count" class="cart-count-badge" aria-label="0 items in cart">0</span>
@@ -61,77 +69,115 @@
 
     <nav class="drawer-nav">
       <ul class="drawer-menu-list">
-        <li class="menu-item active"><a href="#all" class="drawer-link" data-nav="All">HOME / ALL COLLECTIONS</a></li>
-        <li class="menu-item"><a href="#whisky" class="drawer-link" data-nav="Whisky">WHISKY RESERVE</a></li>
-        <li class="menu-item"><a href="#wine" class="drawer-link" data-nav="Wine">CELLAR WINES</a></li>
-        <li class="menu-item"><a href="#beer" class="drawer-link" data-nav="Beer">CRAFT BEERS</a></li>
-        <li class="menu-item"><a href="#vodka" class="drawer-link" data-nav="Vodka">VODKA</a></li>
-        <li class="menu-item"><a href="#rum" class="drawer-link" data-nav="Rum">RUM</a></li>
-        <li class="menu-item"><a href="#gin" class="drawer-link" data-nav="Gin">GIN &amp; BOTANICALS</a></li>
-        <li class="menu-item"><a href="#brandy" class="drawer-link" data-nav="Brandy">BRANDY &amp; COGNAC</a></li>
-        <li class="menu-item"><a href="#liqueurs" class="drawer-link" data-nav="Liqueurs">LIQUEURS</a></li>
-        <li class="menu-item"><a href="#japanese" class="drawer-link" data-nav="Japanese Liquors">JAPANESE SPIRITS</a></li>
+        <li class="menu-item active"><a href="#hero" class="drawer-link">HOME</a></li>
+        <li class="menu-item"><a href="#trending" class="drawer-link">TRENDING IN KATHMANDU</a></li>
+        <li class="menu-item"><a href="#spotlight" class="drawer-link">NEW CRAFT RELEASE</a></li>
+        <li class="menu-item"><a href="collection.html" class="drawer-link highlight-link">ALL DRINKS CATALOG (1,422) &rarr;</a></li>
+        <li class="menu-item"><a href="collection.html#whisky" class="drawer-link">WHISKY RESERVE</a></li>
+        <li class="menu-item"><a href="collection.html#wine" class="drawer-link">CELLAR WINES</a></li>
+        <li class="menu-item"><a href="collection.html#beer" class="drawer-link">CRAFT BEERS</a></li>
+        <li class="menu-item"><a href="collection.html#vodka" class="drawer-link">VODKA</a></li>
+        <li class="menu-item"><a href="collection.html#rum" class="drawer-link">RUM</a></li>
+        <li class="menu-item"><a href="collection.html#gin" class="drawer-link">GIN &amp; BOTANICALS</a></li>
+        <li class="menu-item"><a href="#about" class="drawer-link">ABOUT US</a></li>
       </ul>
 
       <div class="drawer-notice-box">
         <span class="delivery-icon">🚚</span>
         <div class="notice-text">
-          <strong>Kathmandu Valley Delivery</strong>
+          <strong>Kathmandu Valley Express Delivery</strong>
           <span>Cash on Delivery (COD) available across Kathmandu, Lalitpur &amp; Bhaktapur. Free shipping over रू 5,000.</span>
         </div>
       </div>
     </nav>
   </aside>
 
-  <!-- Cheerx-Fidelity Homepage Hero Slideshow -->
-  <section class="home-slideshow" id="home-hero-slideshow" aria-label="Featured Collection Showcase">
-    <div class="hero-slider-container">
-      <!-- Slide 1: Barahsinghe Craft Pilsner -->
-      <div class="hero-slide active" data-slide="0">
-        <div class="hero-slide-bg"></div>
-        <div class="hero-slide-inner">
-          <div class="hero-content-col">
-            <span class="hero-lead-in">HIMALAYAN CRAFT BREWS</span>
-            <h1 class="hero-main-title">A PLACE FOR FINE SPIRITS</h1>
-            <div class="hero-inner-block">
-              <p class="hero-body-text">Handcrafted with pure spring water &amp; noble hops. Kathmandu Valley express delivery at your doorstep.</p>
-              <a href="#collection-main" class="hero-cta-btn" id="hero-cta-1">EXPLORE COLLECTION</a>
-            </div>
+  <!-- =========================================================================
+       HERO SECTION: Full-Page Cinematic Hero with Beer Fizz & Bubbles Canvas
+       ========================================================================= -->
+  <section class="hero-fullpage" id="hero" aria-label="Cinematic Beer &amp; Spirits Showcase">
+    <!-- Animated Beer Fizz & Rising Bubbles Canvas Background -->
+    <canvas id="beer-fizz-canvas" class="beer-fizz-canvas" aria-hidden="true"></canvas>
+
+    <!-- Ambient Glowing Light Effects -->
+    <div class="hero-amber-gradient" aria-hidden="true"></div>
+    <div class="hero-spotlight-beam" aria-hidden="true"></div>
+
+    <div class="hero-fullpage-container">
+      <!-- Left Column: Copy & CTAs -->
+      <div class="hero-hero-copy">
+        <div class="hero-badge-tag">
+          <span class="sparkle-icon">✨</span>
+          <span>HIMALAYAN ARTISANAL CELLAR &amp; BREWERY</span>
+        </div>
+        <h1 class="hero-hero-title">
+          A PLACE FOR <span class="gold-gradient-text">GOOD BEER</span> &amp; FINE SPIRITS
+        </h1>
+        <p class="hero-hero-lead">
+          Handcrafted with pure spring water &amp; noble European hops. We curate Nepal’s premier cellar of single malts, craft brews, and vintage wines with same-day express delivery across Kathmandu Valley.
+        </p>
+
+        <!-- Prominent Collection & Trending Buttons -->
+        <div class="hero-actions-group">
+          <a href="collection.html" class="hero-cta-collection-btn" id="hero-btn-collection">
+            <span>EXPLORE ALL DRINKS</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <a href="#trending" class="hero-cta-trending-btn" id="hero-btn-trending">
+            <span>DISCOVER TRENDING</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <polyline points="19 12 12 19 5 12"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Quick Trust Indicators -->
+        <div class="hero-trust-row">
+          <div class="trust-item">
+            <span class="trust-icon">⚡</span>
+            <span>Kathmandu Valley < 3hr Delivery</span>
           </div>
-          <div class="hero-visual-col">
-            <div class="hero-bottle-glow"></div>
-            <div class="hero-bottle-wrap" data-product-id="DIP-0058" title="Click to view Barahsinghe Craft Pilsner">
-              <img src="assets/images/products/barahsinghe-craft-pilsner-bottle-650ml.png" alt="Barahsinghe Craft Pilsner 650ML" class="hero-featured-bottle" loading="eager">
-              <div class="hero-bottle-badge">
-                <span class="badge-pill">FEATURED BREW</span>
-                <span class="badge-title">Barahsinghe Craft Pilsner 650ML</span>
-                <span class="badge-price">Rs. 455</span>
-              </div>
-            </div>
+          <div class="trust-item">
+            <span class="trust-icon">🛡️</span>
+            <span>100% Genuine Bottling</span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">💵</span>
+            <span>Cash on Delivery</span>
           </div>
         </div>
       </div>
 
-      <!-- Slide 2: Barahsinghe Craft Dunkelweizen Dark Wheat -->
-      <div class="hero-slide" data-slide="1">
-        <div class="hero-slide-bg"></div>
-        <div class="hero-slide-inner">
-          <div class="hero-content-col">
-            <span class="hero-lead-in">ARTISANAL DARK WHEAT</span>
-            <h2 class="hero-main-title">UNCOMPROMISED TASTE</h2>
-            <div class="hero-inner-block">
-              <p class="hero-body-text">Rich roasted malt character with delicate banana &amp; clove notes. Cellar-chilled &amp; direct.</p>
-              <a href="#collection-main" class="hero-cta-btn" id="hero-cta-2" data-filter-beer="true">DISCOVER CRAFT BEERS</a>
-            </div>
-          </div>
-          <div class="hero-visual-col">
-            <div class="hero-bottle-glow"></div>
-            <div class="hero-bottle-wrap" data-product-id="DIP-0041" title="Click to view Barahsinghe Dunkelweizen">
-              <img src="assets/images/products/barahsinghe-craft-dunkelweizen-dark-wheat-bottle-650ml.png" alt="Barahsinghe Craft Dunkelweizen 650ML" class="hero-featured-bottle" loading="lazy">
-              <div class="hero-bottle-badge">
-                <span class="badge-pill">RESERVE BREW</span>
-                <span class="badge-title">Barahsinghe Dunkelweizen 650ML</span>
-                <span class="badge-price">Rs. 455</span>
+      <!-- Right Column: Animated Beer Pop-Up with Halo & Fizz Emitters -->
+      <div class="hero-hero-visual">
+        <div class="hero-bottle-stage" id="hero-bottle-stage">
+          <!-- Multi-Layer Golden Beer Backlight & Aura Glow -->
+          <div class="bottle-amber-backlight" aria-hidden="true"></div>
+          <div class="bottle-fizz-ring" aria-hidden="true"></div>
+
+          <!-- Pop-Up Beer Bottle -->
+          <div class="hero-popup-beer-wrap" id="hero-popup-beer" data-product-id="DIP-0058">
+            <img src="assets/images/products/barahsinghe-craft-pilsner-bottle-650ml.png" 
+                 alt="Barahsinghe Craft Pilsner 650ML — Handcrafted Himalayan Brew" 
+                 class="hero-popup-beer-img"
+                 id="popup-beer-img"
+                 loading="eager">
+
+            <!-- Interactive Bottle Badge (Price Removed) -->
+            <div class="popup-beer-badge" id="hero-popup-badge">
+              <div class="badge-accent-tag" id="hero-badge-tag">FEATURED BREW</div>
+              <div class="badge-meta" id="hero-badge-meta">
+                <span class="badge-name" id="hero-badge-name">Barahsinghe Craft Pilsner</span>
+                <span class="badge-sub" id="hero-badge-sub">650ML &bull; 5.0% ABV</span>
+              </div>
+              <div class="badge-action-slot">
+                <button type="button" class="badge-quick-add" id="hero-badge-add-btn" onclick="diplon.addToCart('DIP-0058')" title="Add to Cart" aria-label="Add Barahsinghe Pilsner to cart">
+                  + Add
+                </button>
               </div>
             </div>
           </div>
@@ -139,262 +185,278 @@
       </div>
     </div>
 
-    <!-- Left / Right Carousel Navigation Arrows (Cheerx Reference Pattern) -->
-    <button type="button" class="hero-nav-arrow hero-prev-arrow" id="hero-prev-btn" aria-label="Previous Slide">
-      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="15 18 9 12 15 6"></polyline>
-      </svg>
-    </button>
-    <button type="button" class="hero-nav-arrow hero-next-arrow" id="hero-next-btn" aria-label="Next Slide">
-      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="9 18 15 12 9 6"></polyline>
-      </svg>
-    </button>
+    <!-- Scroll Down Indicator -->
+    <a href="#trending" class="hero-scroll-prompt" aria-label="Scroll down to trending drinks">
+      <span>EXPLORE</span>
+      <div class="scroll-mouse-icon">
+        <div class="scroll-wheel"></div>
+      </div>
+    </a>
+  </section>
 
-    <!-- Bottom-Left Social Icons (Cheerx Reference Pattern) -->
-    <div class="hero-social-bar">
-      <span class="social-bar-label">FOLLOW US</span>
-      <ul class="hero-social-links">
-        <li>
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hero-social-icon" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-            </svg>
-          </a>
-        </li>
-        <li>
-          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="hero-social-icon" aria-label="Facebook">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-            </svg>
-          </a>
-        </li>
-        <li>
-          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="hero-social-icon" aria-label="Twitter">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
-            </svg>
-          </a>
-        </li>
-      </ul>
-    </div>
+  <!-- =========================================================================
+       SECTION 1: TRENDING IN KATHMANDU VALLEY
+       ========================================================================= -->
+  <section class="section-trending" id="trending">
+    <div class="section-container">
+      <div class="section-header-block">
+        <span class="section-eyebrow">CURATED SELECTION</span>
+        <h2 class="section-title">TRENDING IN KATHMANDU</h2>
+        <p class="section-subtitle">
+          The most requested craft beers, aged single malts, and vintage cellar reserves currently in high demand across the Valley.
+        </p>
+      </div>
 
-    <!-- Carousel Slide Dots Indicator -->
-    <div class="hero-dots-container" id="hero-dots">
-      <button type="button" class="hero-dot active" data-index="0" aria-label="Slide 1"></button>
-      <button type="button" class="hero-dot" data-index="1" aria-label="Slide 2"></button>
+      <!-- Trending Drinks Grid -->
+      <div class="trending-cards-grid" id="trending-cards-grid">
+        <!-- Card 1: Barahsinghe Craft Pilsner -->
+        <article class="trending-card" data-product-id="DIP-0058">
+          <div class="trending-card-badge">POPULAR BREW</div>
+          <div class="trending-image-box">
+            <img src="assets/images/products/barahsinghe-craft-pilsner-bottle-650ml.png" alt="Barahsinghe Craft Pilsner 650ml" loading="lazy">
+          </div>
+          <div class="trending-card-info">
+            <span class="card-category">Craft Beer</span>
+            <h3 class="card-title">Barahsinghe Craft Pilsner 650ML</h3>
+            <p class="card-desc">German noble hops, crisp alpine character with clean refreshing finish.</p>
+            <div class="card-pricing-row">
+              <span class="card-price">Rs. 455</span>
+              <span class="card-compare-price">Rs. 550</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="card-btn-add" onclick="diplon.addToCart('DIP-0058')">Add to Cart</button>
+              <button type="button" class="card-btn-view" onclick="diplon.openProductModal('DIP-0058')">Quick View</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Barahsinghe Craft Hazy IPA -->
+        <article class="trending-card" data-product-id="DIP-0043">
+          <div class="trending-card-badge">TOP RATED</div>
+          <div class="trending-image-box">
+            <img src="assets/images/products/barahsinghe-craft-hazy-ipa-bottle-650ml.png" alt="Barahsinghe Craft Hazy IPA 650ml" loading="lazy">
+          </div>
+          <div class="trending-card-info">
+            <span class="card-category">Craft Beer</span>
+            <h3 class="card-title">Barahsinghe Craft Hazy IPA 650ML</h3>
+            <p class="card-desc">Juicy tropical stone fruit aroma, soft pillowy mouthfeel &amp; mild bitterness.</p>
+            <div class="card-pricing-row">
+              <span class="card-price">Rs. 485</span>
+              <span class="card-compare-price">Rs. 600</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="card-btn-add" onclick="diplon.addToCart('DIP-0043')">Add to Cart</button>
+              <button type="button" class="card-btn-view" onclick="diplon.openProductModal('DIP-0043')">Quick View</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: 8848 Rye Vodka -->
+        <article class="trending-card" data-product-id="DIP-0001">
+          <div class="trending-card-badge">BESTSELLER</div>
+          <div class="trending-image-box">
+            <img src="assets/images/products/8848-rye-vodka-x-tsherin-sherpa-750ml.png" alt="8848 Rye Vodka 750ml" loading="lazy">
+          </div>
+          <div class="trending-card-info">
+            <span class="card-category">Vodka</span>
+            <h3 class="card-title">8848 Rye Vodka Tsherin Sherpa 750ML</h3>
+            <p class="card-desc">Distilled from winter rye with pure spring water. Signature artist edition.</p>
+            <div class="card-pricing-row">
+              <span class="card-price">Rs. 2,450</span>
+              <span class="card-compare-price">Rs. 2,900</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="card-btn-add" onclick="diplon.addToCart('DIP-0001')">Add to Cart</button>
+              <button type="button" class="card-btn-view" onclick="diplon.openProductModal('DIP-0001')">Quick View</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4: Gorkha Craft Ruby Lager -->
+        <article class="trending-card" data-product-id="DIP-0097">
+          <div class="trending-card-badge">ARTISAN BREW</div>
+          <div class="trending-image-box">
+            <img src="assets/images/products/gorkha-craft-ruby-lager-bottle-650ml.png" alt="Gorkha Craft Ruby Lager 650ml" loading="lazy">
+          </div>
+          <div class="trending-card-info">
+            <span class="card-category">Craft Beer</span>
+            <h3 class="card-title">Gorkha Craft Ruby Lager 650ML</h3>
+            <p class="card-desc">Rich amber-red hue with toasted caramel malt undertones and gentle hop bite.</p>
+            <div class="card-pricing-row">
+              <span class="card-price">Rs. 380</span>
+              <span class="card-compare-price">Rs. 450</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="card-btn-add" onclick="diplon.addToCart('DIP-0097')">Add to Cart</button>
+              <button type="button" class="card-btn-view" onclick="diplon.openProductModal('DIP-0097')">Quick View</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Trending Section Link to Full Collection -->
+      <div class="trending-footer-action">
+        <a href="collection.html" class="btn-view-all-collection">
+          <span>BROWSE ALL 1,422 BOTTLES IN COLLECTION</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- Two-Column Collection Area (Cheerx Architecture) -->
-  <div class="collection-wrapper">
-    <div class="collection-layout">
-      <!-- Left Sidebar (Category, Size, Price Filters) -->
-      <aside class="collection-sidebar" id="collection-sidebar" aria-label="Catalog Filters">
-        <div class="sidebar-header-mobile">
-          <h3>Filters</h3>
-          <button id="close-sidebar-btn" class="close-sidebar-btn" aria-label="Close Filters">&times;</button>
-        </div>
-
-        <!-- Filter Widget: Categories -->
-        <div class="sidebar-widget widget-category">
-          <h4 class="widget-title">
-            <span>CATEGORY</span>
-          </h4>
-          <ul class="category-list" id="category-sidebar-list">
-            <li class="cat-item active" data-cat="All">
-              <button type="button" class="cat-link">All Drinks <span class="cat-badge" id="badge-all">1422</span></button>
-            </li>
-            <li class="cat-item" data-cat="Whisky">
-              <button type="button" class="cat-link">Whisky <span class="cat-badge" id="badge-whisky">275</span></button>
-            </li>
-            <li class="cat-item" data-cat="Wine">
-              <button type="button" class="cat-link">Wine <span class="cat-badge" id="badge-wine">435</span></button>
-            </li>
-            <li class="cat-item" data-cat="Beer">
-              <button type="button" class="cat-link">Beer <span class="cat-badge" id="badge-beer">142</span></button>
-            </li>
-            <li class="cat-item" data-cat="Vodka">
-              <button type="button" class="cat-link">Vodka <span class="cat-badge" id="badge-vodka">108</span></button>
-            </li>
-            <li class="cat-item" data-cat="Rum">
-              <button type="button" class="cat-link">Rum <span class="cat-badge" id="badge-rum">84</span></button>
-            </li>
-            <li class="cat-item" data-cat="Gin">
-              <button type="button" class="cat-link">Gin <span class="cat-badge" id="badge-gin">72</span></button>
-            </li>
-            <li class="cat-item" data-cat="Brandy">
-              <button type="button" class="cat-link">Brandy <span class="cat-badge" id="badge-brandy">38</span></button>
-            </li>
-            <li class="cat-item" data-cat="Liqueurs">
-              <button type="button" class="cat-link">Liqueurs <span class="cat-badge" id="badge-liqueurs">89</span></button>
-            </li>
-            <li class="cat-item" data-cat="Japanese Liquors">
-              <button type="button" class="cat-link">Japanese Liquors <span class="cat-badge" id="badge-japanese">24</span></button>
-            </li>
-            <li class="cat-item" data-cat="Mixers">
-              <button type="button" class="cat-link">Mixers <span class="cat-badge" id="badge-mixers">68</span></button>
-            </li>
-            <li class="cat-item" data-cat="Beverages">
-              <button type="button" class="cat-link">Beverages <span class="cat-badge" id="badge-beverages">87</span></button>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Filter Widget: Bottle Size / Volume -->
-        <div class="sidebar-widget widget-volume">
-          <h4 class="widget-title">
-            <span>BOTTLE SIZE</span>
-          </h4>
-          <div class="widget-content">
-            <label class="filter-checkbox-label">
-              <input type="checkbox" name="volume" value="750ml" id="vol-750">
-              <span class="custom-check"></span>
-              <span class="label-text">750ml Standard</span>
-            </label>
-            <label class="filter-checkbox-label">
-              <input type="checkbox" name="volume" value="1000ml" id="vol-1000">
-              <span class="custom-check"></span>
-              <span class="label-text">1000ml / 1 Litre</span>
-            </label>
-            <label class="filter-checkbox-label">
-              <input type="checkbox" name="volume" value="cans" id="vol-cans">
-              <span class="custom-check"></span>
-              <span class="label-text">330ml / 500ml Cans</span>
-            </label>
-            <label class="filter-checkbox-label">
-              <input type="checkbox" name="volume" value="kegs" id="vol-kegs">
-              <span class="custom-check"></span>
-              <span class="label-text">Kegs &amp; Multi-Packs</span>
-            </label>
+  <!-- =========================================================================
+       SECTION 2: PRODUCT SPOTLIGHT ("Something New / New Arrival")
+       ========================================================================= -->
+  <section class="section-spotlight" id="spotlight">
+    <div class="section-container">
+      <div class="spotlight-card">
+        <!-- Left: Product Showcase Visual with Halo Effect -->
+        <div class="spotlight-visual-side">
+          <div class="spotlight-glow-aura" aria-hidden="true"></div>
+          <div class="spotlight-bottle-container" id="spotlight-bottle-container">
+            <img src="assets/images/products/barahsinghe-craft-dunkelweizen-dark-wheat-bottle-650ml.png" 
+                 alt="Barahsinghe Craft Dunkelweizen Dark Wheat 650ML" 
+                 class="spotlight-bottle-img"
+                 loading="lazy">
           </div>
         </div>
 
-        <!-- Filter Widget: Price Range (NPR) -->
-        <div class="sidebar-widget widget-price">
-          <h4 class="widget-title">
-            <span>SHOP BY PRICE</span>
-          </h4>
-          <div class="widget-content">
-            <label class="filter-radio-label">
-              <input type="radio" name="price-range" value="all" id="price-all" checked>
-              <span class="custom-radio"></span>
-              <span class="label-text">All Prices</span>
-            </label>
-            <label class="filter-radio-label">
-              <input type="radio" name="price-range" value="under-1000" id="price-1">
-              <span class="custom-radio"></span>
-              <span class="label-text">Under रू 1,000</span>
-            </label>
-            <label class="filter-radio-label">
-              <input type="radio" name="price-range" value="1000-3000" id="price-2">
-              <span class="custom-radio"></span>
-              <span class="label-text">रू 1,000 &ndash; रू 3,000</span>
-            </label>
-            <label class="filter-radio-label">
-              <input type="radio" name="price-range" value="3000-10000" id="price-3">
-              <span class="custom-radio"></span>
-              <span class="label-text">रू 3,000 &ndash; रू 10,000</span>
-            </label>
-            <label class="filter-radio-label">
-              <input type="radio" name="price-range" value="above-10000" id="price-4">
-              <span class="custom-radio"></span>
-              <span class="label-text">Above रू 10,000</span>
-            </label>
+        <!-- Right: Editorial Introduction & Tasting Notes -->
+        <div class="spotlight-content-side">
+          <div class="spotlight-badge">
+            <span class="pulse-dot"></span>
+            <span>NEW ARRIVAL &bull; LIMITED ARTISANAL BATCH</span>
           </div>
-        </div>
+          <h2 class="spotlight-title">BARAHSINGHE CRAFT DUNKELWEIZEN</h2>
+          <p class="spotlight-subtitle">Bavarian Dark Wheat Elegance &bull; Himalayan Spring Purity</p>
+          <p class="spotlight-narrative">
+            Crafted for the discerning palate that appreciates body, complexity, and warmth. Master-brewed using traditional Bavarian dark wheat and roasted caramel malts, yielding an unfiltered, velvety pour with deep ruby reflections.
+          </p>
 
-        <!-- Filter Widget: Availability & Reset -->
-        <div class="sidebar-widget widget-availability">
-          <label class="filter-toggle-label">
-            <input type="checkbox" id="in-stock-only">
-            <span class="toggle-slider"></span>
-            <span class="label-text">In Stock Only</span>
-          </label>
-          <button type="button" id="clear-filters-btn" class="clear-filters-btn">Clear All Filters</button>
-        </div>
-      </aside>
+          <!-- Sensory Tasting Notes Grid -->
+          <div class="tasting-notes-grid">
+            <div class="tasting-note-item">
+              <span class="note-label">AROMA</span>
+              <span class="note-val">Ripe banana, subtle clove &amp; freshly baked dark sourdough.</span>
+            </div>
+            <div class="tasting-note-item">
+              <span class="note-label">PALATE</span>
+              <span class="note-val">Rich caramel malt, delicate cocoa notes with effervescent wheat creaminess.</span>
+            </div>
+            <div class="tasting-note-item">
+              <span class="note-label">FINISH</span>
+              <span class="note-val">Smooth, rounded &amp; lightly spiced with zero lingering bitterness.</span>
+            </div>
+          </div>
 
-      <!-- Right Main Column (Toolbar & Product Grid) -->
-      <main class="collection-main" id="collection-main">
-        <!-- Cheerx Toolbar -->
-        <div class="collection-toolbar" role="region" aria-label="Grid view and sorting toolbar">
-          <!-- Mobile Filter Trigger Button -->
-          <div class="toolbar-mobile-trigger">
-            <button id="open-sidebar-btn" class="sidebar-trigger-btn" aria-label="Open Filter Sidebar">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
-              </svg>
-              <span>Filters</span>
+          <!-- Specs Bar -->
+          <div class="spotlight-specs-row">
+            <div class="spec-pill">
+              <span class="spec-title">ABV</span>
+              <span class="spec-value">5.5% VOL</span>
+            </div>
+            <div class="spec-pill">
+              <span class="spec-title">VOLUME</span>
+              <span class="spec-value">650ML BOTTLE</span>
+            </div>
+            <div class="spec-pill">
+              <span class="spec-title">SERVING TEMP</span>
+              <span class="spec-value">7&deg;C &ndash; 9&deg;C</span>
+            </div>
+            <div class="spec-pill">
+              <span class="spec-title">ORIGIN</span>
+              <span class="spec-value">KATHMANDU, NEPAL</span>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="spotlight-actions-row">
+            <button type="button" class="spotlight-buy-btn" onclick="diplon.addToCart('DIP-0041')">
+              <span>ORDER NEW ARRIVAL &bull; Rs. 455</span>
             </button>
-          </div>
-
-          <!-- View Mode Column Toggles -->
-          <div class="toolbar-view-mode">
-            <span class="toolbar-label">VIEW:</span>
-            <div class="view-buttons">
-              <button type="button" class="view-btn icon-mode-list" data-cols="1" title="List View" aria-label="1 Column List View">
-                <span></span>
-              </button>
-              <button type="button" class="view-btn icon-mode-grid grid-2" data-cols="2" title="2 Columns" aria-label="2 Columns View">
-                <span></span><span></span>
-              </button>
-              <button type="button" class="view-btn icon-mode-grid grid-3" data-cols="3" title="3 Columns" aria-label="3 Columns View">
-                <span></span><span></span><span></span>
-              </button>
-              <button type="button" class="view-btn icon-mode-grid grid-4 active" data-cols="4" title="4 Columns" aria-label="4 Columns View">
-                <span></span><span></span><span></span><span></span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Right Toolbar Controls (Show & Sort By) -->
-          <div class="toolbar-right-controls">
-            <div class="toolbar-item toolbar-show">
-              <label for="show-per-page">SHOW:</label>
-              <select id="show-per-page" aria-label="Products per page">
-                <option value="8">8</option>
-                <option value="12" selected>12</option>
-                <option value="16">16</option>
-                <option value="24">24</option>
-                <option value="36">36</option>
-              </select>
-            </div>
-
-            <div class="toolbar-item toolbar-sort">
-              <label for="sort-select">SORT BY:</label>
-              <select id="sort-select" aria-label="Sort products">
-                <option value="featured">Featured</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
-                <option value="name-asc">Alphabetically: A-Z</option>
-                <option value="name-desc">Alphabetically: Z-A</option>
-              </select>
-            </div>
+            <a href="collection.html#beer" class="spotlight-secondary-btn">
+              <span>VIEW CRAFT BEER COLLECTION</span>
+            </a>
           </div>
         </div>
-
-        <!-- Results Counter & Search Indicator -->
-        <div class="results-bar">
-          <span id="results-count" class="results-count" aria-live="polite">Showing 12 of 1,422 spirits</span>
-          <span id="active-search-badge" class="search-active-pill" style="display:none;"></span>
-        </div>
-
-        <!-- Product Grid Container (Default grid-4) -->
-        <div id="product-grid" class="products-grid-container grid-4" aria-live="polite">
-          <!-- Injected dynamically via app.js -->
-        </div>
-
-        <!-- Centered White "Show more" Button (Cheerx Pattern) -->
-        <div class="pagination-section">
-          <button id="load-more-btn" class="btn-show-more" type="button">Show more</button>
-          <div id="scroll-sentinel" class="scroll-sentinel" aria-hidden="true"></div>
-        </div>
-      </main>
+      </div>
     </div>
-  </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 3: ABOUT US
+       ========================================================================= -->
+  <section class="section-about" id="about">
+    <div class="section-container">
+      <div class="about-grid-layout">
+        <!-- Story Text Column -->
+        <div class="about-story-col">
+          <span class="section-eyebrow">ABOUT DIPLON &amp; CHEERX</span>
+          <h2 class="about-main-heading">CURATING NEPAL’S FINEST DRINKING CULTURE</h2>
+          <p class="about-paragraph">
+            Founded in the heart of Kathmandu, <strong>Diplon Curated Reserve</strong> was built to redefine how discerning enthusiasts experience fine spirits, vintage cellar wines, and handcrafted beers.
+          </p>
+          <p class="about-paragraph">
+            We partner directly with master breweries and licensed importers to house Nepal’s largest authenticated spirits vault. Every bottle is maintained in our temperature-controlled cellar facility to protect hop freshness, aroma compounds, and delicate wine tannins against humidity and heat.
+          </p>
+
+          <!-- 3 Feature Pillars -->
+          <div class="about-pillars-list">
+            <div class="about-pillar-card">
+              <div class="pillar-icon">🏔️</div>
+              <div class="pillar-content">
+                <h4>Glacial Himalayan Water</h4>
+                <p>Pure alpine spring water sourced directly from Nepal’s mountain aquifers for crisp, untainted brews.</p>
+              </div>
+            </div>
+            <div class="about-pillar-card">
+              <div class="pillar-icon">❄️</div>
+              <div class="pillar-content">
+                <h4>Climate-Controlled Cellaring</h4>
+                <p>Constant temperature (12&deg;C&ndash;16&deg;C) cellar preservation ensuring bottle integrity from warehouse to glass.</p>
+              </div>
+            </div>
+            <div class="about-pillar-card">
+              <div class="pillar-icon">⚡</div>
+              <div class="pillar-content">
+                <h4>Express Valley Courier</h4>
+                <p>Rapid dispatch across Kathmandu, Lalitpur, and Bhaktapur within 2–3 hours. Cash on Delivery (COD) supported.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metrics & Trust Visual Column -->
+        <div class="about-stats-col">
+          <div class="stats-glass-card">
+            <div class="stat-highlight">
+              <span class="stat-number">1,422+</span>
+              <span class="stat-label">AUTHENTICATED BOTTLES</span>
+              <span class="stat-desc">Whiskies, craft beers, vintage wines, rums, gins and botanical spirits in live inventory.</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-highlight">
+              <span class="stat-number">100%</span>
+              <span class="stat-label">ORIGINAL SOURCING</span>
+              <span class="stat-desc">Guaranteed authentic distillations with verified import excise duties and batch provenance.</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-highlight">
+              <span class="stat-number">&lt; 3 HRS</span>
+              <span class="stat-label">VALLEY DISPATCH</span>
+              <span class="stat-desc">Same-day doorstep delivery to all 3 Kathmandu Valley cities with chilled packaging options.</span>
+            </div>
+            <div class="about-card-cta">
+              <a href="collection.html" class="about-collection-link">EXPLORE FULL VAULT CATALOG &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Product Detail Modal Container -->
   <div id="product-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true"></div>
@@ -444,8 +506,8 @@
       <div class="footer-col">
         <h4 class="footer-subtitle">Customer Care</h4>
         <ul class="footer-links">
-          <li><a href="#delivery">Valley Express Delivery</a></li>
-          <li><a href="#cod">Cash on Delivery (COD)</a></li>
+          <li><a href="#about">Valley Express Delivery</a></li>
+          <li><a href="collection.html">All Drinks Collection</a></li>
           <li><a href="#terms">Terms &amp; Verification</a></li>
           <li><a href="#privacy">Privacy Policy</a></li>
         </ul>
@@ -453,10 +515,10 @@
       <div class="footer-col">
         <h4 class="footer-subtitle">Curated Cellar</h4>
         <ul class="footer-links">
-          <li><a href="#whisky">Single Malt Whiskies</a></li>
-          <li><a href="#wine">Vintage Cellar Wines</a></li>
-          <li><a href="#craft-beer">Artisanal Craft Beers</a></li>
-          <li><a href="#rum">Caribbean &amp; Spiced Rums</a></li>
+          <li><a href="collection.html#whisky">Single Malt Whiskies</a></li>
+          <li><a href="collection.html#wine">Vintage Cellar Wines</a></li>
+          <li><a href="collection.html#beer">Artisanal Craft Beers</a></li>
+          <li><a href="collection.html#rum">Caribbean &amp; Spiced Rums</a></li>
         </ul>
       </div>
       <div class="footer-col">

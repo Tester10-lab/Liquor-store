@@ -652,6 +652,22 @@
   // Product Detail View Modal (Dark Malt & Gold Treatment)
   // ==========================================================================
   function openProductModal(product) {
+    if (typeof product === 'string') {
+      const found = state.products.find(p => p.id === product);
+      if (found) {
+        product = found;
+      } else {
+        product = {
+          id: product,
+          title: 'Featured Himalayan Brew',
+          price_npr: 455,
+          image_url: 'assets/images/products/barahsinghe-craft-pilsner-bottle-650ml.png',
+          volume_or_size: '650ml',
+          stock_status: 'In Stock',
+          description: 'Handcrafted with pure alpine spring water and noble European hops. Direct delivery in Kathmandu Valley.'
+        };
+      }
+    }
     if (!productModalEl || !product) return;
     state.activeProductId = product.id;
     productModalEl.innerHTML = '';
@@ -828,6 +844,21 @@
   }
 
   function addToCart(product, quantity = 1) {
+    if (typeof product === 'string') {
+      const found = state.products.find(p => p.id === product);
+      if (found) {
+        product = found;
+      } else {
+        product = {
+          id: product,
+          title: 'Craft Brew / Reserve Spirit',
+          price_npr: 455,
+          image_url: 'assets/images/products/barahsinghe-craft-pilsner-bottle-650ml.png',
+          volume_or_size: '650ml',
+          stock_status: 'In Stock'
+        };
+      }
+    }
     // Dynamic stock re-verification
     const fresh = state.products.find(p => p.id === product.id) || product;
     if (fresh.stock_status !== 'In Stock') {
@@ -1545,6 +1576,320 @@
   }
 
   // ==========================================================================
+  // Beer Fizz & Bubbles Canvas Animation Engine
+  // ==========================================================================
+  function initBeerFizzCanvas() {
+    const canvas = document.getElementById('beer-fizz-canvas');
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = (canvas.width = canvas.parentElement.offsetWidth || window.innerWidth);
+    let height = (canvas.height = canvas.parentElement.offsetHeight || window.innerHeight);
+
+    function resize() {
+      if (!canvas.parentElement) return;
+      width = canvas.width = canvas.parentElement.offsetWidth || window.innerWidth;
+      height = canvas.height = canvas.parentElement.offsetHeight || window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+
+    const bubbles = [];
+    const BUBBLE_COUNT = 85;
+
+    class BeerBubble {
+      constructor(isInitial = false) {
+        this.reset(isInitial);
+      }
+
+      reset(isInitial = false) {
+        this.x = Math.random() * width;
+        this.y = isInitial ? Math.random() * height : height + Math.random() * 20;
+        this.radius = Math.random() * 3.6 + 1.4; // 1.4px to 5.0px
+        this.speedY = Math.random() * 1.8 + 0.9; // upward speed
+        this.wobbleSpeed = Math.random() * 0.04 + 0.02;
+        this.wobbleAmp = Math.random() * 1.5 + 0.6;
+        this.angle = Math.random() * Math.PI * 2;
+        this.opacity = Math.random() * 0.45 + 0.35;
+        this.colorPrefix = Math.random() > 0.4 ? '254, 240, 138,' : '245, 158, 11,';
+      }
+
+      update() {
+        this.y -= this.speedY;
+        this.angle += this.wobbleSpeed;
+        this.x += Math.sin(this.angle) * this.wobbleAmp * 0.5;
+
+        if (this.y < -15 || this.x < -15 || this.x > width + 15) {
+          this.reset(false);
+        }
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${this.colorPrefix} ${this.opacity})`;
+        ctx.fill();
+
+        // Subtle specular highlight crescent
+        ctx.beginPath();
+        ctx.arc(this.x - this.radius * 0.3, this.y - this.radius * 0.3, this.radius * 0.35, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+        ctx.fill();
+      }
+    }
+
+    // Micro Fizz particles concentrated near the bottle
+    const fizzParticles = [];
+    const FIZZ_COUNT = 35;
+
+    class MicroFizz {
+      constructor() {
+        this.reset();
+      }
+
+      reset() {
+        const centerX = width > 900 ? width * 0.72 : width * 0.5;
+        this.x = centerX + (Math.random() - 0.5) * 360;
+        this.y = height * 0.25 + Math.random() * (height * 0.65);
+        this.radius = Math.random() * 1.3 + 0.6;
+        this.speedY = Math.random() * 2.5 + 1.2;
+        this.life = Math.random() * 50 + 25;
+        this.maxLife = this.life;
+        this.alpha = Math.random() * 0.6 + 0.3;
+      }
+
+      update() {
+        this.y -= this.speedY;
+        this.life--;
+        if (this.life <= 0 || this.y < 0) {
+          this.reset();
+        }
+      }
+
+      draw() {
+        const fade = this.life / this.maxLife;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(254, 240, 138, ${this.alpha * fade})`;
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < BUBBLE_COUNT; i++) {
+      bubbles.push(new BeerBubble(true));
+    }
+    for (let i = 0; i < FIZZ_COUNT; i++) {
+      fizzParticles.push(new MicroFizz());
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < bubbles.length; i++) {
+        bubbles[i].update();
+        bubbles[i].draw();
+      }
+
+      for (let i = 0; i < fizzParticles.length; i++) {
+        fizzParticles[i].update();
+        fizzParticles[i].draw();
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  }
+
+  // Interactive 3D tilt on hero and spotlight bottle
+  function initBottleParallax() {
+    const stage = document.getElementById('hero-bottle-stage');
+    const bottle = document.getElementById('popup-beer-img');
+    if (stage && bottle) {
+      stage.addEventListener('mousemove', (e) => {
+        const rect = stage.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        const rotX = (-y / rect.height) * 14;
+        const rotY = (x / rect.width) * 14;
+        bottle.style.transform = `perspective(800px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.05)`;
+      });
+
+      stage.addEventListener('mouseleave', () => {
+        bottle.style.transform = '';
+      });
+    }
+
+    const spotContainer = document.getElementById('spotlight-bottle-container');
+    const spotImg = spotContainer ? spotContainer.querySelector('.spotlight-bottle-img') : null;
+    if (spotContainer && spotImg) {
+      spotContainer.addEventListener('mousemove', (e) => {
+        const rect = spotContainer.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        const rotX = (-y / rect.height) * 12;
+        const rotY = (x / rect.width) * 12;
+        spotImg.style.transform = `perspective(800px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.06)`;
+      });
+
+      spotContainer.addEventListener('mouseleave', () => {
+        spotImg.style.transform = '';
+      });
+    }
+  }
+
+  // ==========================================================================
+  // 2-Second Rotating Beer & Spirits Showcase on Homepage Hero
+  // ==========================================================================
+  function initHeroBottleRotator() {
+    const bottleImg = document.getElementById('popup-beer-img');
+    const badgeTag = document.getElementById('hero-badge-tag');
+    const badgeMeta = document.getElementById('hero-badge-meta');
+    const badgeName = document.getElementById('hero-badge-name');
+    const badgeSub = document.getElementById('hero-badge-sub');
+    const badgeAddBtn = document.getElementById('hero-badge-add-btn');
+    const heroWrap = document.getElementById('hero-popup-beer');
+
+    if (!bottleImg || !badgeName) return;
+
+    // Curated iconic drinks from our catalogue to rotate every 2 seconds
+    const rotationList = [
+      {
+        id: 'DIP-0058',
+        tag: 'FEATURED BREW',
+        name: 'Barahsinghe Craft Pilsner',
+        sub: '650ML • 5.0% ABV • German Noble Hops',
+        img: 'assets/images/products/barahsinghe-craft-pilsner-bottle-650ml.png'
+      },
+      {
+        id: 'DIP-0045',
+        tag: 'TOP RATED IPA',
+        name: 'Barahsinghe Craft Hazy IPA',
+        sub: '650ML • Juicy Tropical Stone Fruit',
+        img: 'assets/images/products/barahsinghe-craft-hazy-ipa-bottle-650ml.png'
+      },
+      {
+        id: 'DIP-0041',
+        tag: 'NEW CRAFT ARRIVAL',
+        name: 'Barahsinghe Dunkelweizen',
+        sub: '650ML • Bavarian Dark Wheat Style',
+        img: 'assets/images/products/barahsinghe-craft-dunkelweizen-dark-wheat-bottle-650ml.png'
+      },
+      {
+        id: 'DIP-0104',
+        tag: 'KATHMANDU ICON',
+        name: 'Gorkha Craft Ruby Lager',
+        sub: '650ML • Roasted Malt & Crisp Finish',
+        img: 'assets/images/products/gorkha-craft-ruby-lager-bottle-650ml.png'
+      },
+      {
+        id: 'DIP-0011',
+        tag: 'LOCAL FAVORITE',
+        name: 'Arna 6.4 Special Edition',
+        sub: '650ML • Pure Low-Carb Recipe',
+        img: 'assets/images/products/arna-6-4-special-edition-bottle-650ml.png'
+      },
+      {
+        id: 'DIP-0037',
+        tag: 'BELGIAN WITBIER',
+        name: 'Barahsinghe Belgian Witbier',
+        sub: '330ML • Orange Peel & Coriander',
+        img: 'assets/images/products/barahsinghe-craft-belgian-witbier-bottle-330ml.png'
+      },
+      {
+        id: 'DIP-0049',
+        tag: 'ALPINE CRAFT',
+        name: 'Barahsinghe Craft Lager',
+        sub: '650ML • Himalayan Spring Water',
+        img: 'assets/images/products/barahsinghe-craft-lager-bottle-650ml.png'
+      },
+      {
+        id: 'DIP-0110',
+        tag: 'TRADITIONAL BREW',
+        name: 'Gorkha Pilsner Heritage',
+        sub: '650ML • Pure Hops & Golden Malt',
+        img: 'assets/images/products/gorkha-pilsner-bottle-650ml.png'
+      },
+      {
+        id: 'DIP-0021',
+        tag: 'LIGHT REFRESHMENT',
+        name: 'Arna Light Premium Beer',
+        sub: '650ML • Extra Crisp Himalayan Brew',
+        img: 'assets/images/products/arna-light-bottle-650ml.png'
+      },
+      {
+        id: 'DIP-0077',
+        tag: 'STRONG RESERVE',
+        name: 'Barahsinghe Super Strong Red',
+        sub: '650ML • Rich Body & Bold Aroma',
+        img: 'assets/images/products/barahsinghe-super-strong-bottle-650ml-red.png'
+      },
+      {
+        id: 'DIP-0085',
+        tag: 'INTERNATIONAL PILSNER',
+        name: 'Carlsberg Danish Pilsner',
+        sub: '650ML • Balanced European Lager',
+        img: 'assets/images/products/carlsberg-danish-pilsner-bottle-650ml.png'
+      },
+      {
+        id: 'DIP-0099',
+        tag: 'GLOBAL CLASSIC',
+        name: 'Corona Extra Cerveza',
+        sub: '330ML • Served with Lime',
+        img: 'assets/images/products/corona-extra-bottle-330ml.png'
+      }
+    ];
+
+    // Preload images for silky-smooth 2-second switches
+    rotationList.forEach(item => {
+      const preloadImg = new Image();
+      preloadImg.src = item.img;
+    });
+
+    let currentIndex = 0;
+    let isPaused = false;
+
+    if (heroWrap) {
+      heroWrap.addEventListener('mouseenter', () => { isPaused = true; });
+      heroWrap.addEventListener('mouseleave', () => { isPaused = false; });
+    }
+
+    setInterval(() => {
+      if (isPaused) return;
+
+      currentIndex = (currentIndex + 1) % rotationList.length;
+      const nextItem = rotationList[currentIndex];
+
+      // Fade out current bottle and info
+      bottleImg.classList.add('bottle-switch');
+      if (badgeMeta) badgeMeta.classList.add('badge-switch');
+
+      setTimeout(() => {
+        // Swap content
+        bottleImg.src = nextItem.img;
+        bottleImg.alt = `${nextItem.name} — ${nextItem.sub}`;
+
+        if (badgeTag) badgeTag.textContent = nextItem.tag;
+        if (badgeName) badgeName.textContent = nextItem.name;
+        if (badgeSub) badgeSub.textContent = nextItem.sub;
+
+        if (badgeAddBtn) {
+          badgeAddBtn.onclick = () => diplon.addToCart(nextItem.id);
+          badgeAddBtn.title = `Add ${nextItem.name} to Cart`;
+        }
+        if (heroWrap) {
+          heroWrap.setAttribute('data-product-id', nextItem.id);
+        }
+
+        // Fade in new bottle and info
+        bottleImg.classList.remove('bottle-switch');
+        if (badgeMeta) badgeMeta.classList.remove('badge-switch');
+      }, 300);
+    }, 2000);
+  }
+
+  // ==========================================================================
   // Application Bootstrap
   // ==========================================================================
   async function initApp() {
@@ -1553,6 +1898,9 @@
     updateCartBadge();
     bindEvents();
     initHeroSlider();
+    initBeerFizzCanvas();
+    initBottleParallax();
+    initHeroBottleRotator();
 
     try {
       // Load real catalog
@@ -1566,13 +1914,13 @@
       state.products = data;
       state.filteredProducts = [...data];
 
-      renderSidebarCategories();
+      if (gridEl) {
+        renderSidebarCategories();
+        renderGrid();
+        updateResultsInfo();
+        handleRoute();
+      }
       renderDrawerMenu();
-      renderGrid();
-      updateResultsInfo();
-
-      // Check URL hash route on initial load
-      handleRoute();
 
       console.log(`[Diplon] Initialized with ${data.length} products.`);
     } catch (err) {
