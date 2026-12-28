@@ -98,6 +98,23 @@ if (fs.existsSync(productsJsonPath)) {
   }
 }
 
+// 4. Check that every drink featured in app.js exists, and that cut-out photos are present
+const appSource = fs.readFileSync(path.join(rootDir, 'app.js'), 'utf8');
+if (fs.existsSync(productsJsonPath) && !hasError) {
+  const ids = new Set(JSON.parse(fs.readFileSync(productsJsonPath, 'utf8')).map(p => p.id));
+  const code = appSource.slice(appSource.indexOf('const CATS'), appSource.indexOf('const $ ='));
+  const shelves = code.indexOf('const SHELVES');
+  const featured = [...code.matchAll(/'(DIP-\d+)'/g)];
+  const unknown = featured.filter(m => !ids.has(m[1])).map(m => m[1]);
+  const noCut = featured.filter(m => m.index < shelves && !fs.existsSync(path.join(rootDir, 'assets/images/cut', m[1] + '.webp'))).map(m => m[1]);
+  if (!featured.length || unknown.length || noCut.length) {
+    console.error('[FAIL] Featured drinks: unknown ' + unknown.join(', ') + '; missing cut-out ' + noCut.join(', '));
+    hasError = true;
+  } else {
+    console.log(`[PASS] ${featured.length} featured drink references resolve.`);
+  }
+}
+
 if (hasError) {
   console.error('\n❌ Validation checks failed.');
   process.exit(1);

@@ -64,7 +64,7 @@ def get_font(size=24):
 def apply_diplon_watermark(src_path, dest_path):
     """
     Applies luxury 'DIPLON' watermark onto the product bottle image.
-    Uses an RGBA overlay with gold/champagne text and subtle drop shadow.
+    A faint mark across the centre; no corner badge, which clashed with the bottles.
     """
     try:
         with Image.open(src_path) as base_img:
@@ -74,43 +74,6 @@ def apply_diplon_watermark(src_path, dest_path):
             # Create transparent watermark layer
             watermark = Image.new("RGBA", (width, height), (0, 0, 0, 0))
             draw = ImageDraw.Draw(watermark)
-
-            # Font sizing proportional to image width
-            font_size = max(18, int(width * 0.065))
-            font = get_font(font_size)
-            small_font = get_font(max(10, int(font_size * 0.4)))
-
-            text = "DIPLON"
-            subtext = "CURATED RESERVE"
-
-            # Bottom-right placement with margin
-            margin_right = int(width * 0.05)
-            margin_bottom = int(height * 0.05)
-
-            # Calculate bounding box
-            try:
-                bbox = draw.textbbox((0, 0), text, font=font)
-                tw = bbox[2] - bbox[0]
-                th = bbox[3] - bbox[1]
-            except Exception:
-                tw, th = len(text) * font_size * 0.6, font_size
-
-            x = width - tw - margin_right
-            y = height - th - margin_bottom - 16
-
-            # Draw subtle backdrop pill for readability against dark or light bottles
-            pad = 8
-            draw.rounded_rectangle(
-                [x - pad, y - pad, x + tw + pad, y + th + 18],
-                radius=6,
-                fill=(11, 14, 20, 160),
-                outline=(212, 175, 55, 140),
-                width=1
-            )
-
-            # Text with gold champagne color (#f3c649)
-            draw.text((x, y), text, font=font, fill=(243, 198, 73, 220))
-            draw.text((x + 2, y + th + 2), subtext, font=small_font, fill=(180, 190, 205, 200))
 
             # Center crest overlay (subtle 10% opacity watermark across bottle)
             crest_size = max(24, int(width * 0.08))
@@ -125,9 +88,11 @@ def apply_diplon_watermark(src_path, dest_path):
             except Exception:
                 pass
 
-            # Composite layers and save as optimized PNG
+            # Composite, shrink to web size and save as WebP
             watermarked = Image.alpha_composite(img, watermark)
-            watermarked.save(dest_path, "PNG", optimize=True)
+            if watermarked.height > 640:
+                watermarked = watermarked.resize((round(width * 640 / height), 640), Image.LANCZOS)
+            watermarked.save(dest_path, "WEBP", quality=80, alpha_quality=85, method=5)
             return True
     except Exception as err:
         print(f"[!] Error watermarking {src_path}: {err}")
@@ -186,7 +151,7 @@ def main():
         src_filepath = os.path.join(SOURCE_IMAGES_DIR, src_filename)
 
         # Dest watermarked image
-        dest_filename = f"{slug}.png"
+        dest_filename = f"{slug}.webp"
         dest_filepath = os.path.join(DEST_IMAGES_DIR, dest_filename)
 
         processed_products.append({

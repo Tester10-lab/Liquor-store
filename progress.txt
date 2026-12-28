@@ -324,3 +324,12 @@ Started: Thu Sep 10 2026
 - **Learnings for future iterations:**
   - Patterns discovered: Repurposing a general theme's UX architecture while substituting domain-specific filters (volume/price brackets instead of apparel colors) and authentic palette tokens produces a bespoke, high-converting luxury storefront.
 ---
+
+## 2026-12-28 - Storefront rebuild and hosting setup
+- Replaced the two dark/gold pages with one routed page (`#home`, `#whisky`, `#DIP-0603`). `collection.html` and `#product/<id>` links still work.
+- Fixed: homepage buttons that added the wrong drinks, category links that did nothing, and hardcoded prices that differed from the catalogue.
+- Removed: calculated "was" prices, the 20% code that checkout never applied, and newsletter forms that sent nothing.
+- Checkout no longer claims an order is confirmed. It hands the order to WhatsApp using the number in `config.js`.
+- Photos: 298 MB of PNG became 35 MB of WebP; the DIPLON corner badge was removed and the faint centre mark kept. Original PNGs are in git history before this change.
+- Known: beer-case photos carry a faint www.cheers.com.np mark and some have prices printed in the picture.
+---

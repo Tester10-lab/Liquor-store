@@ -1,0 +1,13 @@
+.git
+.github
+.gitignore
+.assetsignore
+.wrangler
+node_modules
+scripts
+wrangler.jsonc
+process_drinks.py
+prd.json
+progress.txt
+products.sample.json
+*.md
