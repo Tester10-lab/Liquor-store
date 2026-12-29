@@ -332,4 +332,9 @@ Started: Thu Sep 10 2026
 - Checkout no longer claims an order is confirmed. It hands the order to WhatsApp using the number in `config.js`.
 - Photos: 298 MB of PNG became 35 MB of WebP; the DIPLON corner badge was removed and the faint centre mark kept. Original PNGs are in git history before this change.
 - Replaced 60 beer-case photos that carried a www.cheers.com.np mark with a labelled crate drawing (`assets/images/case.svg`). The remaining photos come from the same source catalogue and need real shop photos before launch.
+
+## 2026-12-29 - Visual redesign
+- New look: white and bottle green, Hanken Grotesk, one neutral photo background. Home opens with bottles turning in a circle (drag, pause, stops on hover and for reduced motion).
+- The DIPLON stamp was reversed out of the product photos; `process_drinks.py` no longer adds one.
+- The 60 beer cases now show three of the matching single bottle with the pack size, instead of the crate drawing.
 ---

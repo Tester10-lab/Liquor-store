@@ -12,7 +12,7 @@ import json
 import re
 from urllib.parse import urlparse
 from concurrent.futures import ThreadPoolExecutor
-from PIL import Image, ImageDraw, ImageFont, ImageEnhance
+from PIL import Image
 
 SOURCE_JSON = r"C:\Users\Diplon\Desktop\Liquor store\cheers_products.json"
 SOURCE_IMAGES_DIR = r"C:\Users\Diplon\Desktop\Liquor store\images"
@@ -47,55 +47,17 @@ def get_product_slug(item):
         slug = sanitize_filename(item.get("title", "drink"))
     return slug
 
-def get_font(size=24):
-    font_candidates = [
-        r"C:\Windows\Fonts\georgia.ttf",
-        r"C:\Windows\Fonts\times.ttf",
-        r"C:\Windows\Fonts\arial.ttf",
-    ]
-    for p in font_candidates:
-        if os.path.exists(p):
-            try:
-                return ImageFont.truetype(p, size)
-            except Exception:
-                pass
-    return ImageFont.load_default()
-
-def apply_diplon_watermark(src_path, dest_path):
-    """
-    Applies luxury 'DIPLON' watermark onto the product bottle image.
-    A faint mark across the centre; no corner badge, which clashed with the bottles.
-    """
+def save_web_photo(src_path, dest_path):
+    """Shrink a product photo to web size and save it as WebP."""
     try:
-        with Image.open(src_path) as base_img:
-            img = base_img.convert("RGBA")
-            width, height = img.size
-
-            # Create transparent watermark layer
-            watermark = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-            draw = ImageDraw.Draw(watermark)
-
-            # Center crest overlay (subtle 10% opacity watermark across bottle)
-            crest_size = max(24, int(width * 0.08))
-            crest_font = get_font(crest_size)
-            cx = width // 2
-            cy = height // 2
-            try:
-                c_bbox = draw.textbbox((0, 0), "DIPLON", font=crest_font)
-                cw = c_bbox[2] - c_bbox[0]
-                ch = c_bbox[3] - c_bbox[1]
-                draw.text((cx - cw // 2, cy - ch // 2), "DIPLON", font=crest_font, fill=(212, 175, 55, 35))
-            except Exception:
-                pass
-
-            # Composite, shrink to web size and save as WebP
-            watermarked = Image.alpha_composite(img, watermark)
-            if watermarked.height > 640:
-                watermarked = watermarked.resize((round(width * 640 / height), 640), Image.LANCZOS)
-            watermarked.save(dest_path, "WEBP", quality=80, alpha_quality=85, method=5)
+        with Image.open(src_path) as src:
+            img = src.convert("RGBA")
+            if img.height > 640:
+                img = img.resize((round(img.width * 640 / img.height), 640), Image.LANCZOS)
+            img.save(dest_path, "WEBP", quality=82, alpha_quality=85, method=5)
             return True
     except Exception as err:
-        print(f"[!] Error watermarking {src_path}: {err}")
+        print(f"[!] Error converting {src_path}: {err}")
         return False
 
 def main():
@@ -181,7 +143,7 @@ def main():
         if os.path.exists(dest) and os.path.getsize(dest) > 0:
             return True
         if os.path.exists(src):
-            return apply_diplon_watermark(src, dest)
+            return save_web_photo(src, dest)
         else:
             # Fallback to placeholder if source file missing
             placeholder = os.path.join(DEST_IMAGES_DIR, "placeholder.svg")

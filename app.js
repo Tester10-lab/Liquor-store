@@ -16,25 +16,25 @@
   const PAGE = 24;
   const STOCK_MAX_AGE = 30000; // re-read the catalogue if our copy is older than this
 
-  // slug, catalogue name, tile colour, tile text colour, photo tint, cut-out photo
+  // slug, catalogue name, menu label, cut-out photo for the home shelf
   const CATS = [
-    ['beer', 'Beer', '#ffd046', '', '#fff0c2', 'DIP-0058'],
-    ['whisky', 'Whisky', '#d9822b', '', '#fbe3c8', 'DIP-0861'],
-    ['wine', 'Wine', '#7a1230', '#fff', '#f6dfe4', 'DIP-0976'],
-    ['rum', 'Rum', '#8a3a1c', '#fff', '#f5ddd0', 'DIP-0603'],
-    ['vodka', 'Vodka', '#a9d0e8', '', '#deeef7', 'DIP-0613'],
-    ['gin', 'Gin', '#f2a7a0', '', '#fce5e2', 'DIP-0340'],
-    ['brandy', 'Brandy', '#f9ad25', '', '#fdebcb', 'DIP-0300'],
-    ['liqueurs', 'Liqueurs', '#4b2338', '#fff', '#eadfe6', 'DIP-0401'],
-    ['japanese', 'Japanese Liquors', '#b3122b', '#fff', '#f9dde1', 'DIP-0348'],
-    ['mixers', 'Mixers', '', '', '#e3ecf4', ''],
-    ['beverages', 'Beverages', '', '', '#e6eef0', '']
-  ].map(([slug, name, color, text, tint, cut]) => ({ slug, name, color, text, tint, cut, label: slug === 'japanese' ? 'Japanese' : slug === 'beverages' ? 'Soft drinks' : name }));
+    ['beer', 'Beer', '', 'DIP-0058'],
+    ['whisky', 'Whisky', '', 'DIP-0799'],
+    ['wine', 'Wine', '', 'DIP-0976'],
+    ['rum', 'Rum', '', 'DIP-0603'],
+    ['vodka', 'Vodka', '', 'DIP-0613'],
+    ['gin', 'Gin', '', 'DIP-0340'],
+    ['brandy', 'Brandy', '', 'DIP-0300'],
+    ['liqueurs', 'Liqueurs', '', 'DIP-0401'],
+    ['japanese', 'Japanese Liquors', 'Japanese', 'DIP-0348'],
+    ['mixers', 'Mixers', '', ''],
+    ['beverages', 'Beverages', 'Soft drinks', '']
+  ].map(([slug, name, label, cut]) => ({ slug, name, cut, label: label || name }));
   const catByName = Object.fromEntries(CATS.map(c => [c.name, c]));
   const catBySlug = Object.fromEntries(CATS.map(c => [c.slug, c]));
 
-  // Bottles on the hero shelf, with height relative to the shelf.
-  const LINEUP = [['DIP-0114', 56], ['DIP-0058', 84], ['DIP-0603', 94], ['DIP-0861', 88], ['DIP-0613', 98], ['DIP-0976', 95]];
+  // Bottles that circle on the home page.
+  const LINEUP = ['DIP-0603', 'DIP-0613', 'DIP-0104', 'DIP-1172', 'DIP-0340', 'DIP-0799', 'DIP-1271', 'DIP-0058'];
   const SHELVES = [
     ['Made in Nepal', '', ['DIP-0603', 'DIP-0861', 'DIP-0613', 'DIP-0104', 'DIP-0340', 'DIP-0593', 'DIP-0759', 'DIP-0045']],
     ['Wine under Rs. 2,500', 'wine', ['DIP-1172', 'DIP-0976', 'DIP-1170', 'DIP-1076']],
@@ -89,7 +89,7 @@
 
   /** Featured order: available singles first, mixing sub-categories instead of running A to Z. */
   function rank(list) {
-    const picks = new Set(SHELVES.flatMap(s => s[2]).concat(LINEUP.map(l => l[0])));
+    const picks = new Set(SHELVES.flatMap(s => s[2]).concat(LINEUP));
     const seen = {};
     for (const p of list) {
       const key = p.cat.slug + p.sub;
@@ -163,13 +163,12 @@
     img.addEventListener('error', () => { img.src = 'assets/images/placeholder.svg'; }, { once: true });
     return img;
   }
-  /** Cases without their own photo share one crate drawing, labelled with the beer and pack size. */
+  /** Some cases have no photo of their own, so they show three of the single bottle and the pack size. */
   function pic(p, lazy) {
-    const pack = p.image.endsWith('/case.svg') && /^(.*?)\s*([\d.]+)\s*ml\s*(\(.*?\))?\s*x\s*(\d+)\s*(bottles|cans)$/i.exec(p.title);
-    return el('div', { class: 'pic', style: `--tint:${p.cat.tint}` }, pack
-      ? el('div', { class: 'crate', 'aria-hidden': 'true' }, photo(p, lazy),
-        el('div', null, el('b', { class: pack[1].length > 28 ? 'long' : null }, [pack[1], pack[3]].filter(Boolean).join(' ')), el('span', null, `${pack[4]} × ${pack[2]} ml ${pack[5].toLowerCase()}`)))
-      : photo(p, lazy));
+    const pack = p.sub === 'Beer Case' && !/-x-\d+/.test(p.image) && /([\d.]+)\s*ml.*?x\s*(\d+)/i.exec(p.title);
+    return pack
+      ? el('div', { class: 'pic pack' }, photo(p, lazy), photo(p, lazy), photo(p, lazy), el('span', null, `${pack[2]} × ${pack[1]} ml`))
+      : el('div', { class: 'pic' }, photo(p, lazy));
   }
 
   function card(p) {
@@ -202,15 +201,13 @@
 
   // ---------------------------------------------------------------- Home
   function renderHome() {
-    $('lineup').replaceChildren(...LINEUP.map(([id, h]) => [byId.get(id), h]).filter(([p]) => p).map(([p, h]) =>
-      el('a', { href: '#' + p.id, style: `--h:${h}%`, 'aria-label': `${p.name}, ${rs(p.price)}` },
-        el('img', { src: `assets/images/cut/${p.id}.webp`, alt: '', decoding: 'async' }))));
+    ring(LINEUP.map(id => byId.get(id)).filter(Boolean));
 
-    $('tiles').replaceChildren(...CATS.filter(c => c.cut).slice(0, 7).map(c =>
-      el('a', { class: 'tile', href: '#' + c.slug, style: `--c:${c.color};${c.text ? '--t:' + c.text : ''}` },
+    $('tiles').replaceChildren(...CATS.filter(c => c.cut).map(c =>
+      el('a', { class: 'tile', href: '#' + c.slug },
+        el('span', null, el('img', { src: `assets/images/cut/${c.cut}.webp`, alt: '', loading: 'lazy' })),
         el('b', null, c.label),
-        el('span', null, `${products.filter(p => p.cat === c).length} drinks`),
-        el('img', { src: `assets/images/cut/${c.cut}.webp`, alt: '', loading: 'lazy' }))));
+        el('small', null, `${products.filter(p => p.cat === c).length} drinks`))));
 
     $('shelves').replaceChildren(...SHELVES.map(([title, slug, ids]) => {
       const items = ids.map(id => byId.get(id)).filter(p => p && p.inStock);
@@ -218,6 +215,85 @@
         el('div', { class: 'shelf-head' }, el('h2', null, title), slug && el('a', { href: '#' + slug }, `All ${slug}`)),
         el('div', { class: 'grid scroll' }, items.map(card))) : null;
     }).filter(Boolean));
+  }
+
+  /** Bottles turning in a circle. Drag to spin; stops when paused, hovered, focused or off screen. */
+  let stopRing = () => {};
+  function ring(items) {
+    stopRing();
+    const stage = $('lineup');
+    const links = items.map(p => el('a', { href: '#' + p.id, draggable: 'false', 'aria-label': `${p.name}, ${rs(p.price)}` },
+      el('img', { src: `assets/images/cut/${p.id}.webp`, alt: '', draggable: 'false', decoding: 'async' })));
+    const name = el('b'), price = el('span');
+    const caption = el('a', { class: 'ring-name', 'aria-hidden': 'true', tabindex: '-1' }, name, price);
+    const step = Math.PI * 2 / items.length;
+    let turn = 0, front = -1, last = 0, frame = 0, drag = null, moved = false;
+    let paused = matchMedia('(prefers-reduced-motion: reduce)').matches, held = false, seen = true;
+
+    function draw() {
+      const w = stage.clientWidth, h = stage.clientHeight;
+      let best = 0, bestZ = -2;
+      links.forEach((a, i) => {
+        const angle = turn + i * step, z = Math.cos(angle), near = (z + 1) / 2;
+        if (z > bestZ) { bestZ = z; best = i; }
+        a.style.transform = `translate(-50%, 0) translate(${(Math.sin(angle) * w * .41).toFixed(1)}px, ${(-(1 - near) * h * .2).toFixed(1)}px) scale(${(.56 + .44 * near).toFixed(3)})`;
+        a.style.zIndex = Math.round(near * 100);
+        a.firstChild.style.filter = `brightness(${(.42 + .58 * near).toFixed(2)})`;
+      });
+      if (best !== front) {
+        front = best;
+        name.textContent = items[best].name;
+        price.textContent = rs(items[best].price);
+        caption.setAttribute('href', '#' + items[best].id);
+      }
+    }
+    function tick(now) {
+      if (last) turn -= Math.min(now - last, 60) * Math.PI * 2 / 36000; // one turn in 36 seconds
+      last = now;
+      draw();
+      frame = requestAnimationFrame(tick);
+    }
+    function sync() {
+      cancelAnimationFrame(frame);
+      last = 0;
+      if (!paused && !held && !drag && seen) frame = requestAnimationFrame(tick);
+      toggle.textContent = paused ? 'Play' : 'Pause';
+      toggle.setAttribute('aria-label', paused ? 'Play the moving bottles' : 'Pause the moving bottles');
+    }
+    const toggle = el('button', { class: 'ring-toggle', type: 'button', onclick: () => { paused = !paused; sync(); } });
+
+    stage.replaceChildren(...links);
+    $('ring-foot').replaceChildren(caption, toggle);
+    stage.onpointerenter = e => { if (e.pointerType === 'mouse') { held = true; sync(); } };
+    stage.onpointerleave = () => { held = false; sync(); };
+    links.forEach((a, i) => {
+      a.addEventListener('focus', () => { if (!a.matches(':focus-visible')) return; held = true; turn = -i * step; sync(); draw(); });
+      a.addEventListener('blur', () => { held = false; sync(); });
+    });
+    stage.onpointerdown = e => { drag = { x: e.clientX, turn }; moved = false; sync(); };
+    const move = e => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (Math.abs(dx) > 6) moved = true;
+      turn = drag.turn + dx / (stage.clientWidth * .41);
+      draw();
+    };
+    const up = () => { if (drag) { drag = null; sync(); } };
+    stage.onclick = e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+    const watch = new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; sync(); });
+    const size = new ResizeObserver(draw);
+    watch.observe(stage); size.observe(stage);
+    stopRing = () => {
+      cancelAnimationFrame(frame); watch.disconnect(); size.disconnect();
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
+    };
+    draw();
+    sync();
   }
 
   function renderStatic() {
