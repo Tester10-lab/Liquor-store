@@ -92,7 +92,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Arna 6.4 Special Edition 330ML x 24 Bottles",
     "volume_or_size": "330ML",
-    "image_url": "assets/images/products/arna-6-4-special-edition-330ml-x-24-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "This Special Edition Beer is dedicated to the Nepal Cricket Fans and is brewed using Malt, Rice, Hops, Water and lots of Nepalese Passions and Emotions."
   },
   {
@@ -104,7 +104,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Arna 6.4 Special Edition 650ML x 12 Bottles",
     "volume_or_size": "650ML",
-    "image_url": "assets/images/products/arna-6-4-special-edition-650ml-x-12-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "This Special Edition Beer is dedicated to the Nepal Cricket Fans and is brewed using Malt, Rice, Hops, Water and lots of Nepalese Passions and Emotions."
   },
   {
@@ -140,7 +140,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Arna 8 330ML x 24 Bottles",
     "volume_or_size": "330ML",
-    "image_url": "assets/images/products/arna-8-330ml-x-24-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "ARNA 8 - Wild Himalayan Beer."
   },
   {
@@ -152,7 +152,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Arna 8 500ML x 12 Cans",
     "volume_or_size": "500ML",
-    "image_url": "assets/images/products/arna-8-500ml-x-12-cans.webp",
+    "image_url": "assets/images/case.svg",
     "description": "ARNA 8 - Wild Himalayan Beer."
   },
   {
@@ -164,7 +164,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Arna 8 650ML x 12 Bottles",
     "volume_or_size": "650ML",
-    "image_url": "assets/images/products/arna-8-650ml-x-12-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "ARNA 8 - Wild Himalayan Beer."
   },
   {
@@ -212,7 +212,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Arna Light 330ML x 24 Bottles",
     "volume_or_size": "330ML",
-    "image_url": "assets/images/products/arna-light-330ml-x-24-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Arna Light is Nepal’s first and the only low calorie beer. It is brewed for 25% longer time to remove extra calories and carbs, while preserving the taste. High On Fun, Low On Calorie!"
   },
   {
@@ -224,7 +224,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Arna Light 650ML x 12 Bottles",
     "volume_or_size": "650ML",
-    "image_url": "assets/images/products/arna-light-650ml-x-12-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Arna Light is Nepal’s first and the only low calorie beer. It is brewed for 25% longer time to remove extra calories and carbs, while preserving the taste. High On Fun, Low On Calorie!"
   },
   {
@@ -260,7 +260,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Arna Premium 330ML x 24 Bottles",
     "volume_or_size": "330ML",
-    "image_url": "assets/images/products/arna-premium-330ml-x-24-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Arna Premium Lager, the hallmark in beer brewing standards, is a pure, crisp & clean Himalayan classic beer. Brewed with the finest malted barley, European hops and pure Himalayan water."
   },
   {
@@ -272,7 +272,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Arna Premium 650ML x 12 Bottles",
     "volume_or_size": "650ML",
-    "image_url": "assets/images/products/arna-premium-650ml-x-12-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Arna Premium Lager, the hallmark in beer brewing standards, is a pure, crisp & clean Himalayan classic beer. Brewed with the finest malted barley, European hops and pure Himalayan water."
   },
   {
@@ -308,7 +308,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Arna Strong 330ML x 24 Bottles",
     "volume_or_size": "330ML",
-    "image_url": "assets/images/products/arna-strong-330ml-x-24-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Arna Strong is a crisp and incredibly balanced extra strong Nepali beer. Prepared by brewing barley and malt with pure water and international hops, this refreshing beer with its rejuvenating taste and exploding flavor is sure to give you that extra kick, and a lasting experience that will revive your every senses."
   },
   {
@@ -320,7 +320,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Arna Strong 650ML x 12 Bottles",
     "volume_or_size": "650ML",
-    "image_url": "assets/images/products/arna-strong-650ml-x-12-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Arna Strong is a crisp and incredibly balanced extra strong Nepali beer. Prepared by brewing barley and malt with pure water and international hops, this refreshing beer with its rejuvenating taste and exploding flavor is sure to give you that extra kick, and a lasting experience that will revive your every senses."
   },
   {
@@ -428,7 +428,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Barahsinghe Craft Belgian Witbier 330ML x 24 Bottles",
     "volume_or_size": "330ML",
-    "image_url": "assets/images/products/barahsinghe-craft-belgian-witbier-330ml-x-24-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Barahsinghe Witbier is made from malted barley, malted wheat, hops, coriander and orange peel. Light and refreshing, this Belgian-style wheat beer has a fruity and spicy notes with low hop bitterness."
   },
   {
@@ -452,7 +452,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Barahsinghe Craft Dunkelweizen Dark Wheat 330ML x 24 Bottles",
     "volume_or_size": "330ML",
-    "image_url": "assets/images/products/barahsinghe-craft-dunkelweizen-dark-wheat-330ml-x-24-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Barahsinghe Dunkelweizen is a fruity and aromatic dark wheat beer brewed according to Bavarian recipe with German Malted Wheat, Dutch Dark Malted Barley and Czech Hops giving an exquisite dark color and notes of banana and clove. Ingredients: German Malted Wheat, Dutch Malted Barley, Hops, Yeast and Natural Spring Water."
   },
   {
@@ -464,7 +464,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Barahsinghe Craft Dunkelweizen Dark Wheat 650ML x 12 Bottles",
     "volume_or_size": "650ML",
-    "image_url": "assets/images/products/barahsinghe-craft-dunkelweizen-dark-wheat-650ml-x-12-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Barahsinghe Dunkelweizen is a fruity and aromatic dark wheat beer brewed according to Bavarian recipe with German Malted Wheat, Dutch Dark Malted Barley and Czech Hops giving an exquisite dark color and notes of banana and clove. Ingredients: German Malted Wheat, Dutch Malted Barley, Hops, Yeast and Natural Spring Water."
   },
   {
@@ -500,7 +500,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Barahsinghe Craft Hazy IPA 330ML x 24 Bottles",
     "volume_or_size": "330ML",
-    "image_url": "assets/images/products/barahsinghe-craft-hazy-ipa-330ml-x-24-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Barahsinghe Hazy IPA, a version of India Pale Ale, has a signature hazy appearance, fruity, juicy flavours without the extreme bitterness. Barahsinghe Hazy IPA combines Maris Otter malt, malted wheat, oats, aromatic malts along with nine hop varieties. The Maris Otter malt adds a rich malty, nutty flavour, and the wheat and oats give our beer a hazy appearance and creamy, soft mouthfeel. The use of different aromatic hops impart flavours and aromas of mango, orange, pineapple, peach and berries."
   },
   {
@@ -512,7 +512,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Barahsinghe Craft Hazy IPA 650ML x 12 Bottles",
     "volume_or_size": "650ML",
-    "image_url": "assets/images/products/barahsinghe-craft-hazy-ipa-650ml-x-12-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Barahsinghe Hazy IPA, a version of India Pale Ale, has a signature hazy appearance, fruity, juicy flavours without the extreme bitterness. Barahsinghe Hazy IPA combines Maris Otter malt, malted wheat, oats, aromatic malts along with nine hop varieties. The Maris Otter malt adds a rich malty, nutty flavour, and the wheat and oats give our beer a hazy appearance and creamy, soft mouthfeel. The use of different aromatic hops impart flavours and aromas of mango, orange, pineapple, peach and berries."
   },
   {
@@ -548,7 +548,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Barahsinghe Craft Lager 330ML x 24 Bottles",
     "volume_or_size": "330ML",
-    "image_url": "assets/images/products/barahsinghe-craft-lager-330ml-x-24-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Brewed in small batches from 100% two-row malted barley, Barahsinghe Craft Lager delivers a crisp, dry finish. A clean, easy-drinking lager - this is our take on a classic style. INGREDIENTS: Two-row malted barley, hops, yeast & natural spring water"
   },
   {
@@ -560,7 +560,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Barahsinghe Craft Lager 650ML x 12 Bottles",
     "volume_or_size": "650ML",
-    "image_url": "assets/images/products/barahsinghe-craft-lager-650ml-x-12-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Brewed in small batches from 100% two-row malted barley, Barahsinghe Craft Lager delivers a crisp, dry finish. A clean, easy-drinking lager - this is our take on a classic style. INGREDIENTS: Two-row malted barley, hops, yeast & natural spring water"
   },
   {
@@ -596,7 +596,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Barahsinghe Craft Maris Otter Pale Ale 330ML x 24 Bottles",
     "volume_or_size": "330ML",
-    "image_url": "assets/images/products/barahsinghe-craft-maris-otter-pale-ale-330ml-x-24-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Barahsinghe Pale Ale is brewed with Maris Otter Malt from England and Aromatic Hops. This English-style Pale Ale has a malty, full-bodied profile along with balanced hop bitterness and fruity notes. Ingredients: Malted Barley, Hops, Yeast and Natural Spring Water."
   },
   {
@@ -608,7 +608,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Barahsinghe Craft Maris Otter Pale Ale 650ML x 12 Bottles",
     "volume_or_size": "650ML",
-    "image_url": "assets/images/products/barahsinghe-craft-maris-otter-pale-ale-650ml-x-12-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Barahsinghe Pale Ale is brewed with Maris Otter Malt from England and Aromatic Hops. This English-style Pale Ale has a malty, full-bodied profile along with balanced hop bitterness and fruity notes. Ingredients: Malted Barley, Hops, Yeast and Natural Spring Water."
   },
   {
@@ -644,7 +644,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Barahsinghe Craft Pilsner 330ML x 24 Bottles",
     "volume_or_size": "330ML",
-    "image_url": "assets/images/products/barahsinghe-craft-pilsner-330ml-x-24-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Barahsinghe Craft is Nepal’s first dry hopped beer but with a Pilsner style finish. Brewed with imported German Malted Barley, Natural Spring Water and Aromatic Hops, this beer with floral, woody and spicy aromatics will certainly please your palate. Ingredients: Malted Barley, Rice, Hops, Yeast and Natural Spring Water."
   },
   {
@@ -656,7 +656,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Barahsinghe Craft Pilsner 500ML x 12 Cans",
     "volume_or_size": "500ML",
-    "image_url": "assets/images/products/barahsinghe-craft-pilsner-500ml-x-12-cans.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Barahsinghe Craft is Nepal’s first dry hopped beer but with a Pilsner style finish. Brewed with imported German Malted Barley, Natural Spring Water and Aromatic Hops, this beer with floral, woody and spicy aromatics will certainly please your palate. Ingredients: Malted Barley, Rice, Hops, Yeast and Natural Spring Water."
   },
   {
@@ -668,7 +668,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Barahsinghe Craft Pilsner 650ML x 12 Bottles",
     "volume_or_size": "650ML",
-    "image_url": "assets/images/products/barahsinghe-craft-pilsner-650ml-x-12-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Barahsinghe Craft is Nepal’s first dry hopped beer but with a Pilsner style finish. Brewed with imported German Malted Barley, Natural Spring Water and Aromatic Hops, this beer with floral, woody and spicy aromatics will certainly please your palate. Ingredients: Malted Barley, Rice, Hops, Yeast and Natural Spring Water."
   },
   {
@@ -716,7 +716,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Barahsinghe Craft Yaktoberfest Marzen Style 330ML x 24 Bottles",
     "volume_or_size": "330ML",
-    "image_url": "assets/images/products/barahsinghe-craft-yaktoberfest-marzen-style-330ml-x-24-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Barahsinghe Yaktoberfest is a malty German amber lager that has been part of the Oktoberfest celebration. Brewed with imported Munich, Vienna and Pilsner malts, natural spring water and noble hops, this Marzen style beer balanced with spicy hop aromatics will certainly keep your Oktoberfest spirit alive. Ingredients: Malted Barley, Hops, Yeast and Natural Spring Water."
   },
   {
@@ -728,7 +728,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Barahsinghe Craft Yaktoberfest Marzen Style 650ML x 12 Bottles",
     "volume_or_size": "650ML",
-    "image_url": "assets/images/products/barahsinghe-craft-yaktoberfest-marzen-style-650ml-x-12-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Barahsinghe Yaktoberfest is a malty German amber lager that has been part of the Oktoberfest celebration. Brewed with imported Munich, Vienna and Pilsner malts, natural spring water and noble hops, this Marzen style beer balanced with spicy hop aromatics will certainly keep your Oktoberfest spirit alive. Ingredients: Malted Barley, Hops, Yeast and Natural Spring Water."
   },
   {
@@ -764,7 +764,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Barahsinghe Eight Super Strong 330ML x 24 Bottles",
     "volume_or_size": "330ML",
-    "image_url": "assets/images/products/barahsinghe-eight-super-strong-330ml-x-24-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Barahsinghe is a crisp and balanced Premium strong beer from Nepal. Brewed with imported Dutch Malted Barley, imported German Wheat, Natural Spring Water and imported German Hops, this beer with floral aroma and refreshing taste will certainly please your palate. Ingredients: Malted Barley, Wheat, Rice, Hops, Yeast and Natural Spring Water."
   },
   {
@@ -788,7 +788,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Barahsinghe Premium Lager 330ML x 24 Bottles",
     "volume_or_size": "330ML",
-    "image_url": "assets/images/products/barahsinghe-premium-lager-330ml-x-24-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Discover the balanced taste of Barahsinghe Premium Lager Beer. Our lager combines the finest ingredients, including malted barley, noble hops, and special yeast strain to create a harmonious balance of flavours that are both crisp and refreshing. Brewed from our original recipe from the choicest hops."
   },
   {
@@ -800,7 +800,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Barahsinghe Premium Lager 650ML x 12 Bottles",
     "volume_or_size": "650ML",
-    "image_url": "assets/images/products/barahsinghe-premium-lager-650ml-x-12-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Discover the balanced taste of Barahsinghe Premium Lager Beer. Our lager combines the finest ingredients, including malted barley, noble hops, and special yeast strain to create a harmonious balance of flavours that are both crisp and refreshing. Brewed from our original recipe from the choicest hops."
   },
   {
@@ -836,7 +836,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Barahsinghe Red Fruit Beer Cherry 330ML x 24 Bottles",
     "volume_or_size": "330ML",
-    "image_url": "assets/images/products/barahsinghe-red-fruit-beer-cherry-330ml-x-24-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "A Belgian-style fruit beer with fresh cherries that deliver a delightful fruity aroma. The sweet cherry flavour blends perfectly with the malt sweetness for a rich and flavourful brew. INGREDIENTS: Pilsner Malt, Vienna Malt, Caramel Malt, Sweet Cherries, German Noble Hops, Ale Yeast and Natural Spring Water"
   },
   {
@@ -848,7 +848,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Barahsinghe Red Fruit Beer Cherry 650ML x 12 Bottles",
     "volume_or_size": "650ML",
-    "image_url": "assets/images/products/barahsinghe-red-fruit-beer-cherry-650ml-x-12-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "A Belgian-style fruit beer with fresh cherries that deliver a delightful fruity aroma. The sweet cherry flavour blends perfectly with the malt sweetness for a rich and flavourful brew. INGREDIENTS: Pilsner Malt, Vienna Malt, Caramel Malt, Sweet Cherries, German Noble Hops, Ale Yeast and Natural Spring Water"
   },
   {
@@ -884,7 +884,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Barahsinghe Super Strong 500ML x 12 Cans",
     "volume_or_size": "500ML",
-    "image_url": "assets/images/products/barahsinghe-super-strong-500ml-x-12-cans.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Barahsinghe is a crisp and balanced Premium strong beer from Nepal. Brewed with imported Dutch Malted Barley, Natural Spring Water and imported German Hops, this beer with floral aroma and refreshing taste will certainly please your palate."
   },
   {
@@ -896,7 +896,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Barahsinghe Super Strong 650ML (Red) x 12 Bottles",
     "volume_or_size": "650ML",
-    "image_url": "assets/images/products/barahsinghe-super-strong-650ml-red-x-12-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Barahsinghe is a crisp and balanced Premium strong beer from Nepal. Brewed with imported Dutch Malted Barley, Natural Spring Water and imported German Hops, this beer with floral aroma and refreshing taste will certainly please your palate. Ingredients: Malted Barley, Rice, Hops, Yeast and Natural Spring Water."
   },
   {
@@ -968,7 +968,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Carlsberg Danish Pilsner 330ML x 24 Bottles",
     "volume_or_size": "330ML",
-    "image_url": "assets/images/products/carlsberg-danish-pilsner-330ml-x-24-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Since its launch in 1995, Carlsberg has been the sole premium international beer brand in the Nepali market; offering its consumers with the best quality brew a beer brand could offer. It has been widely accepted and appreciated by the Nepali beer drinkers as a balanced pilsner of international quality. Carlsberg has been able to deliver a high-quality drinking experience to its consumers, owing much to innovation and sustainability engrained into the brand’s DNA. The use of the quality ingredients in its brew and innovative product features such as fresher cap and better glassware allows for a drinking experience that is second to none in the market. The cradle-to-cradle certified green ink in the packaging label highlights the brand’s vison towards a sustainable business practice."
   },
   {
@@ -980,7 +980,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Carlsberg Danish Pilsner 500ML x 12 Cans",
     "volume_or_size": "500ML",
-    "image_url": "assets/images/products/carlsberg-danish-pilsner-500ml-x-12-cans.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Since its launch in 1995, Carlsberg has been the sole premium international beer brand in the Nepali market; offering its consumers with the best quality brew a beer brand could offer. It has been widely accepted and appreciated by the Nepali beer drinkers as a balanced pilsner of international quality. Carlsberg has been able to deliver a high-quality drinking experience to its consumers, owing much to innovation and sustainability engrained into the brand’s DNA. The use of the quality ingredients in its brew and innovative product features such as fresher cap and better glassware allows for a drinking experience that is second to none in the market. The cradle-to-cradle certified green ink in the packaging label highlights the brand’s vison towards a sustainable business practice."
   },
   {
@@ -992,7 +992,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Carlsberg Danish Pilsner 650ML x 12 Bottles",
     "volume_or_size": "650ML",
-    "image_url": "assets/images/products/carlsberg-danish-pilsner-650ml-x-12-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Since its launch in 1995, Carlsberg has been the sole premium international beer brand in the Nepali market; offering its consumers with the best quality brew a beer brand could offer. It has been widely accepted and appreciated by the Nepali beer drinkers as a balanced pilsner of international quality. Carlsberg has been able to deliver a high-quality drinking experience to its consumers, owing much to innovation and sustainability engrained into the brand’s DNA. The use of the quality ingredients in its brew and innovative product features such as fresher cap and better glassware allows for a drinking experience that is second to none in the market. The cradle-to-cradle certified green ink in the packaging label highlights the brand’s vison towards a sustainable business practice."
   },
   {
@@ -1208,7 +1208,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Gorkha Craft Ruby Lager 330ML x 24 Bottles",
     "volume_or_size": "330ML",
-    "image_url": "assets/images/products/gorkha-craft-ruby-lager-330ml-x-24-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Exquisitely rich in color and refreshing aroma, GORKHA CRAFT RUBY LAGER is moderately hoppy with balanced bitterness and full flavor of toasted Ruby malt. Crafted with passion using imported malt, finest hops and pure water."
   },
   {
@@ -1220,7 +1220,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Gorkha Craft Ruby Lager 650ML x 12 Bottles",
     "volume_or_size": "650ML",
-    "image_url": "assets/images/products/gorkha-craft-ruby-lager-650ml-x-12-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Exquisitely rich in color and refreshing aroma, GORKHA CRAFT RUBY LAGER is moderately hoppy with balanced bitterness and full flavor of toasted Ruby malt. Crafted with passion using imported malt, finest hops and pure water."
   },
   {
@@ -1256,7 +1256,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Gorkha Extra Strong 330ML x 24 Bottles",
     "volume_or_size": "330ML",
-    "image_url": "assets/images/products/gorkha-extra-strong-330ml-x-24-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Gorkha extra strong with 8% alc/vol"
   },
   {
@@ -1280,7 +1280,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Gorkha Pilsner 330ML x 24 Bottles",
     "volume_or_size": "330ML",
-    "image_url": "assets/images/products/gorkha-pilsner-330ml-x-24-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Gorkha Pilsner embodies the bold spirit of heroic Gorkha soldiers. Brewed with pure water, barley malt, adjunct and finest hops."
   },
   {
@@ -1292,7 +1292,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Gorkha Pilsner 650ML x 12 Bottles",
     "volume_or_size": "650ML",
-    "image_url": "assets/images/products/gorkha-pilsner-650ml-x-12-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Gorkha Pilsner embodies the bold spirit of heroic Gorkha soldiers. Brewed with pure water, barley malt, adjunct and finest hops."
   },
   {
@@ -1328,7 +1328,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Gorkha Strong 500ML x 12 Cans",
     "volume_or_size": "500ML",
-    "image_url": "assets/images/products/gorkha-strong-500ml-x-12-cans.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Gorkha Strong was launched to the market in 2013 to cater to those segments that prefer stronger beers. It is a malt liquor beer in the best quality. Gorkha Strong serves as a reward to those who want to relax with a strong beer after a long day of hard work."
   },
   {
@@ -1340,7 +1340,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Gorkha Strong 650ML x 12 Bottles",
     "volume_or_size": "650ML",
-    "image_url": "assets/images/products/gorkha-strong-650ml-x-12-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Gorkha Strong was launched to the market in 2013 to cater to those segments that prefer stronger beers. It is a malt liquor beer in the best quality. Gorkha Strong serves as a reward to those who want to relax with a strong beer after a long day of hard work."
   },
   {
@@ -1376,7 +1376,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Gorkha Strong Unfiltered 330ML x 24 Bottles",
     "volume_or_size": "330ML",
-    "image_url": "assets/images/products/gorkha-strong-unfiltered-330ml-x-24-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Gorkha Unfiltered is a Golden Cloudy Color beer with Water, Barley Malt, Wheat Malt and the Finest Hops. It is designed to be a smooth yet powerful, unfiltered beer with a unique pouring ritual involving shaking the bottle to blend the sediment for a full-flavored experience."
   },
   {
@@ -1400,7 +1400,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Guinness Stout 330ML x 24 Cans",
     "volume_or_size": "330ML",
-    "image_url": "assets/images/products/guinness-stout-330ml-x-24-cans.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Guinness Foreign Extra Stout is brewed with generous hops and roasted barley for a bittersweet balance and full-flavored, natural bite. Developed for global export from Ireland, the addition of extra hops ensured this Stout would arrive in perfect condition. This is Guinness with adventure in its soul."
   },
   {
@@ -1628,7 +1628,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Himalayan Premium Lager 330ML x 24 Bottles",
     "volume_or_size": "330ML",
-    "image_url": "assets/images/products/himalayan-premium-lager-330ml-x-24-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Brewed with natural spring water from the foothills of Godawari, Himalayan beer is crafted finely with exotic European hops and two-row malt."
   },
   {
@@ -1640,7 +1640,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Himalayan Premium Lager 650ML x 12 Bottles",
     "volume_or_size": "650ML",
-    "image_url": "assets/images/products/himalayan-premium-lager-650ml-x-12-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Brewed with natural spring water from the foothills of Godawari, Himalayan beer is crafted finely with exotic European hops and two-row malt."
   },
   {
@@ -1712,7 +1712,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Kathmandu Premium Lager 650ML x 12 Bottles",
     "volume_or_size": "650ML",
-    "image_url": "assets/images/products/kathmandu-premium-lager-650ml-x-12-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "• Premium lager beer • Blended with pristine Godawari spring water • Brewed since 1996 • Ingredients: Imported Malt, European Hops & Pristine Spring Water"
   },
   {
@@ -1760,7 +1760,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Mustang Strong 6 500ML x 12 Cans",
     "volume_or_size": "500ML",
-    "image_url": "assets/images/products/mustang-strong-6-500ml-x-12-cans.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Mustang beer embodies boldness & strength. Crafted for those who lead with confidence & embrace every moment. Fuel for your refreshment."
   },
   {
@@ -1784,7 +1784,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Nepal Ice Premium Lager 500ML x 12 Cans",
     "volume_or_size": "500ML",
-    "image_url": "assets/images/products/nepal-ice-premium-lager-500ml-x-12-cans.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Brewed from the finest Two-Row and German malts, Nepal Ice Premium Lager is perfectly balanced for a rejuvenating taste with a smooth clean finish."
   },
   {
@@ -1796,7 +1796,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Nepal Ice Premium Lager 650ML x 12 Bottles",
     "volume_or_size": "650ML",
-    "image_url": "assets/images/products/nepal-ice-premium-lager-650ml-x-12-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Brewed from the finest Two-Row and German malts, Nepal Ice Premium Lager is perfectly balanced for a rejuvenating taste with a smooth clean finish."
   },
   {
@@ -1844,7 +1844,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Nepal Ice Ultra 650ML x 12 Bottles",
     "volume_or_size": "650ML",
-    "image_url": "assets/images/products/nepal-ice-ultra-650ml-x-12-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "The excellent taste of Nepal Ice ULTRA comes from the perfect blend of finest German malts, unique aromatic hops & yeast that gives the beer an exceptionally smooth taste."
   },
   {
@@ -1892,7 +1892,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Thamel Dry Hopped Lager 330ML x 24 Bottles",
     "volume_or_size": "330ML",
-    "image_url": "assets/images/products/thamel-dry-hopped-lager-330ml-x-24-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Thamel - Where Stories Begin Tapping into the desire for new experiences, meaningful connections, and the simple joy of discovery. Thamel celebrates the beginning of stories shared over a brew."
   },
   {
@@ -1904,7 +1904,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Thamel Dry Hopped Lager 650ML x 12 Bottles",
     "volume_or_size": "650ML",
-    "image_url": "assets/images/products/thamel-dry-hopped-lager-650ml-x-12-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Thamel - Where Stories Begin Tapping into the desire for new experiences, meaningful connections, and the simple joy of discovery. Thamel celebrates the beginning of stories shared over a brew."
   },
   {
@@ -1976,7 +1976,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Tuborg 330ML x 24 Bottles",
     "volume_or_size": "330ML",
-    "image_url": "assets/images/products/tuborg-330ml-x-24-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Launched in Nepal in 1990, Tuborg is today the largest selling and most preferred international larger brand in Nepal. Tuborg Gold is brewed on pure lager malt and has an inviting aroma of fruit and grain with notes of fennel. It's an elegant beer with an excellent balance between a dry richness, a certain liveliness, and a subtle hop character. Tuborg unveiled the innovative Pull-Off Cap for the first time in Nepal in 2014. Tuborg has always had a strong association with music and has been involved with various musical events over the years with the essence of Open to More."
   },
   {
@@ -1988,7 +1988,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Tuborg 500ML x 12 Cans",
     "volume_or_size": "500ML",
-    "image_url": "assets/images/products/tuborg-500ml-x-12-cans.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Launched in Nepal in 1990, Tuborg is today the largest selling and most preferred international larger brand in Nepal. Tuborg Gold is brewed on pure lager malt and has an inviting aroma of fruit and grain with notes of fennel. It's an elegant beer with an excellent balance between a dry richness, a certain liveliness, and a subtle hop character. Tuborg unveiled the innovative Pull-Off Cap for the first time in Nepal in 2014. Tuborg has always had a strong association with music and has been involved with various musical events over the years with the essence of Open to More."
   },
   {
@@ -2000,7 +2000,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Tuborg 650ML x 12 Bottles",
     "volume_or_size": "650ML",
-    "image_url": "assets/images/products/tuborg-650ml-x-12-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Launched in Nepal in 1990, Tuborg is today the largest selling and most preferred international larger brand in Nepal. Tuborg Gold is brewed on pure lager malt and has an inviting aroma of fruit and grain with notes of fennel. It's an elegant beer with an excellent balance between a dry richness, a certain liveliness, and a subtle hop character. Tuborg unveiled the innovative Pull-Off Cap for the first time in Nepal in 2014. Tuborg has always had a strong association with music and has been involved with various musical events over the years with the essence of Open to More."
   },
   {
@@ -2084,7 +2084,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Yeti Blonde Premium Craft Lager 330ML x 24 Bottles",
     "volume_or_size": "330ML",
-    "image_url": "assets/images/products/yeti-blonde-premium-craft-lager-330ml-x-24-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Yeti Blonde is affectionately crafted using an extended aging process resulting in a remarkably clean, smooth, refreshing & balanced lager with a perfect harmony of hops, malt & yeast. A perfect year-round beer."
   },
   {
@@ -2096,7 +2096,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Yeti Blonde Premium Craft Lager 500ML x 12 Cans",
     "volume_or_size": "500ML",
-    "image_url": "assets/images/products/yeti-blonde-premium-craft-lager-500ml-x-12-cans.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Yeti Blonde is affectionately crafted using an extended aging process resulting in a remarkably clean, smooth, refreshing & balanced lager with a perfect harmony of hops, malt & yeast. A perfect year-round beer."
   },
   {
@@ -2108,7 +2108,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Yeti Blonde Premium Craft Lager 650ML x 12 Bottles",
     "volume_or_size": "650ML",
-    "image_url": "assets/images/products/yeti-blonde-premium-craft-lager-650ml-x-12-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "Yeti Blonde is affectionately crafted using an extended aging process resulting in a remarkably clean, smooth, refreshing & balanced lager with a perfect harmony of hops, malt & yeast. A perfect year-round beer."
   },
   {
@@ -2156,7 +2156,7 @@
     "sub_category": "Beer Case",
     "category_path": "Beer > Beer Case > Yeti Strong 650ML x 12 Bottles",
     "volume_or_size": "650ML",
-    "image_url": "assets/images/products/yeti-strong-650ml-x-12-bottles.webp",
+    "image_url": "assets/images/case.svg",
     "description": "A classic Nepalese strong lager brewed using malted barley, Nepalese rice, European hops, yeast and pure Himalayan water."
   },
   {

@@ -77,7 +77,7 @@
     return {
       id: raw.id, sub, isCase, title,
       name: isCase ? title : title.replace(/\s*[\d.]+\s*(ml|l)$/i, '') || title,
-      size: isCase ? 'Case' : ml ? (ml >= 1000 ? ml / 1000 + ' L' : ml + ' ml') : String(raw.volume_or_size || ''),
+      size: isCase ? '' : ml ? (ml >= 1000 ? ml / 1000 + ' L' : ml + ' ml') : String(raw.volume_or_size || ''),
       price: Number(raw.price_npr) || 0,
       inStock: raw.stock_status === 'In Stock',
       cat: catByName[raw.main_category] || CATS[CATS.length - 1],
@@ -163,7 +163,14 @@
     img.addEventListener('error', () => { img.src = 'assets/images/placeholder.svg'; }, { once: true });
     return img;
   }
-  const pic = (p, lazy) => el('div', { class: 'pic', style: `--tint:${p.cat.tint}` }, photo(p, lazy));
+  /** Cases without their own photo share one crate drawing, labelled with the beer and pack size. */
+  function pic(p, lazy) {
+    const pack = p.image.endsWith('/case.svg') && /^(.*?)\s*([\d.]+)\s*ml\s*(\(.*?\))?\s*x\s*(\d+)\s*(bottles|cans)$/i.exec(p.title);
+    return el('div', { class: 'pic', style: `--tint:${p.cat.tint}` }, pack
+      ? el('div', { class: 'crate', 'aria-hidden': 'true' }, photo(p, lazy),
+        el('div', null, el('b', { class: pack[1].length > 28 ? 'long' : null }, [pack[1], pack[3]].filter(Boolean).join(' ')), el('span', null, `${pack[4]} × ${pack[2]} ml ${pack[5].toLowerCase()}`)))
+      : photo(p, lazy));
+  }
 
   function card(p) {
     return el('article', { class: 'card' + (p.inStock ? '' : ' out') },

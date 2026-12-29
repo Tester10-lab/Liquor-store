@@ -331,5 +331,5 @@ Started: Thu Sep 10 2026
 - Removed: calculated "was" prices, the 20% code that checkout never applied, and newsletter forms that sent nothing.
 - Checkout no longer claims an order is confirmed. It hands the order to WhatsApp using the number in `config.js`.
 - Photos: 298 MB of PNG became 35 MB of WebP; the DIPLON corner badge was removed and the faint centre mark kept. Original PNGs are in git history before this change.
-- Known: beer-case photos carry a faint www.cheers.com.np mark and some have prices printed in the picture.
+- Replaced 60 beer-case photos that carried a www.cheers.com.np mark with a labelled crate drawing (`assets/images/case.svg`). The remaining photos come from the same source catalogue and need real shop photos before launch.
 ---
